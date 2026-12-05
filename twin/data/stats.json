@@ -1,0 +1,118 @@
+{
+ "overlay_bounds": [
+  [
+   -71.76011984131974,
+   -33.009493430255944
+  ],
+  [
+   -71.36935269272774,
+   -33.009493430255944
+  ],
+  [
+   -71.36935269272774,
+   -33.230478990149344
+  ],
+  [
+   -71.76011984131974,
+   -33.230478990149344
+  ]
+ ],
+ "plan": {
+  "residents_total": 264473,
+  "residents_moved": 100415,
+  "capacity_new_districts": 45662,
+  "capacity_core_infill": 54779,
+  "cell_ha": 0.8319,
+  "new_district_area_km2": 2.54,
+  "retreat_area_km2": 25.41,
+  "hazards": {
+   "landslide": {
+    "before": 140706,
+    "after": 41562
+   },
+   "wildfire": {
+    "before": 193593,
+    "after": 94453
+   },
+   "flood_coast": {
+    "before": 357,
+    "after": 0
+   },
+   "flood_river": {
+    "before": 100,
+    "after": 0
+   },
+   "liquefaction": {
+    "before": 0,
+    "after": 0
+   },
+   "quake_pga": {
+    "before": 264473,
+    "after": 264473
+   }
+  },
+  "built_m2_in_retreat_cells": 3860377
+ },
+ "systems": {
+  "assumptions": {
+   "electricity_per_person_mwh_yr": 4.0,
+   "cooling_headroom": 0.15,
+   "solar_ground_mwp_per_ha": 0.5,
+   "rooftop_kwp_per_m2_footprint": 0.06,
+   "wind_turbine_mw": 4.2,
+   "wind_capacity_factor": 0.3,
+   "wind_spacing_m": 500,
+   "shelter_count": 24,
+   "shelter_min_elevation_m": 30
+  },
+  "energy": {
+   "demand_gwh_yr": 1217,
+   "cooling_degree_days_mean": 304,
+   "cooling_degree_days_max": 394,
+   "wind_turbines": 5,
+   "wind_mw": 21.0,
+   "wind_gwh_yr": 55,
+   "solar_ground_mwp": 14.1,
+   "solar_ground_gwh_yr": 24,
+   "roof_footprint_m2": 8904725,
+   "rooftop_mwp": 534.3,
+   "rooftop_gwh_yr": 896,
+   "local_renewable_gwh_yr": 975,
+   "local_share_of_demand": 0.8,
+   "grid_gwh_yr": 242
+  },
+  "green": {
+   "green_ha_today": 26856,
+   "green_ha_lost": 262,
+   "green_ha_gained": 1074,
+   "green_ha_after": 27668,
+   "biomass_carbon_lost_t": 3049,
+   "biomass_carbon_today_t": 860358
+  },
+  "shelters": {
+   "count": 19,
+   "residents_still_in_a_zone": 124043,
+   "mean_distance_m": 1131
+  }
+ },
+ "receipts": {
+  "boundary": "3f0ba727d07dd132",
+  "baseline_check_city": "636d7db8eb25ea4e",
+  "grid_hazards": "d569d8d7e45832d4",
+  "grid_energy": "104b936a25f56717",
+  "homes_ref": "61d89eba776420bb",
+  "homes_save": "e499c4c7cf3ebf17",
+  "homes_verified": [
+   "49e9af9acc61f3d8",
+   "c5ac1b5a518c0f81"
+  ],
+  "systems_ref": "6639b01d4c52b282",
+  "systems_save": "09221d1af5830f21",
+  "systems_verified": [
+   "51b3857766c69e35",
+   "580ae8239bc959b2",
+   "2b7c6f4c95c5adc0",
+   "c1aa3468555ac9ab"
+  ]
+ }
+}

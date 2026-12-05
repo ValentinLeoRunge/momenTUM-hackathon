@@ -1,0 +1,36 @@
+{
+  "residents_total": 264473,
+  "residents_moved": 100415,
+  "capacity_new_districts": 45662,
+  "capacity_core_infill": 54779,
+  "cell_ha": 0.8319,
+  "new_district_area_km2": 2.54,
+  "retreat_area_km2": 25.41,
+  "hazards": {
+    "landslide": {
+      "before": 140706,
+      "after": 41562
+    },
+    "wildfire": {
+      "before": 193593,
+      "after": 94453
+    },
+    "flood_coast": {
+      "before": 357,
+      "after": 0
+    },
+    "flood_river": {
+      "before": 100,
+      "after": 0
+    },
+    "liquefaction": {
+      "before": 0,
+      "after": 0
+    },
+    "quake_pga": {
+      "before": 264473,
+      "after": 264473
+    }
+  },
+  "built_m2_in_retreat_cells": 3860377
+}
