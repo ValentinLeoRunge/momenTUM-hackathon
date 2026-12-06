@@ -1,8 +1,8 @@
-# Valparaíso 2100
+# PromptCity · Valparaíso 2100
 
-**A city you redesign by chat, graded against the worst the Earth can throw at it.**
+**Prompt a change, and an AI planner redesigns the city and checks it against the worst the Earth can throw at it.**
 
-You tell a planner what Valparaíso should change. It drafts a plan, PangeAI measures it, seven locks decide whether it stands, and the result appears in a 3D twin of the city where every worst-case hazard can be switched on. Every number on screen links back to the tool call that produced it.
+PromptCity is an iterative, agentic city optimizer. You tell it what Valparaíso should change. It drafts a plan, PangeAI measures it, seven locks decide whether it stands, and the result appears in a 3D twin of the city where every worst-case hazard can be switched on. Every number on screen links back to the tool call that produced it.
 
 ![The redesigned city with the wildfire worst case switched on: the hazard card shows 5,357 fewer residents exposed, and the chat explains the round that did it](docs/readme/twin-utopia.png)
 
