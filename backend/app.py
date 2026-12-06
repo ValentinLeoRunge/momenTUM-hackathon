@@ -39,7 +39,11 @@ async def create_round(request:dict):
 @app.get("/api/jobs/{job_id}")
 def job(job_id:str):
     if job_id not in jobs.records:raise HTTPException(404,"Unknown job")
-    return jobs.records[job_id]
+    record=jobs.records[job_id]
+    if settings.pangeai_mode=="relay" and record["stage"] not in ("done","failed"):
+        pending=any(PangeAI().relay.glob("*.request.json"))
+        return dict(record,relay_status="Waiting for PangeAI relay" if pending else "PangeAI relay ready")
+    return record
 
 @app.get("/api/state")
 def state():

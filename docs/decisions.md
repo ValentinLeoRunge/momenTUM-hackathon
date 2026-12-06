@@ -47,3 +47,13 @@ Exposure, green area and sited energy readings point to the original receipts. R
 New slabs use the measured elevation raster. The checkout contains `terrain_20m.tif` and the 100 m screening raster for fallback coverage. Undo keeps the archived rounds and rebuilds the active files from the earlier head. Saved utopias share the original overlays. The full set of 82,699 baseline footprints with variant properties measured 37.94 MB of GeoJSON and 5.01 MB in the gzip asset, above the 30 MB raw target inherited from phase one. The browser asset uses gzip.
 
 The inspected C5 preview uses Valparaíso footprints and synthetic intervention geometries. Live round verification belongs to the C7 demo.
+
+## C6 city chat and replay
+
+The live UI uses the backend health check with a 1.5-second deadline. Local Vite serves the API through its development proxy. Static replay opens `demo` when that slug is published and otherwise opens the first saved entry when available. The picker and both map versions share the original hazard controls. Variant buildings use the same gzip transport as the baseline.
+
+The hazard cards derive the original resident share from the official exposed population divided by the official total. The toolkit's baseline share field measures area. Utopia resident share uses the ledger formula, with both receipt-backed inputs available in its evidence disclosure. Energy cards show the original city mean beside measurements at the selected sites. Converted green area is tracked separately from the original citywide land-cover statistic.
+
+Map markers sit above the terrain and group on screen when zoomed out. Change cards and popups read the same round reasoning and evidence. Live jobs use polling for stage times and relay status. The chat independently checks the saved round feedback for a late analyst reply.
+
+The browser tests replay two synthetic accepted rounds, a rejected job, the relay, and a late analyst reply. The QA images use those fixtures and the baseline terrain and hazard overlays. Clearances and new slabs switch as soon as the accepted variant loads. Build animation and historical round scrubbing remain optional follow-ups.

@@ -3,6 +3,9 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "analyst_status": {
+      "type": "string"
+    },
     "based_on_round": {
       "type": "integer",
       "minimum": 0

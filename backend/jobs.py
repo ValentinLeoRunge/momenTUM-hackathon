@@ -14,13 +14,19 @@ class Jobs:
     def start(self,fn):
         if self.busy:raise RuntimeError("A round is already running")
         jid=uuid4().hex
-        job=self.records[jid]=dict(job_id=jid,stage="request",stages_done=[],messages=[],error=None)
+        job=self.records[jid]=dict(job_id=jid,stage="request",stages_done=[],stage_times={},messages=[],error=None)
         start=time.monotonic()
+        stage_start=start
         def stage(name,message=None):
+            nonlocal stage_start
+            now=time.monotonic()
             if name!=job["stage"]:
+                previous=job["stage"]
+                job["stage_times"][previous]=round(job["stage_times"].get(previous,0)+now-stage_start,2)
                 if job["stage"] not in job["stages_done"]:job["stages_done"].append(job["stage"])
                 job["stage"]=name
-            job["elapsed_s"]=round(time.monotonic()-start,2)
+                stage_start=now
+            job["elapsed_s"]=round(now-start,2)
             if message:job["messages"].append(message)
         stage.analyst_message=job["messages"].append
         async def run():

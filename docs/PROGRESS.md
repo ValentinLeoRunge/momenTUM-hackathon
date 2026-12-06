@@ -32,7 +32,7 @@ A separate Chromium smoke run also passed at the Pages subpath `/momenTUM-hackat
 | C3 | City cache and issue catalogue | DONE |
 | C4 | Feedback, planner and geometry | DONE |
 | C5 | Ledger, locks and saved cities | DONE |
-| C6 | Chat and map changes | Pending |
+| C6 | Chat and map changes | DONE |
 | C7 | Real demo, re-runs and public deployment | Pending |
 
 Live planner setup requires the chosen provider’s key in the local ignored `.env`. See [the phase-two plan](../UTOPIA_CHAT_BUILD.md) and [configuration example](../.env.example).
@@ -44,3 +44,5 @@ C3 — DONE — Both page series cover all 199 blocks. The largest absolute diff
 C4 — DONE — Round feedback, analyst timeouts and late results, proposal repairs, geometry resolution and allocation passed fixture checks. The real wildfire request produced two locally valid design measures in 8.177 seconds. The planner log retains the initial unsupported-temperature error and successful retry. The final regression passed 51 Python and four Chromium tests, including the production build and baseline integrity check. [Planner evidence](../log/planner.jsonl).
 
 C5 — DONE — Fixture rounds verified all seven locks, the PangeAI append chain and final readback, the ledger audit, Undo, and saved-city round trips. Deterministic variant assets and the original baseline passed their checks. The regression gate passed 68 Python tests, the production build and four Chromium tests. [Inspected preview](qa/utopia_preview.png) · [C5 decisions and limits](decisions.md#c5-grading-and-storage).
+
+C6 — DONE — Live chat and saved replay share the same change cards, 3D markers and receipt disclosures. The regression gate passed 68 Python tests, the production build and nine Chromium tests. Live chat used recorded fixtures, including a late analyst answer and a rejected round. Both desktop stress scenarios passed. [Chat](qa/chat_thread.png) · [Markers](qa/utopia_markers.png) · [Popup](qa/marker_popup.png) · [All hazards](qa/utopia_all_hazards.png).

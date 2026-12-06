@@ -1,6 +1,8 @@
 import maplibregl,{type StyleSpecification,type LngLatBoundsLike,type LngLatLike} from 'maplibre-gl'
 import {controls,row,value,type Hazard,type Numbers} from './hazards'
 import './style.css'
+import {cityChat} from './utopia'
+import {readBuildings} from './utopia-data'
 
 const base=new URL(import.meta.env.BASE_URL,location.href).href+'data/baseline/'
 async function get<T>(file:string):Promise<T>{
@@ -44,15 +46,7 @@ async function start(){
   for(const line of licenses){const p=document.createElement('p');p.textContent=line;credit.append(p)}
   map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right')
   const loaded=new Promise<void>(resolve=>map.once('load',()=>resolve()))
-  const r=await fetch(base+'buildings.geojson.gz')
-  if(!r.ok || !r.body)throw new Error('Building download failed')
-  const bytes=await r.arrayBuffer()
-  const signature=new Uint8Array(bytes,0,2)
-  const body=new Blob([bytes])
-  // Static hosts can serve the archive with or without HTTP Content-Encoding.
-  const buildings=signature[0]===0x1f && signature[1]===0x8b
-    ? await new Response(body.stream().pipeThrough(new DecompressionStream('gzip'))).json()
-    : JSON.parse(await body.text())
+  const buildings=await readBuildings(base+'buildings.geojson.gz')
   await loaded
   map.setTerrain({source:'dem',exaggeration:1.3})
   map.addSource('footprints',{type:'geojson',data:buildings,maxzoom:16,buffer:16,tolerance:.2})
@@ -69,20 +63,24 @@ async function start(){
   }
   overview.disabled=false;overview.onclick=()=>goTo('overview');viewButtons.set('overview',overview)
   views.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.label;b.title='Fly to '+v.label+' · '+(i+1);b.onclick=()=>goTo(v.id);viewButtons.set(v.id,b);document.querySelector('#views')!.append(b)})
-  document.addEventListener('keydown',e=>{const i=Number(e.key)-1;if(views[i]&&!e.ctrlKey&&!e.metaKey&&!e.altKey)goTo(views[i].id)})
+  document.addEventListener('keydown',e=>{if((e.target as HTMLElement)?.closest('input,textarea,select,[contenteditable]'))return;const i=Number(e.key)-1;if(views[i]&&!e.ctrlKey&&!e.metaKey&&!e.altKey)goTo(views[i].id)})
   goTo('overview')
   map.on('click','buildings',e=>{
     const props=e.features?.[0]?.properties;if(!props)return
     const panel=document.querySelector<HTMLElement>('#building')!;panel.replaceChildren()
     const close=document.createElement('button');close.textContent='×';close.ariaLabel='Close building details';close.onclick=()=>{panel.hidden=true}
     const title=document.createElement('h3');title.textContent='Building'
-    const source:Record<string,string>={footprint:'footprint measurement',ghsl_100m:'GHSL grid estimate',default_6m:'default assumption'}
+    const source:Record<string,string>={footprint:'footprint measurement',ghsl_100m:'GHSL grid estimate',default_6m:'default assumption',design_input:'design input'}
     panel.append(close,title);const info=document.createElement('p');info.textContent='Height '+props.h+' m · '+source[props.h_src]+'. Ground elevation '+props.ground_m+' m.';panel.append(info)
     const tags=hazards.filter(h=>props['z_'+h.name]).map(h=>h.title)
-    panel.append(tags.join(' · ')||'Outside mapped zones');const foot=document.createElement('p');foot.className='note';foot.textContent='Zone tags are for display; counts come from check_city.';panel.append(foot);panel.hidden=false
+    panel.append(tags.join(' · ')||'Outside mapped zones');const foot=document.createElement('p');foot.className='note';foot.textContent='Zone tags are for display. Open the hazard card for exposure receipts.';panel.append(foot);panel.hidden=false
   })
   const twin={map,ready:false,...controller,numbers:n,goTo}
   Object.assign(window,{__twin:twin})
-  map.once('idle',()=>{twin.ready=true;loading.hidden=true})
+  const idle=new Promise<void>(resolve=>map.once('idle',()=>resolve()))
+  const chat=await cityChat(map,buildings,n,controller.setLedger)
+  Object.defineProperties(twin,Object.getOwnPropertyDescriptors(chat))
+  await idle
+  twin.ready=true;loading.hidden=true
 }
 start().catch(e=>{loading.textContent='Could not load the atlas. '+e.message;console.error(e)})

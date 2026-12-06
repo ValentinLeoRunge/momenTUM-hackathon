@@ -1,3 +1,4 @@
+import {evidenceValue,ledgerValue,type Ledger} from './utopia-data'
 import type {Map as CityMap, ExpressionSpecification} from 'maplibre-gl'
 export type Entry={value:number|string|boolean;unit:string;source:string;call_id:string}
 export type Numbers=Record<string,Entry>
@@ -8,7 +9,7 @@ const fmt=new Intl.NumberFormat('en',{maximumFractionDigits:2})
 export function value(n:Numbers,key:string,places?:number){
   const el=document.createElement('span'),entry=n[key]
   if(!entry){el.textContent='—';console.warn('Missing receipt',key);return el}
-  el.dataset.key=key;el.dataset.value=String(entry.value)
+  el.dataset.source='numbers';el.dataset.key=key;el.dataset.value=String(entry.value)
   el.textContent=typeof entry.value==='number'?(places===undefined?fmt.format(entry.value):entry.value.toLocaleString('en',{maximumFractionDigits:places})):String(entry.value)
   const a=document.createElement('a');a.className='receipt';a.textContent='ⓘ';a.href='https://github.com/ValentinLeoRunge/momenTUM-hackathon/blob/main/log/calls.jsonl';a.target='_blank';a.rel='noopener';a.title=entry.source+' · '+entry.call_id;a.ariaLabel='Inspect source '+a.title;el.append(a)
   return el
@@ -20,17 +21,37 @@ export function controls(map:CityMap,layers:Hazard[],index:Record<string,Overlay
   const active=new Set<string>(), groups=new Map<string,Hazard[]>(), buttons=new Map<string,HTMLButtonElement>()
   for(const h of layers){const id=h.name==='liquefaction'?'quake_pga':h.name;groups.set(id,[...groups.get(id)||[],h])}
   const cards=document.querySelector<HTMLElement>('#cards')!, legend=document.querySelector<HTMLElement>('#legend')!, all=document.querySelector<HTMLButtonElement>('#all')!
+  let currentLedger:Ledger|null=null
   function card(id:string,items:Hazard[]){
     const section=document.createElement('section');section.dataset.hazard=id
     const title=document.createElement('h3');title.textContent=short[id]||id;section.append(title)
     for(const h of items){
       const prefix='hazard.'+h.name+'.',note=document.createElement('p');note.className='scenario';note.textContent=h.title+' · '+h.worst_case;section.append(note)
       for(const [suffix,label,round] of [['residents_in_zone','Residents in zone',0],['built_m2_in_zone','Built-up area (m²)',0],['max','Maximum ('+(n[prefix+'max']?.unit||'')+')',3],['water_level','Coastal water level (m)',3]] as const){
-        if(n[prefix+suffix])section.append(row(label,value(n,prefix+suffix,round)))
+        if(n[prefix+suffix])section.append(row(currentLedger&&suffix==='residents_in_zone'?'Original residents in zone':label,value(n,prefix+suffix,round)))
       }
-      if(n[prefix+'residents_in_zone']){
-        const share=document.createElement('span');share.textContent=(100*Number(n[prefix+'residents_in_zone'].value)/Number(n['city.residents_2025'].value)).toLocaleString('en',{maximumFractionDigits:2})+'%';share.title='Residents in zone divided by official population · '+n[prefix+'residents_in_zone'].call_id
-        section.append(row('Share of residents',share))
+      const residentKey=prefix+'residents_in_zone',original=Number(n[residentKey]?.value)
+      if(n[residentKey]){
+        const pop=n['city.residents_2025']
+        const share=evidenceValue(fmt.format(100*original/Number(pop.value))+'%','Original resident share',
+          'Residents in zone ÷ official population\n'+original+' · '+n[residentKey].call_id+' · '+n[residentKey].source+'\n'+pop.value+' · '+pop.call_id+' · '+pop.source)
+        section.append(row(currentLedger?'Original share of residents':'Share of residents',share))
+      }
+      if(currentLedger){
+        for(const [key,label] of [[residentKey,'Utopia residents in zone'],[prefix+'share','Utopia share of residents']]){
+          if(currentLedger[key])section.append(row(label,ledgerValue(key,currentLedger[key],currentLedger)))
+        }
+        if(currentLedger[residentKey]&&Number.isFinite(original)){
+          const diff=currentLedger[residentKey].value-original
+          const delta=evidenceValue((diff>0?'+':'')+fmt.format(diff)+' people','Exposure change from Original',
+            'Utopia residents in zone − Original residents in zone\nOriginal · '+original+' · '+n[residentKey].call_id+' · '+n[residentKey].source+
+            '\nOpen the Utopia resident count for the full ledger.')
+          section.append(row('Change from Original',delta))
+        }
+        const roundKey='delta.'+residentKey
+        if(currentLedger[roundKey]){
+          section.append(row('Latest round change',ledgerValue(roundKey,currentLedger[roundKey],currentLedger,true)))
+        }
       }
       const classes=Object.keys(n).filter(k=>k.startsWith(prefix+'class.'))
       if(classes.length){const d=document.createElement('details');d.innerHTML='<summary>Class shares</summary>';for(const k of classes)d.append(row(k.slice((prefix+'class.').length),value(n,k,4)));section.append(d)}
@@ -57,7 +78,8 @@ export function controls(map:CityMap,layers:Hazard[],index:Record<string,Overlay
       }
       if(on){fr.append(card(id,items));const s=document.createElement('span'),dot=document.createElement('i');dot.className='swatch';dot.style.setProperty('--color',index[items[0].name].color);s.append(dot,short[id]||id);swatches.append(s)}
     }
-    map.setPaintProperty('buildings','fill-extrusion-color',tests.length?['case',['any',...tests],'#D7191C','#D9D9D9']:'#D9D9D9')
+    const neutral:ExpressionSpecification=['case',['==',['get','h_src'],'design_input'],'#F7F7F7','#D9D9D9']
+    map.setPaintProperty('buildings','fill-extrusion-color',tests.length?['case',['any',...tests],'#D7191C',neutral]:neutral)
     cards.replaceChildren(fr);legend.replaceChildren(swatches);all.textContent=active.size===groups.size?'Clear all hazards':'All worst cases'
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(render)}
@@ -69,5 +91,5 @@ export function controls(map:CityMap,layers:Hazard[],index:Record<string,Overlay
     const track=document.createElement('i');track.className='track';b.append(dot,short[id]||id,track);b.onclick=()=>setHazard(id,!active.has(id));buttons.set(id,b);document.querySelector('#switches')!.append(b)
   }
   all.disabled=false;all.onclick=()=>setAll(active.size!==groups.size)
-  return {state:{active},setAll,setHazard}
+  return {state:{active},setAll,setHazard,setLedger(ledger:Ledger|null){currentLedger=ledger;schedule()}}
 }

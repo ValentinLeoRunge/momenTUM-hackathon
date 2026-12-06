@@ -68,6 +68,19 @@ Drag to pan, right-drag to tilt or rotate, and scroll to zoom. Use the bottom bu
 
 Exposed buildings turn red (`#D7191C`). Other buildings are light grey.
 
+## Redesigning Valparaíso by chat
+
+Open **City chat** and choose **Safety** or **Quality of living**. Select an issue or describe a change. Accepted rounds update the map and add a thread with evidence, planner reasoning, and grading results. Select a marker for its change card. Use **Original** and **Utopia** to compare the same hazard layers across both versions.
+
+To run new rounds locally, install the Python dependencies above and configure an ignored `.env` from [the example](.env.example). From the repository root, build the local screening cache and start the backend.
+
+```sh
+.venv/bin/python scripts/cache_blocks.py --offline
+.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8787
+```
+
+Start the atlas with `npm run dev` in `twin/` in a second terminal. The **Live** chip indicates that the frontend reached the backend. **Save utopia** adds the current design to the picker. Static builds open in **Replay** mode and show any saved cities published with the atlas.
+
 ## Known limits
 
 - The mainland extent derives from a simplified preview that cuts through developed land. Its PangeAI official-cover value is 0.583. The official preview's geodesic area is about 7% below the official area. Only the official ref determines eligibility. Raster reconciliations use the mainland ref.

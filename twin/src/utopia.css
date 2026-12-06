@@ -1,0 +1,205 @@
+[hidden] { display: none !important; }
+
+.city-tools, .worlds { display: flex; align-items: center; gap: 6px; }
+.city-tools { margin-left: auto; min-width: 0; }
+.city-tools .mode {
+  padding: 4px 8px;
+  margin-right: 8px;
+  border: 1px solid #55735f;
+  border-radius: 999px;
+  color: #d7f0d2;
+  font-size: 12px;
+}
+.city-tools button, #city-picker, #chat-panel button {
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #162c34;
+  color: #edf1e7;
+}
+#city-picker { max-width: 190px; font: inherit; font-size: 13px; }
+.city-tools button[aria-pressed="true"], #chat-panel button[aria-pressed="true"],
+#chat-panel #send:not(:disabled) { color: #1a3026; background: #cae6b5; }
+.city-tools button:disabled, #chat-panel button:disabled { opacity: .55; cursor: default; }
+
+main:has(#chat-panel:not([hidden])) {
+  grid-template-columns: 255px minmax(0, 1fr) clamp(310px, 28vw, 420px);
+}
+#chat-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background: #12252d;
+}
+.chat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.chat-head h2 { margin: 0; color: #edf1e7; font: 25px Georgia, serif; text-transform: none; letter-spacing: 0; }
+#chat-history { overflow: auto; flex: 1; min-height: 48px; padding: 12px 14px; scrollbar-width: thin; }
+.chat-intro { margin: 0 0 8px; font-size: 12px; }
+.chat-round { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.chat-round p { margin: 5px 0 8px; }
+.chat-round h3 { margin-top: 3px; font-size: 20px; }
+.chat-round h4 { font-size: 17px; margin: 4px 0; }
+.finding-group { margin: 8px 0 12px; }
+.finding, .change-card, .round-result {
+  overflow-wrap: anywhere;
+  background: #192f37;
+  border: 1px solid #395059;
+  border-radius: 7px;
+  margin: 7px 0;
+  padding: 10px;
+}
+#chat-panel .change-link { padding: 0; border: 0; background: transparent; text-align: left; font-weight: 650; }
+.change-kind, .graded, .unscored-badge { color: #c6dfd7; font-size: 12px; }
+.change-kind { margin: 3px 0 6px; }
+.unscored-badge { padding: 5px 7px; border-radius: 4px; border: 1px dashed #899e9a; }
+.change-effects, .answers { margin-top: 6px; font-size: 13px; }
+.analyst-quote { font-size: 12px; }
+.source-value { position: relative; }
+.receipt-pop {
+  display: block;
+  max-width: 230px;
+  max-height: 126px;
+  overflow: auto;
+  color: #b3c3bf;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+#chat-panel .info, .maplibregl-popup .info, #cards .info, #indicators .info {
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: #c7ecad;
+}
+
+#chat-footer {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  overflow: auto;
+  max-height: 44dvh;
+}
+#chat-footer fieldset { border: 0; padding: 0; margin: 0 0 5px; }
+#chat-footer fieldset button + button { margin-left: 5px; }
+#chat-footer legend { color: var(--muted); font-size: 11px; }
+#issue-chips { display: flex; gap: 4px; flex-wrap: wrap; margin: 6px 0; }
+#issue-chips button { font-size: 11px; padding: 3px 6px; }
+#message {
+  width: 100%;
+  padding: 8px;
+  background: #0e2128;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+#draft-actions { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 8px; }
+#draft-actions button { font-size: 11px; }
+#job-progress:not(:empty) {
+  padding: 8px 13px;
+  border-top: 1px solid var(--line);
+  color: #c7ecad;
+  font-size: 12px;
+  max-height: 110px;
+  overflow: auto;
+}
+#job-progress p { color: inherit; margin: 0 0 4px; }
+#job-progress.error { color: #ffc5a6; }
+.job-stages { list-style: none; display: flex; flex-wrap: wrap; gap: 2px 8px; margin: 0 0 4px; padding: 0; }
+#job-progress details[open] summary { margin-bottom: 4px; }
+#replay-help, #replay-help a { font-size: 12px; color: #d9eacb; }
+
+.change-pin {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 2px solid #f3f7f2;
+  border-radius: 50%;
+  background: var(--pin);
+  color: #0c2525;
+  font: 700 17px/1 system-ui, sans-serif;
+  box-shadow: 0 2px 7px #071a22b0;
+}
+.change-cluster {
+  z-index: 1;
+  min-width: 34px;
+  height: 34px;
+  border: 2px solid #f3f7f2;
+  border-radius: 50%;
+  background: #16473f;
+  color: #f3f7f2;
+  font: 700 14px/1 system-ui, sans-serif;
+  box-shadow: 0 2px 7px #071a22b0;
+}
+.change-pin sup {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 14px;
+  height: 14px;
+  padding: 1px 3px;
+  border-radius: 8px;
+  background: #11282c;
+  color: #f3f7f2;
+  font: 700 10px/1.2 system-ui, sans-serif;
+}
+.change-pin.unscored { border-style: dashed; background: #1c353d; color: #f3f7f2; }
+.change-pin.selected, .change-pin:hover, .change-pin:focus-visible {
+  z-index: 2;
+  outline: 2px solid #ffda82;
+  outline-offset: 2px;
+}
+.maplibregl-popup { z-index: 3; }
+.maplibregl-popup-content {
+  color: #edf1e7;
+  background: #172c35;
+  max-height: 45vh;
+  overflow: auto;
+  border: 1px solid #69838a;
+}
+.maplibregl-popup-close-button { color: inherit; }
+.maplibregl-popup .change-card { border: 0; margin: 0 0 6px; padding: 4px; }
+.maplibregl-popup .change-card p { margin: 4px 0; }
+.maplibregl-popup .text-button {
+  background: #253e45;
+  color: #edf1e7;
+  border: 1px solid #69838a;
+  border-radius: 3px;
+}
+.sr-only { clip-path: inset(50%); position: absolute; }
+
+@media (max-width: 1000px) {
+  main:has(#chat-panel:not([hidden])) { grid-template-columns: 225px minmax(0, 1fr); }
+  #chat-panel {
+    z-index: 5;
+    position: absolute;
+    right: 0;
+    top: 60px;
+    bottom: 0;
+    width: min(370px, 95vw);
+    box-shadow: -10px 0 25px #09191f66;
+  }
+}
+@media (max-width: 600px) {
+  .city-tools { gap: 3px; }
+  .city-tools .mode { margin: 0; padding: 3px 5px; font-size: 10px; }
+  .city-tools button { font-size: 11px; padding: 4px; }
+  .city-tools .worlds { gap: 2px; }
+  #city-picker { max-width: 80px; font-size: 11px; }
+  #chat-panel { top: 44px; }
+}
+@media (max-width: 440px) {
+  header .mark { display: none; }
+  header .brand { font-size: 12px; }
+  header { gap: 6px; }
+}

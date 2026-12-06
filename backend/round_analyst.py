@@ -92,6 +92,7 @@ async def _publish(store, ticket, number, prior_ref, request, result):
                 path = store.draft / "rounds" / str(number)
                 feedback = load(path / "feedback.json")
                 _append(feedback["findings"], result["findings"])
+                feedback["analyst_status"] = result["status"]
                 write(path / "feedback.json", feedback)
                 # The original planner reasoning remains an accurate record of its inputs.
                 write(path / "analyst.json", result)
@@ -170,9 +171,11 @@ async def with_analyst(toolkit_feedback, *, client, request, state, headlines, s
     if work_task.done():
         work_task.result()
         _append(feedback["findings"], result["findings"])
+        feedback["analyst_status"] = result["status"]
         return feedback, [result["analysis_id"]] if result["analysis_id"] else []
     else:
         _message(stage, "PangeAI analyst is still working.")
+        feedback["analyst_status"] = "running"
 
         async def late():
             await work_task

@@ -1,0 +1,320 @@
+import type {Map as CityMap} from 'maplibre-gl'
+import {row,value,type Numbers} from './hazards'
+import {api,apiBase,post,liveMode,json,staticBase,readCity,readFeedback,el,ledgerValue,richText,sourceValue,
+  type Goal,type City,type Change,type Finding,type GoalRequest,type Issue,type Job,type Ledger,type Saved,type Shapes,type State,type World} from './utopia-data'
+import {changeIcon,mapChanges} from './utopia-map'
+import './utopia.css'
+
+const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T
+const wait=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms))
+const labels:Record<string,string>={suggested_site:'Suggested site',analyst:'From PangeAI analyst',planner:'Planner’s own idea',house:'Housing',relocate_out:'Relocation',green:'Green space',energy_site:'Energy site',none:'Design measure'}
+const stages:Record<string,string>={request:'Request',feedback:'Toolkit feedback',planner:'Planner',local_checks:'Local checks',repair:'Planner repair',grading:'Toolkit grading',ledger:'Exposure ledger',locks:'Safety locks',save_state:'PangeAI state',build:'Map update'}
+const plain=(v:string)=>v.replace(/_/g,' ')
+const metricLabel=(key:string)=>plain(key.replace(/^delta\./,'')).split('.').join(' · ')
+const reason=(e:unknown):string=>e instanceof Error?e.message:typeof e==='string'?e:Array.isArray(e)?e.map(reason).join(' · '):e&&typeof e==='object'?Object.values(e).map(reason).join(' · '):String(e??'')
+function hidden(id:string,yes:boolean){$(id).hidden=yes}
+function selected(id:string,yes:boolean){$(id).setAttribute('aria-pressed',String(yes))}
+
+export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,setLedger:(l:Ledger|null)=>void){
+  let city:City|null=null,world:World='original',goal:Goal|null=null,issue:string|null=null,issues:Issue[]=[]
+  let busy=false,browsing=false,pending:AbortController|null=null,activeSlug='',live=false
+  let saved:Saved[]=[]
+  const history=$('chat-history'),panel=$('chat-panel'),picker=$<HTMLSelectElement>('city-picker'),message=$<HTMLTextAreaElement>('message')
+  const replayCache=new Map<string,City>()
+  const qualityView=el('div');$('indicators').append(qualityView)
+  const maps=mapChanges(map,buildings,changeCard,scrollCard)
+  const related=(r:number)=>city?.history.find(h=>h.round.round===r)
+  let analystTimer:number|undefined
+
+  function citation(find:Finding){
+    const card=el('div',undefined,'finding')
+    card.append(el('strong',plain(find.kind)),el('p',find.text||find.place_names?.join(', ')))
+    for(const [key,m] of Object.entries(find.metrics??{})){
+      if(find.source==='analyst'){
+        card.append(el('p',key+' · '+m.value+' '+(m.unit||'')+' · '+(m.analysis_id??find.analysis_id??''),'analyst-quote'))
+      }else{
+        card.append(row(plain(key),sourceValue(find.id+'.'+key,m.value,m.unit||'','finding',m.source_path+' · '+m.call_id)))
+      }
+    }
+    if(find.place_names?.length)card.append(el('p',find.place_names.join(' · '),'note'))
+    return card
+  }
+  function changeCard(id:string,round:number,inPopup:boolean){
+    const h=related(round),f=city?.interventions.features.find(f=>f.properties?.intervention_id===id&&Number(f.properties.round)===round)
+    const meta={...f?.properties,...h?.reason.interventions.find(c=>c.intervention_id===id)} as Change
+    const card=el('div',undefined,'change-card')
+    if(!h||!city||!meta.type){card.textContent='Change details unavailable';return card}
+    const num={...baseline,...city.numbers}
+    if(!inPopup){card.dataset.change=id;card.dataset.round=String(round)}
+    const title=richText(meta.type,num,h.round.ledger,h.findings)
+    if(inPopup||title.querySelector('button')){
+      const heading=el('h3')
+      heading.append(title)
+      card.append(heading)
+    }
+    if(!inPopup){
+      const button=el('button',card.childElementCount?'Show on map':undefined,'change-link')
+      if(!card.childElementCount)button.append(title)
+      button.onclick=()=>{setWorld('utopia');maps.select(id,round,true)}
+      card.append(button)
+    }
+    card.append(el('div',changeIcon(meta.effect_class)+' '+(labels[meta.effect_class]||meta.effect_class)+' · '+(labels[meta.idea_source]||plain(meta.idea_source??'planner')),'change-kind'))
+    const why=el('p');why.append(richText(meta.rationale,num,h.round.ledger,h.findings));card.append(why)
+    const answer=el('div',undefined,'answers')
+    for(const key of meta.answers_findings??[]){
+      const finding=h.findings.find(f=>f.id===key)
+      if(!finding)continue
+      const d=el('details')
+      d.append(el('summary','Answers · '+plain(finding.kind)))
+      if(finding.source==='analyst'){
+        d.append(el('p','PangeAI analyst screening; not a toolkit receipt','note'),el('p',finding.place_names.join(' · ')))
+      }else d.append(citation(finding))
+      answer.append(d)
+    }
+    card.append(answer)
+    if(meta.effect_class==='none'){
+      card.append(el('p','Design measure: not modelled by PangeAI, no effect on counts','unscored-badge'))
+    }else{
+      card.append(el('span',meta.effect_class==='energy_site'?'Measured siting':'Toolkit-graded','graded'))
+      const receipts=meta.effects?.ledger_keys
+      const keys=Array.isArray(receipts)?receipts.filter((k):k is string=>typeof k==='string'):
+        Object.values(meta.effects??{}).filter((v):v is string=>typeof v==='string')
+      const effects=keys.filter(k=>h.round.ledger[k]?.value!==0&&h.round.ledger[k])
+      if(effects.length){
+        const d=el('details',undefined,'change-effects')
+        d.append(el('summary','Related round changes'))
+        for(const k of effects)d.append(row(metricLabel(k),ledgerValue(k,h.round.ledger[k],h.round.ledger,true)))
+        card.append(d)
+      }
+    }
+    if(meta.effect_class==='house'){
+      for(const [k,unit] of [['residents','people'],['height_m','m']] as const){
+        const v=meta[k];if(typeof v==='number')card.append(row(k==='residents'?'Residents placed · design input':'Height · design input',sourceValue(id+'.'+k,v,unit,'design_input','Design input · '+id+' · '+k)))
+      }
+      for(const risk of h.reason.accepted_risks??[]){
+        if(id===risk.intervention_id||id===`r${round}-${risk.intervention_id}`){
+          const note=el('p','Accepted '+plain(risk.hazard)+' risk · ','note')
+          note.append(richText(risk.reason,num,h.round.ledger,h.findings))
+          card.append(note)
+        }
+      }
+    }
+    return card
+  }
+  function scrollCard(id:string,round:number){
+    toggleChat(true)
+    const node=Array.from(history.querySelectorAll<HTMLElement>('[data-change]')).find(c=>c.dataset.change===id&&c.dataset.round===String(round))
+    node?.scrollIntoView({block:'nearest',behavior:'smooth'})
+    node?.querySelector('button')?.focus({preventScroll:true})
+  }
+  function showHistory(preserveScroll=false){
+    const scroll=history.scrollTop
+    history.replaceChildren()
+    if(panel.hidden)return
+    const pre=el('p','Planner text is AI-written. Open ⓘ to inspect toolkit receipts, ledger terms or design inputs.','chat-intro')
+    history.append(pre)
+    if(!city?.history.length){history.append(el('p',live?'Choose a goal and describe a change to start a round.':'No saved redesign is available yet.','thread-empty'));return}
+    const numbers={...baseline,...city.numbers}
+    for(const h of city.history){
+      const rec=h.round,req=rec.request
+      const round=el('section',undefined,'chat-round');round.dataset.round=String(rec.round)
+      round.append(el('small','You · Round '+rec.round+' · '+(req.goal==='safety'?'Safety':'Quality of living')),el('h3',req.text||plain(req.issue||'City request')))
+      if(req.text&&req.issue)round.append(el('p',plain(req.issue),'byline'))
+      for(const kind of ['toolkit','analyst']){
+        const findings=h.findings.filter(f=>f.source===kind)
+        if(!findings.length)continue
+        const details=el('details',undefined,'finding-group')
+        details.append(el('summary',kind==='toolkit'?'PangeAI toolkit feedback':'PangeAI analyst screening'))
+        if(kind==='analyst')details.append(el('p','PangeAI analyst screening; not a toolkit receipt','note'))
+        for(const finding of findings)details.append(citation(finding))
+        round.append(details)
+      }
+      if(h.analystStatus==='needs_user_approval')round.append(el('p','Needs your approval in PangeAI','note'))
+      else if(h.analystStatus==='running')round.append(el('p','PangeAI analyst is still working.','note'))
+      round.append(el('small','Planner · AI-written'))
+      const headline=el('h4');headline.append(richText(h.reason.reply.headline,numbers,rec.ledger,h.findings));round.append(headline)
+      for(const t of [h.reason.reply.explanation,h.reason.reply.limits]){
+        const p=el('p');p.append(richText(t,numbers,rec.ledger,h.findings));round.append(p)
+      }
+      for(const c of h.reason.interventions)round.append(changeCard(c.intervention_id,rec.round,false))
+      const result=el('details',undefined,'round-result');result.append(el('summary','Round result · '+rec.status))
+      result.append(el('p','Saved to PangeAI as '+rec.state_ref),el('p',rec.save_call_ids.join(' · '),'note'))
+      for(const [k,v] of Object.entries(rec.ledger).filter(([k])=>k.startsWith('delta.')))result.append(row(metricLabel(k),ledgerValue(k,v,rec.ledger,true)))
+      const locks=h.reason.locks??rec.locks??[]
+      for(const l of locks){
+        const item=el('p',(l.pass===true||l.status==='pass'?'✓ ':'✕ ')+plain(l.lock)+' · ')
+        item.append(richText(l.detail||l.status,numbers,rec.ledger,h.findings))
+        result.append(item)
+        if(l.call_ids?.length)result.append(el('p',l.call_ids.join(' · '),'note'))
+      }
+      for(const [index,attempt] of (h.reason.attempts??[]).entries()){
+        result.append(el('p','Attempt '+(index+1)+' · '+(attempt.violations?.join(' · ')||'Passed')))
+      }
+      round.append(result);history.append(round)
+    }
+    if(preserveScroll)history.scrollTop=scroll
+  }
+  function toggleChat(open:boolean){
+    panel.hidden=!open;document.body.classList.toggle('chat-open',open);$('chat-open').setAttribute('aria-expanded',String(open))
+    showHistory();map.resize()
+  }
+  function buttons(){
+    const lock=busy||browsing
+    $('utopia').toggleAttribute('disabled',!city?.state.head)
+    const send=$<HTMLButtonElement>('send')
+    send.disabled=!live||lock||!goal||!(message.value.trim()||issue)
+    for(const id of ['undo','save-utopia','reset-draft'])$(id).toggleAttribute('disabled',!live||lock||!city?.state.head)
+    picker.disabled=lock
+    for(const b of document.querySelectorAll<HTMLButtonElement>('[data-goal]'))b.setAttribute('aria-pressed',String(b.dataset.goal===goal))
+  }
+  function chips(){
+    const host=$('issue-chips');host.replaceChildren()
+    for(const item of issues.filter(i=>i.goal===goal)){
+      const b=el('button',item.title);b.type='button';b.setAttribute('aria-pressed',String(issue===item.id))
+      b.onclick=()=>{issue=issue===item.id?null:item.id;chips();buttons()};host.append(b)
+    }
+  }
+  function setWorld(w:World){
+    if(w!=='utopia'&&w!=='original')throw new Error('Unknown city version')
+    world=w==='utopia'&&city?.state.head?'utopia':'original'
+    selected('original',world==='original');selected('utopia',world==='utopia')
+    $('city-summary').textContent=world==='original'?'Explore today’s city under each worst-case hazard.':'Explore the redesigned city under the same worst-case hazards.'
+    maps.refresh(city,world==='utopia');setLedger(world==='utopia'?city!.ledger:null)
+    qualityView.replaceChildren()
+    if(world==='utopia'&&city){
+      for(const [k,v] of Object.entries(city.ledger)){
+        if(k!=='green_area'&&!k.startsWith('energy.'))continue
+        const label=k==='green_area'?'Converted green area':metricLabel(k)
+        const resource=k.split('.').at(-1)
+        const originalKey='info.'+resource+'_mean'
+        if(baseline[originalKey])qualityView.append(row('Original city mean',value(baseline,originalKey)))
+        qualityView.append(row('Utopia · '+label,ledgerValue(k,v,city.ledger)))
+        const delta=city.ledger['delta.'+k]
+        if(delta&&!baseline[originalKey])qualityView.append(row('Latest round change',ledgerValue('delta.'+k,delta,city.ledger,true)))
+      }
+    }
+    buttons()
+  }
+  function populate(){
+    picker.replaceChildren()
+    if(live){const draft=el('option','Working draft');draft.value='_draft';picker.append(draft)}
+    for(const s of saved){
+      const option=el('option',s.name);option.value=s.slug;picker.append(option)
+    }
+    picker.hidden=picker.length===0;picker.value=activeSlug||(live?'_draft':'')
+  }
+  async function catalogue(){
+    saved=live?await api<Saved[]>('utopias'):await json<Saved[]>(staticBase+'index.json')
+    populate()
+  }
+  async function loadUtopia(slug:string,options:{activate?:boolean;loadSaved?:boolean}={}){
+    pending?.abort()
+    const request=new AbortController();pending=request;browsing=true;buttons()
+    try{
+      let dataSlug=slug
+      if(live&&slug!=='_draft'&&options.loadSaved!==false){
+        await post('utopias/'+encodeURIComponent(slug)+'/load');dataSlug='_draft'
+      }
+      const cached=!live&&replayCache.get(slug)
+      const next=cached||await readCity(dataSlug,live,request.signal)
+      if(request.signal.aborted)return
+      if(!live)replayCache.set(slug,next)
+      city=next;activeSlug=slug;issues=next.issues;populate()
+      setWorld(options.activate!==false?'utopia':'original');chips();showHistory();watchAnalyst()
+    }catch(e){if(!request.signal.aborted)throw e}
+    finally{if(pending===request){browsing=false;buttons()}}
+  }
+  function status(text:string,error=false){$('job-progress').textContent=text;$('job-progress').classList.toggle('error',error)}
+  function jobStatus(job:Job,started:number){
+    const host=$('job-progress')
+    host.replaceChildren()
+    host.classList.toggle('error',job.stage==='failed')
+    const heading=(job.stage==='done'?'Round accepted':job.stage==='failed'?'Round rejected':'Round in progress')+' · '+(job.elapsed_s??Math.floor((Date.now()-started)/1000))+' s'
+    const content=job.stage==='done'?el('details'):host
+    content.append(el(job.stage==='done'?'summary':'p',heading))
+    const list=el('ol',undefined,'job-stages')
+    const done=new Set(job.stages_done??[])
+    for(const name of [...done,...(done.has(job.stage)||job.stage==='done'?[]:[job.stage])]){
+      const complete=done.has(name)
+      const elapsed=job.stage_times?.[name]
+      const item=el('li',(complete?'✓ ':name==='failed'?'✕ ':'… ')+(stages[name]??plain(name))+(elapsed===undefined?'':' · '+elapsed+' s'))
+      item.dataset.stage=name;item.dataset.status=complete?'done':name==='failed'?'failed':'current'
+      list.append(item)
+    }
+    content.append(list)
+    const messages=(job.messages??[]).map(reason).map(text=>
+      text.startsWith('PangeAI analyst screening · ')?'PangeAI analyst ideas are available in the thread.':text)
+    const notes=[...new Set(messages),job.relay_status,job.analyst_status==='needs_user_approval'?'Needs your approval in PangeAI':null,job.stage==='failed'?reason(job.error):null]
+    for(const note of notes.filter((n):n is string=>!!n))content.append(el('p',note))
+    if(content!==host)host.append(content)
+  }
+  function watchAnalyst(){
+    window.clearTimeout(analystTimer)
+    const draft=city
+    if(!live||!draft?.history.some(h=>h.analystStatus==='running'))return
+    analystTimer=window.setTimeout(async()=>{
+      let changed=false
+      for(const h of draft.history.filter(h=>h.analystStatus==='running')){
+        try{
+          const feedback=await readFeedback(apiBase+'/api/data/_draft/',h.round.round)
+          if(city!==draft||browsing)return
+          changed ||= h.analystStatus!==feedback.analyst_status||h.findings.length!==feedback.findings.length
+          h.analystStatus=feedback.analyst_status
+          h.findings=feedback.findings
+        }catch{/* A draft replacement can briefly move the file. */}
+      }
+      if(city===draft){
+        if(changed)showHistory(true)
+        watchAnalyst()
+      }
+    },4000)
+  }
+  async function refresh(){
+    const state=await api<State>('state')
+    if(state.head>0){await loadUtopia('_draft');return}
+    pending?.abort();city=null;activeSlug='_draft';populate();setWorld('original');showHistory();watchAnalyst()
+    issues=await api<Issue[]>('issues');chips()
+  }
+  async function action<T>(work:()=>Promise<T>){
+    if(busy||!live)throw new Error(busy?'Another request is running':'Start the local backend to edit a city')
+    busy=true;buttons()
+    try{return await work()}catch(e){status(reason(e),true);throw e}finally{busy=false;buttons()}
+  }
+  async function send(req:GoalRequest){
+    if(!req.goal||!(req.issue||req.text?.trim()))throw new Error('Choose a goal and enter a request.')
+    return action(async()=>{
+      status('Submitting request…')
+      const {job_id}=await post<{job_id:string}>('rounds',req)
+      const started=Date.now()
+      for(;;){
+        const job=await api<Job>('jobs/'+encodeURIComponent(job_id))
+        jobStatus(job,started)
+        if(job.stage==='failed')return
+        if(job.stage==='done')break
+        await wait(900)
+      }
+      await refresh();message.value='';issue=null;chips();history.lastElementChild?.scrollIntoView({block:'nearest'})
+    })
+  }
+  async function undo(){return action(async()=>{await post('undo');await refresh();status('Previous round restored.')})}
+  async function saveUtopia(name:string){if(!name.trim())throw new Error('Enter a city name');return action(async()=>{const meta=await post<Saved>('utopias',{name:name.trim()});await catalogue();activeSlug=meta.slug;populate();status('Saved '+meta.name);return meta})}
+  const handle=(f:()=>Promise<unknown>)=>{void f().catch(e=>status(reason(e),true))}
+  $('chat-open').onclick=()=>toggleChat(panel.hidden);$('chat-close').onclick=()=>toggleChat(false)
+  $('original').onclick=()=>setWorld('original');$('utopia').onclick=()=>setWorld('utopia')
+  picker.onchange=()=>handle(()=>loadUtopia(picker.value))
+  for(const b of document.querySelectorAll<HTMLButtonElement>('[data-goal]'))b.onclick=()=>{goal=b.dataset.goal as Goal;issue=null;chips();buttons()}
+  message.oninput=buttons
+  $('composer').onsubmit=e=>{e.preventDefault();if(goal&&!$<HTMLButtonElement>('send').disabled)handle(()=>send({goal:goal!,issue,text:message.value.trim()||null,constraints:{max_relocated_share:null,keep_historic_core:false}}))}
+  $('undo').onclick=()=>handle(undo)
+  $('save-utopia').onclick=()=>{const name=prompt('Name this utopia');if(name?.trim())handle(()=>saveUtopia(name))}
+  $('reset-draft').onclick=()=>{if(confirm('Start a new draft from the original city?'))handle(()=>action(async()=>{await post('reset');await refresh();status('Started a new draft.')}))}
+  live=await liveMode()
+  $('chat-mode').textContent=live?'Live':'Replay';hidden('composer',!live);hidden('draft-actions',!live);hidden('replay-help',live)
+  try{
+    await catalogue()
+    if(live)await refresh()
+    else if(saved.length)await loadUtopia((saved.find(v=>v.slug==='demo')||saved[0]).slug)
+  }catch(e){status('City data unavailable · '+reason(e),true)}
+  buttons()
+  return {get world(){return world},get utopia(){return city},get plannerLive(){return live},setWorld,loadUtopia,openMarker:maps.select,toggleChat,...(live?{send,undo,saveUtopia}:{})}
+}
