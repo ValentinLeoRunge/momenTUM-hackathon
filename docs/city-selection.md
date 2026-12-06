@@ -1,3 +1,7 @@
+# City selection · ursprüngliche Shortlist
+
+Gewählt wurde Valparaíso. [Aktueller Entwurf und Prioritäten](city-plan.md)
+
 cities:
 - **Valparaíso (CL)** – Favorit. 264k Einw., 317 km², 3 Gefahren (Erdbeben, Erdrutsch, Waldbrand). `636d7db8eb25ea4e`
   Rund die Hälfte der Fläche liegt außerhalb der Erdrutschzone, es gibt also sicheren Boden zum Umsiedeln. Dazu eine starke Geschichte (Brände 2024) und gute Solarwerte; Risiko: 73 % der Einwohner in der Waldbrandzone.

@@ -4,6 +4,8 @@ Hackathon „Build Hard or Die Trying – Utopia vs the Earth“ (PangeAI, TUM.a
 
 ---
 
+Diese ursprünglichen Arbeitsnotizen beschreiben den geplanten Ablauf. Den aktuellen Stand, die vorhandenen Dateien und die offenen Aufgaben findet ihr im [Stadtplan](city-plan.md) und im [Projektüberblick](../README.md).
+
 ## Grundidee
 
 Wir bauen keine echte Stadt. Wir bauen einen **datenbasierten Plan** und einen **digitalen Zwilling** (3D-Web-App).
