@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetroMind technical walkthrough</title>
+<style>
+  :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101b1e;color:#f2f7f5}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+  header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:13px 22px;border-bottom:1px solid #385053}
+  header strong{font-size:22px} #status{margin-left:auto;color:#b8d4cf;font-size:14px}
+  main{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,30vw,550px);min-height:0}
+  #viewport{position:relative;min-height:420px;overflow:hidden;background:#090f11}
+  iframe{width:1440px;height:900px;position:absolute;inset:50% auto auto 50%;transform-origin:center;border:0;background:#fff}
+  #demo-cursor{position:absolute;z-index:2;pointer-events:none;left:0;top:0;filter:drop-shadow(0 2px 3px #0009)}
+  #demo-cursor[hidden]{display:none}
+  .pointer{position:absolute;width:19px;height:23px;background:#101b1e;clip-path:polygon(0 0,0 87%,23% 68%,42% 100%,61% 90%,42% 59%,76% 58%)}
+  .pointer::after{content:'';position:absolute;inset:2px;background:#fff;clip-path:inherit}
+  .pulse{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border:3px solid #7ff4cb;border-radius:50%;opacity:0}
+  #demo-cursor.pressed .pulse{animation:press .65s ease-out both}
+  @keyframes press{0%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
+  #cursor-label{position:absolute;top:23px;left:16px;max-width:220px;width:max-content;background:#102d29;color:#fff;border:1px solid #7ff4cb;border-radius:6px;padding:6px 9px;font-size:13px;font-weight:650}
+  #demo-cursor.label-left #cursor-label{left:auto;right:12px}
+  #cursor-label:empty{display:none}
+  aside{padding:clamp(18px,2.7vw,44px);align-content:center;border-left:1px solid #385053}
+  h1{margin:8px 0;font-size:clamp(24px,3vw,54px);line-height:1.05;letter-spacing:-.035em}
+  p{line-height:1.4;margin:0}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8de1c8}
+  #explanation{margin:16px 0 20px;color:#d3e7e2;font-size:clamp(15px,1.2vw,23px)}
+  #source{font-size:13px;color:#a9cdc4;text-decoration:none;overflow-wrap:anywhere}
+  pre{padding:16px;margin:6px 0;background:#0a1416;border:1px solid #385053;border-radius:8px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:clamp(12px,.92vw,17px);line-height:1.5;color:#c2f4e3}
+  footer{border-bottom:0;border-top:1px solid #385053}
+  footer[hidden]{display:none}
+  button,select{font:inherit;color:inherit;background:#264643;border:1px solid #52736d;border-radius:6px;padding:6px 10px}
+  button:enabled,select:enabled{cursor:pointer}
+  button:disabled,select:disabled{opacity:.5}
+  input{flex:1;min-width:100px;accent-color:#8de1c8}
+  output{font-variant-numeric:tabular-nums;min-width:8ch}
+  @media(max-width:760px){main{grid-template-columns:1fr}aside{border-left:0;border-top:1px solid #385053}}
+</style>
+</head>
+<body>
+<header><strong>MetroMind</strong><span>Valparaíso technical walkthrough</span><span id="status" role="status">Loading the local twin…</span></header>
+<main>
+  <div id="viewport"><iframe id="twin" title="Actual MetroMind city twin" src="../twin/dist/"></iframe><div id="demo-cursor" aria-hidden="true" hidden><span class="pulse"></span><span class="pointer"></span><span id="cursor-label"></span></div></div>
+  <aside aria-label="Technical explanation">
+    <p class="eyebrow" id="chapter"></p>
+    <h1 id="title"></h1>
+    <p id="explanation"></p>
+    <a id="source" target="_blank" rel="noopener"></a>
+    <pre><code id="code"></code></pre>
+  </aside>
+</main>
+<footer id="controls" aria-label="Walkthrough controls">
+  <button id="play" disabled>Play walkthrough</button>
+  <button id="restart" disabled>Restart</button>
+  <select id="chapters" disabled aria-label="Chapter"></select>
+  <input id="seek" type="range" min="0" max="40" value="0" step=".1" disabled aria-label="Playback time">
+  <output id="time" for="seek">0:00 / 0:40</output>
+  <button id="full">Fullscreen</button>
+</footer>
+<script id="source-excerpts" type="application/json">
+{
+  "snapshot": "const [state,ledger,numbers,interventions,markers,buildings,issues]=await Promise.all([\n  get\u003cState>('state.json'),get\u003cLedger>('ledger.json'),get\u003cNumbers>('numbers.json'),get\u003cShapes>('interventions.geojson'),\n  get\u003cPins>('markers.geojson'),readBuildings(root+'buildings.geojson.gz',signal),get\u003cIssue[]>('issues.json')\n])",
+  "readback": "pages=await client.call(\"read_sites\",args,rerun=retry)\nechoed=[(s[\"id\"],s.get(\"residents\")) for page in pages for s in page[\"payload\"][\"sites\"]]\nif len(echoed)==len(expected) and dict(echoed)==expected:\n    return ref,saves,[page[\"call_id\"] for page in pages]",
+  "comparison": "const saved=utopia===undefined?null:Math.max(0,original-utopia)\nconst savedCount=document.createElement('span')\nsavedCount.textContent=saved===null?'—':people.format(saved)\ncounts.append(row('People Originally Vulnerable',value(n,key,0)),\n  row('People Saved in Utopia',savedCount))",
+  "receipts": "return metric.terms.map(t=>(t.sign\u003c0?'−':'+')+' '+t.factors.map(f=>formatter.format(f.value)+' · '+(f.call_id||'Design input')+' · '+f.source_path).join(' × '))",
+  "boundary": "for label_boundary, area in limits:\n    if not area.covers(geom):\n        raise ValueError(f'{ident}: {label} leaves the {label_boundary}')",
+  "overlays": "function setAll(on:boolean){active.clear();if(on)for(const id of groups.keys())active.add(id);schedule()}"
+}
+</script>
+<script type="module">
+  const excerpts = JSON.parse(document.querySelector('#source-excerpts').textContent);
+  const chapters = [
+    { at:0, label:'Saved state', title:'Load the 3D city', source:'twin/src/utopia-data.ts', snippet:'snapshot',
+      explanation:'The twin loads the saved state, ledger, and geometry together. This walkthrough uses the accepted Valparaíso design.', view:'overview' },
+    { at:4, label:'City chat', title:'Replay an accepted round', source:'backend/rounds.py', snippet:'readback',
+      explanation:'The chat replays the saved request and outcome. On acceptance, the backend compares PangeAI’s readback with the expected feature IDs and resident allocations.', view:'chat' },
+    { at:9, label:'Hazard comparison', title:'Compare under the same hazard', source:'twin/src/hazards.ts', snippet:'comparison',
+      explanation:'The wildfire layer stays active as the view switches from Original to Utopia. The comparison shows the baseline exposure and the modeled reduction.', view:'wildfire' },
+    { at:20, label:'Ledger evidence', title:'Inspect the receipts', source:'twin/src/utopia-data.ts', snippet:'receipts',
+      explanation:'Expand the wildfire card and inspect the Utopia count. The ledger lists the signed terms, toolkit receipt IDs, and design inputs.', view:'evidence' },
+    { at:27, label:'Geometry validation', title:'Check the full footprint', source:'backend/geometry.py', snippet:'boundary',
+      explanation:'Open a real civic commons marker. Before saving, the backend checks the entire footprint and each structure against both city boundaries.', view:'commons' },
+    { at:36, label:'Worst cases', title:'Turn on every worst case', source:'twin/src/hazards.ts', snippet:'overlays',
+      explanation:'The final view combines all six hazard controls on the accepted design so remaining exposures are visible.', view:'all' },
+  ];
+
+  const $ = selector => document.querySelector(selector);
+  const frame = $('#twin');
+  const controls = $('#controls');
+  const play = $('#play');
+  const seek = $('#seek');
+  const chapterPicker = $('#chapters');
+  const params = new URLSearchParams(location.search);
+  let city;
+  let position = 0;
+  let startTime = 0;
+  let displayed = '';
+  let playing = false;
+  let animation;
+
+  for (const [index, chapter] of chapters.entries()) {
+    chapterPicker.add(new Option(chapter.label, String(index)));
+  }
+
+  function sizeTwin() {
+    const viewport = $('#viewport');
+    const scale = Math.min(viewport.clientWidth / 1440, viewport.clientHeight / 900);
+    frame.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+  }
+  new ResizeObserver(sizeTwin).observe($('#viewport'));
+
+  const duration = 40;
+  const cues = [
+    {at:5, selector:'#chat-open', label:'Open City chat',
+      then:doc=>doc.querySelector('.chat-round')?.scrollIntoView({block:'start'})},
+    {at:9.7, selector:'#chat-close', label:'Close City chat'},
+    {at:11.1, selector:'#original', label:'Switch to Original'},
+    {at:12.8, selector:'#switches [data-hazard="wildfire"]', label:'Turn on Wildfire',
+      then:()=>city.goTo('wildfire')},
+    {at:16.5, selector:'#utopia', label:'Switch to Utopia'},
+    {at:21, selector:'#cards [data-hazard="wildfire"] > details > summary', label:'Open hazard details'},
+    {at:24, selector:'#cards [data-source="ledger"][data-key="hazard.wildfire.residents_in_zone"] button',
+      label:'Show the ledger receipt', scroll:true},
+    {at:28, selector:'#chat-open', label:'Open City chat',
+      then:doc=>doc.querySelector('[data-change="r6-commons-central-terraces"]')?.scrollIntoView({block:'center'})},
+    {at:30.8, selector:'[data-change="r6-commons-central-terraces"] .change-link', label:'Show Central Terraces on the map',
+      then:()=>city.setAll(false)},
+    {at:32.3, selector:'#chat-close', label:'Reveal the map'},
+    {at:34, selector:'.change-popup .change-more > summary', label:'Open boundary evidence', scroll:true},
+    {at:35.7, selector:'.maplibregl-popup-close-button', label:'Close commons details', scroll:true},
+    {at:36.7, selector:'#overview', label:'Return to Overview'},
+    {at:37.9, selector:'#all', label:'Turn on all worst cases'},
+  ];
+
+  const cursor = $('#demo-cursor');
+  let nextCue = 0;
+  let cursorPoint;
+  let lastClick;
+  let acquisition = -1;
+  let seeking = false;
+  let seekRequest = 0;
+
+  function targetPoint(target) {
+    const box = target.getBoundingClientRect();
+    const iframe = frame.getBoundingClientRect();
+    const viewport = $('#viewport').getBoundingClientRect();
+    const scale = iframe.width / frame.offsetWidth;
+    return {
+      x:iframe.left - viewport.left + (box.left + box.width / 2) * scale,
+      y:iframe.top - viewport.top + (box.top + box.height / 2) * scale,
+    };
+  }
+
+  function placeCursor(point, label) {
+    cursor.hidden = false;
+    cursor.style.transform = 'translate(' + point.x + 'px,' + point.y + 'px)';
+    cursor.classList.toggle('label-left', point.x > $('#viewport').clientWidth - 230);
+    $('#cursor-label').textContent = label;
+  }
+
+  function clickCue(cue, animate) {
+    const doc = frame.contentDocument;
+    const target = doc.querySelector(cue.selector);
+    if (!target) return false;
+    if (cue.scroll) target.scrollIntoView({block:'nearest'});
+    if (animate) {
+      cursorPoint = targetPoint(target);
+      placeCursor(cursorPoint, 'Click · ' + cue.label);
+      cursor.classList.remove('pressed');
+      void cursor.offsetWidth;
+      cursor.classList.add('pressed');
+      lastClick = {at:position, label:cue.label};
+    }
+    target.click();
+    cue.then?.(doc);
+    return true;
+  }
+
+  function advanceCursor() {
+    let cue = cues[nextCue];
+    while (cue && position >= cue.at && clickCue(cue, true)) {
+      nextCue += 1;
+      acquisition = -1;
+      cue = cues[nextCue];
+    }
+    if (cue && position >= cue.at - .85) {
+      const target = frame.contentDocument.querySelector(cue.selector);
+      if (!target) return;
+      if (acquisition !== nextCue) {
+        if (cue.scroll) target.scrollIntoView({block:'nearest'});
+        acquisition = nextCue;
+      }
+      const end = targetPoint(target);
+      const start = cursorPoint ?? {x:$('#viewport').clientWidth * .5,y:$('#viewport').clientHeight * .7};
+      const progress = Math.min(1, Math.max(0, (position - cue.at + .85) / .66));
+      const eased = progress * progress * (3 - 2 * progress);
+      placeCursor({x:start.x + (end.x - start.x) * eased,y:start.y + (end.y - start.y) * eased},cue.label);
+    } else if (lastClick && position - lastClick.at > .85) {
+      $('#cursor-label').textContent = '';
+    }
+  }
+
+  function render(seconds) {
+    position = Math.min(duration, Math.max(0, seconds));
+    const index = chapters.findLastIndex(chapter => chapter.at <= position);
+    const chapter = chapters[index];
+    if (displayed !== chapter.view) {
+      displayed = chapter.view;
+      $('#chapter').textContent = chapter.label;
+      $('#title').textContent = chapter.title;
+      $('#explanation').textContent = chapter.explanation;
+      $('#source').textContent = chapter.source;
+      $('#source').href = '../' + chapter.source;
+      $('#code').textContent = excerpts[chapter.snippet];
+      chapterPicker.value = String(index);
+    }
+    seek.value = position;
+    $('#time').value = '0:' + String(Math.floor(position)).padStart(2, '0') + ' / 0:40';
+  }
+
+  function nextFrame() {
+    return new Promise(resolve=>frame.contentWindow.requestAnimationFrame(resolve));
+  }
+
+  async function rebuildView(seconds) {
+    const request = ++seekRequest;
+    seeking = true;
+    cursor.hidden = true;
+    cursorPoint = lastClick = undefined;
+    acquisition = -1;
+    render(seconds);
+    city.toggleChat(false);
+    frame.contentDocument.querySelector('.maplibregl-popup-close-button')?.click();
+    city.setWorld('utopia');
+    city.setAll(false);
+    city.goTo('overview');
+    await nextFrame();
+    if (request !== seekRequest) return;
+    nextCue = 0;
+    for (const cue of cues) {
+      if (request !== seekRequest) return;
+      if (cue.at > seconds) break;
+      clickCue(cue, false);
+      nextCue += 1;
+      await nextFrame();
+    }
+    if (request === seekRequest) seeking = false;
+  }
+
+  function pause() {
+    playing = false;
+    cancelAnimationFrame(animation);
+    play.textContent = 'Play walkthrough';
+  }
+  function tick(now) {
+    render((now - startTime) / 1000);
+    advanceCursor();
+    if (position >= duration) pause();
+    else animation = requestAnimationFrame(tick);
+  }
+  async function toggle() {
+    if (!city || seeking) return;
+    if (playing) { pause(); return; }
+    if (position >= duration) await rebuildView(0);
+    playing = true;
+    startTime = performance.now() - position * 1000;
+    play.textContent = 'Pause';
+    animation = requestAnimationFrame(tick);
+  }
+
+  function jump(seconds) { pause(); rebuildView(seconds); }
+  play.onclick = toggle;
+  $('#restart').onclick = () => jump(0);
+  seek.onchange = () => jump(Number(seek.value));
+  chapterPicker.onchange = () => jump(chapters[Number(chapterPicker.value)].at);
+  $('#full').onclick = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  function shortcuts(event) {
+    if (event.key.toLowerCase() === 'h') controls.hidden = !controls.hidden;
+    if (event.code === 'Space' && !event.target.matches('button,input,select,textarea,[contenteditable]')) {
+      event.preventDefault();
+      toggle();
+    }
+  }
+  addEventListener('keydown', shortcuts);
+  controls.hidden = params.has('record');
+  const initial = Number(params.get('t'));
+  render(Number.isFinite(initial) ? initial : 0);
+
+  const readyBy = performance.now() + 30000;
+  const connect = setInterval(async () => {
+    const app = frame.contentWindow.__twin;
+    if (app?.ready && app.utopia?.slug === 'current-best') {
+      clearInterval(connect);
+      city = app;
+      frame.contentDocument.addEventListener('keydown', shortcuts);
+      for (const control of [play, seek, chapterPicker, $('#restart')]) control.disabled = false;
+      $('#status').textContent = 'Running twin · Saved PangeAI state';
+      await rebuildView(position);
+      if (params.has('autoplay')) toggle();
+    } else if (performance.now() > readyBy) {
+      clearInterval(connect);
+      $('#status').textContent = 'Twin unavailable. Build it with npm run build in twin/, then reload.';
+    }
+  }, 150);
+</script>
+</body>
+</html>

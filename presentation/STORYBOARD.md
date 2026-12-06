@@ -1,5 +1,7 @@
 # Storyboard · MetroMind
 
+For recording the current design, use the [40-second walkthrough of the running twin](tech-demo.html) and [recording instructions](TECH_DEMO.md). The material below is the earlier draft for live narration and includes prototype results.
+
 Draft for the one-minute film (demoreel, 1920×1080) and the three-minute live flythrough at judging. Every caption below uses a number from our receipts. The table at the end gives each number's source.
 
 ## What should stick
