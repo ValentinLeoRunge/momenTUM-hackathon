@@ -1,4 +1,4 @@
-"""List unanswered requests for the Codex PangeAI connector."""
+"""List unanswered requests for the PangeAI relay."""
 import argparse
 import json
 from pathlib import Path
