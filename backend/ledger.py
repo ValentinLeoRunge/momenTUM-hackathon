@@ -8,6 +8,8 @@ from .files import BASE, RESPONSES, load, lookup
 
 POPULATION = "city.residents_2025"
 EXPOSURE = ".residents_in_zone"
+# The brief scores "fewer people and buildings in harm's way", hazard by hazard.
+BUILT = ".built_m2_in_zone"
 
 
 def factor(value, call_id, path, round_no=0):
@@ -72,7 +74,7 @@ def baseline(numbers=None):
     numbers = numbers if numbers is not None else load(BASE / "numbers.json")
     result = {}
     for key, entry in numbers.items():
-        if key.endswith(EXPOSURE) or key == POPULATION:
+        if key.endswith(EXPOSURE) or key.endswith(BUILT) or key == POPULATION:
             receipt = factor(entry["value"], entry["call_id"], entry["source"].split(": ", 1)[1])
             result[key] = metric([term(1, receipt)], entry["unit"])
     result["population.relocated"] = metric([], "people")
@@ -86,6 +88,7 @@ def grade_snapshot(previous, features, measurements, round_no):
     snapshot = copy.deepcopy({k: v for k, v in previous.items()
                               if not k.startswith("delta.") and not hazard_formula(k)})
     exposure_keys = [k for k in snapshot if k.endswith(EXPOSURE)]
+    built_keys = [k for k in snapshot if k.endswith(BUILT)]
     # Older snapshots recorded each housing allocation once per hazard, before
     # population.placed became a separate cumulative metric.
     if "population.placed" not in snapshot:
@@ -114,6 +117,15 @@ def grade_snapshot(previous, features, measurements, round_no):
                 contribution = (term(1, residents, exposure["share"]) if kind == "house"
                                 else term(-1, exposure["people"]))
                 snapshot[key]["terms"].append(contribution)
+            for key in built_keys:
+                exposure = m["hazards"].get(key.split(".")[1]) or {}
+                if kind == "house":
+                    if not exposure.get("share"):
+                        continue
+                    built = factor(p["built_m2"], None, ident + ".built_m2", round_no)
+                    snapshot[key]["terms"].append(term(1, built, exposure["share"]))
+                elif exposure.get("built"):
+                    snapshot[key]["terms"].append(term(-1, exposure["built"]))
         elif kind == "green":
             snapshot["green_area"]["terms"].append(term(1, m["area"]))
         elif kind == "energy_site":
@@ -166,7 +178,7 @@ def verify_ledger(ledger, features, responses=RESPONSES, logged=None):
                     elif f["kind"] == "design_input":
                         fid, prop = f["source_path"].rsplit(".", 1)
                         p = design[fid]
-                        if (f["call_id"] is not None or prop != "residents" or p["effect_class"] != "house"
+                        if (f["call_id"] is not None or prop not in ("residents", "built_m2") or p["effect_class"] != "house"
                                 or p["round"] != f["round"]):
                             raise ValueError("invalid housing allocation source")
                         actual = p[prop]

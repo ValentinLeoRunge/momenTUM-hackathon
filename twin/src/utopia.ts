@@ -125,6 +125,8 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     for(const [k,m] of Object.entries(ledger)){
       const hazard=/^delta\.hazard\.([a-z_]+)\.residents_in_zone$/.exec(k)?.[1]
       if(hazard&&Math.abs(m.value)>=.5)lines.push((hazardNames[hazard]??plain(hazard))+' zone: '+whole.format(Math.abs(m.value))+(m.value<0?' fewer':' more')+' people exposed')
+      const builtHazard=/^delta\.hazard\.([a-z_]+)\.built_m2_in_zone$/.exec(k)?.[1]
+      if(builtHazard&&Math.abs(m.value)>=1)lines.push((hazardNames[builtHazard]??plain(builtHazard))+' zone: '+whole.format(Math.abs(m.value))+' m²'+(m.value<0?' fewer':' more')+' buildings exposed')
     }
     const relocated=ledger['delta.population.relocated']?.value??0
     if(relocated>=.5)lines.unshift(whole.format(relocated)+' people moved to new homes')

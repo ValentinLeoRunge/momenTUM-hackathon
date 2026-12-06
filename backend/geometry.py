@@ -44,6 +44,9 @@ def resolve_geometry(spec,candidates,blocks,boundary):
     m=metric(make_valid(g.intersection(city)))
     m=union_all([p for p in parts(m) if p.area>=100])
     if m.is_empty:raise ValueError('No city polygon of at least 100 m²')
+    # Drop sub-decimetre vertices from buffered coastlines: the shape stored, logged and sent
+    # to PangeAI stays one and the same, and stays small enough to relay.
+    m=m.simplify(.1,preserve_topology=True)
     tolerance=.5
     while get_num_coordinates(m)>1950 and tolerance<100000:
         m=m.simplify(tolerance,preserve_topology=True)

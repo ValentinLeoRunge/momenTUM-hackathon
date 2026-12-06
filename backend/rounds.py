@@ -118,7 +118,7 @@ async def measure(client,features,no,audit=None):
                 if cover:row["cover"]=cover
                 for h,e in s.get("exposure",{}).items():
                     if not e.get("modelled"):continue
-                    row["hazards"].setdefault(h,{"people":value(e.get("residents_in_zone"),f"exposure.{h}.residents_in_zone"),"share":value(e.get("zone_share"),f"exposure.{h}.zone_share")})
+                    row["hazards"].setdefault(h,{"people":value(e.get("residents_in_zone"),f"exposure.{h}.residents_in_zone"),"built":value(e.get("built_m2_in_zone"),f"exposure.{h}.built_m2_in_zone"),"share":value(e.get("zone_share"),f"exposure.{h}.zone_share")})
         if observed!=expected:raise ValueError("PangeAI omitted a draft site")
     return data
 
