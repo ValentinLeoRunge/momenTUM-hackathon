@@ -39,7 +39,7 @@ Three rules are absolute: **everyone stays housed**, hazards are judged at their
 
 A failed lock goes back to the planner for repair. A rejected round is never rendered or saved.
 
-**A ledger you can audit.** Every term in `ledger.json` (residents and built-up m² per hazard zone, green area, energy yield) names its source: a PangeAI `call_id` or a labelled design input. `scripts/check_ledger.py` recomputes every value from the saved responses and fails on any mismatch.
+**A ledger you can audit.** In the current design, modeled wildfire exposure falls from 193,467 to 149,696 residents and from 9,981,157 to 8,498,503 m² of building footprint. Modeled landslide exposure falls from 140,655 to 97,137 residents and from 5,647,029 to 4,179,039 m². The full comparison covers all seven hazard measures and traces each estimate to saved PangeAI receipts and labeled design inputs. [Current ledger](twin/public/data/utopias/current-best/ledger.json) · [Full hazard comparison and live rerun](docs/qa/current-best-judging-evidence.md)
 
 **PangeAI holds the city's state.** Each accepted round is appended to a chained `save_shapes` ref, so the next round starts from the city as it now stands. Undo moves the head back one round, and every older ref stays valid.
 
