@@ -1,0 +1,16 @@
+cluster_id,label,visual_reason
+cluster-0049,new_buildings,Bright roof-like rectangles replace open slope along the settlement edge.
+cluster-0036,earthwork_or_bare_ground,Support lies mainly on graded tan ground; the small bright objects nearby do not establish roofs there.
+cluster-0099,new_buildings,New aligned rows of roof-like structures and streets replace a grading site; some support is still bare.
+cluster-0086,road,Support follows a bright access road and junction beside housing rather than the roofs.
+cluster-0071,road,Support mainly follows the wide linear corridor; a new large roof is visible at one end.
+cluster-0032,unclear,New light patches sit along a ravine-side track; the candidate pixels do not clearly resolve roofs from road or ground.
+cluster-0044,new_buildings,New roof-like patches line both sides of the formerly sparse ravine road.
+cluster-0023,new_buildings,Multiple rows of bright roof-like structures replace a darker and sparsely built area.
+cluster-0063,earthwork_or_bare_ground,A pale exposed clearing expands between existing buildings without clearly resolved new roofs.
+cluster-0089,new_buildings,Dense clusters of bright roof-like patches replace dark open terrain along the road.
+cluster-0080,unclear,There is apparent infill in a mixed area but roof changes are hard to separate from vegetation and soil at this resolution.
+cluster-0078,new_buildings,New groups of bright compact structures are visible on formerly dark ground beside the street.
+cluster-0051,new_buildings,Several large bright rectilinear roofs replace an earthworks site; use is not identifiable.
+cluster-0061,new_buildings,New blocks of housing-like roof rows and streets replace open land beside the existing estate.
+cluster-0040,earthwork_or_bare_ground,New graded pads and exposed ground dominate support near the existing track; roofs are not clear.

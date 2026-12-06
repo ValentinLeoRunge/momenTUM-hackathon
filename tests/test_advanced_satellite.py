@@ -1,3 +1,4 @@
+import csv
 import json
 
 import numpy as np
@@ -10,7 +11,7 @@ from shapely.geometry import shape
 import torch
 
 from model import satellite as base
-from model.advanced import imagery, publish, train
+from model.advanced import audit, headline, imagery, publish, train
 from model.advanced.network import CLASSES, SentinelUNet
 
 
@@ -100,6 +101,37 @@ def test_open_space_requires_developed_support_on_each_side():
     assert not publish.surrounded_by_development(built)[50, 50]
 
 
+def test_headline_counts_only_eligible_unmapped_support_before_zone_overlay():
+    score = np.zeros((22, 28))
+    score[1:8, 1:8] = .95
+    score[16:20, 18:22] = .95
+    sd = np.zeros_like(score)
+    held = np.ones_like(score, dtype=bool)
+    water = np.zeros_like(held)
+    mapped = np.zeros_like(held)
+    score[1, 1], sd[1, 2] = .90, .10
+    held[1, 3] = False
+    water[1, 4] = mapped[1, 5] = True
+    support = headline.unmapped_groups(score, sd, held, water, mapped) != 0
+    assert not support[1, 1:6].any()
+    assert not support[16:20, 18:22].any()
+    assert support.sum() == 44
+    wildfire = np.zeros_like(held)
+    wildfire[:, :5] = True
+    built = np.full_like(score, 2_500)
+    population = np.full_like(score, 20)
+    stats = headline.zone_statistics(support, held & ~water, {'wildfire': wildfire, 'landslide': held},
+                                     np.ones_like(held), built, population, 100, 50)
+    assert stats['wildfire']['candidate_area_ha'] == .24
+    assert stats['wildfire']['home_footprint_equivalents'] == 12
+    assert stats['landslide']['candidate_area_ha'] == .44
+    interval = audit.wilson(8, 15)
+    assert interval == pytest.approx((.30117, .75190), abs=.00001)
+    headline.adjust_for_audit(stats, {'positive_share': 8 / 15, 'wilson_95': interval}, 100, 50)
+    assert stats['wildfire']['audit_adjusted_area_ha'] == pytest.approx(.24 * 8 / 15)
+    assert stats['wildfire']['audit_adjusted_home_equivalents_95'] == [4, 9]
+
+
 def test_advanced_artifacts_are_aligned_and_receipted():
     output = train.OUTPUT
     doc = base.read_json(output / 'receipts.json')
@@ -108,6 +140,32 @@ def test_advanced_artifacts_are_aligned_and_receipted():
     assert all(len(f['calibration_thresholds']) == len(CLASSES) for f in metrics['fold_metrics'])
     assert set(metrics['same_holdout_comparison']) == set(base.CLASSES)
     finds = base.read_json(output / 'finds.geojson')['features']
+    report = base.read_json(output / 'headline.json')
+    assert report['pixel_area_m2'] == 100
+    assert report['receipts']['home footprint equivalents']['files']
+    precision = report['visual_audit']
+    with (output / 'audit.csv').open(newline='') as f:
+        audit_rows = list(csv.DictReader(f))
+    assert len({row['cluster_id'] for row in audit_rows}) == precision['clusters_audited']
+    assert len(audit_rows) == min(audit.SAMPLE_SIZE, precision['clusters_in_frame'])
+    assert all((output / row['chip']).is_file() and row['visual_reason'] for row in audit_rows)
+    confirmed = sum(row['label'] == 'new_buildings' for row in audit_rows)
+    assert precision['positive_share'] == confirmed / len(audit_rows)
+    assert precision['wilson_95'] == pytest.approx(audit.wilson(confirmed, len(audit_rows)))
+    with Image.open(output / 'audit_montage.png') as image:
+        image.verify()
+    for values in report['by_hazard'].values():
+        assert 0 < report['intersection']['candidate_cells'] <= values['candidate_cells']
+        assert values['candidate_cells'] <= values['screened_zone_cells'] <= values['mainland_zone_cells']
+        assert values['candidate_area_ha'] == pytest.approx(values['candidate_cells'] * .01)
+        assert values['screened_zone_fraction'] == values['screened_zone_cells'] / values['mainland_zone_cells']
+        assert values['audit_adjusted_area_ha'] == pytest.approx(
+            values['candidate_area_ha'] * precision['positive_share'])
+        assert values['home_footprint_equivalents'] == round(
+            values['candidate_area_ha'] * 10_000 * values['reference_built_share'] /
+            report['median_exported_footprint_m2'])
+    with Image.open(output / 'headline.png') as image:
+        image.verify()
     assert 0 < len(finds) == doc['counts']['polygons'] <= publish.FIND_LIMIT
     assert set(doc['counts']['by_class']) <= set(publish.STYLES)
     assert all(doc['counts']['by_class'].get(name, 0) <= cap for name, cap in publish.CLASS_LIMITS.items())
@@ -134,6 +192,7 @@ def test_advanced_artifacts_are_aligned_and_receipted():
         scores = dict(zip(seg.descriptions, seg.read()))
         scores.update(zip(change.descriptions, change.read()))
         gallery = (output.parent / 'JUDGES.md').read_text()
+        assert '(results/headline.png)' in gallery
         for f in finds:
             p = f['properties']
             geographic = transform_geom('EPSG:4326', seg.crs, f['geometry'])

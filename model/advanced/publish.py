@@ -415,7 +415,10 @@ def receipts(output, current, archive, mainland, clear, archive_valid, change_va
                       'the entire mainland reference grid, including any cells with missing hazard data.'),
         'chips and interactive map': dict(files=['finds.geojson', 'data/raw/grid_100m.tif', 'data/raw/terrain_20m.tif'],
                  step='Render both Sentinel-2 dates on the same grid with a common display stretch. Tint zoned pixels '
-                      'and outline the clipped prediction polygons; downsample map imagery to browser dimensions.')}
+                      'and outline the clipped prediction polygons; downsample map imagery to browser dimensions.'),
+        'headline analysis': dict(files=['headline.json', 'headline.png', 'model/advanced/headline.py'],
+                 step='Screen held-out change evidence outside the mapped building footprints; tabulate and map '
+                      'the area per hazard and report a home-footprint equivalent scenario separately from the finds.')}
     mainland_cells = int(mainland.sum())
     coverage = {kind: int(np.count_nonzero(mainland & (band >= base.ZONE_THRESHOLD))) for kind, band in zones.items()}
     base.write_json(output / 'receipts.json', dict(sources=previous,
@@ -466,8 +469,10 @@ def run(cache, output, threads):
     selected = shortlist(regions(cand, zones))
     points, projected = export_polygons(output, selected, tx, crs, earlier_rgb, latest_rgb, archive_valid, clear, zones)
     receipts(output, now, old, valid, clear, archive_valid, temporal, points, zones, tx, crs)
+    from model.advanced.headline import run as run_headline
+    headline = run_headline(output, (earlier_rgb, latest_rgb), (archive_valid, clear), valid, water, zones, tx, crs)
     from model.advanced.judge import render
-    render(output, points, projected, earlier_rgb, latest_rgb, zones, tx, valid)
+    render(output, points, projected, earlier_rgb, latest_rgb, zones, tx, valid, headline)
     counts = Counter(f['properties']['class_name'] for f in points)
     print(f'Published {len(points)} hazard polygons across {len(counts)} categories: {dict(counts)}', flush=True)
 

@@ -2,9 +2,27 @@
 
 Sample only the [submitted GeoJSON](results/finds.geojson). The [offline atlas](results/judge.html) shows the same finds. Download the HTML and open it in a browser for the interactive layers.
 
-Each chip shows April 2019, May 2026, then May 2026 with the primary hazard in orange and the model support outlined. Building and change clusters may be disconnected where intervening cells fail the quality gates. Populated outlines follow low-vegetation image support and do not touch the validation tile margins; they are not administrative neighbourhood boundaries.
+Each chip shows April 2019, May 2026, then May 2026 with the primary hazard in orange and the model support outlined. Building and change clusters may be disconnected where intervening cells fail the quality gates. The four held-out folds are mosaicked before polygonizing, but unscored validation margins can still cut off real development. Populated outlines follow low-vegetation image support and do not touch the validation tile margins; they are not administrative neighbourhood boundaries.
 
 Every outlined pixel is held out from its scoring model and scores at least 0.9. Each find contains at least 30 eligible pixels. Scores are against weak labels or are uncalibrated change evidence; they do not certify park use, active construction or habitability.
+
+## Headline finding
+
+**New and unmapped, April 2019–May 2026.** Any cell touched by a checked-in Overture footprint was excluded, including already-mapped new buildings. These numbers are for the screened portion of each zone, not the whole zone.
+
+The team's AI agent visually checked 15 of 15 eligible clusters against both Sentinel-2 dates. **8 of 15 (53.3%; Wilson 95% interval 30.1%–75.2%)** showed visible new buildings or settlement. Unclear cases count as not confirmed. This is a visual audit, not field truth.
+
+| Hazard | Held-out area screened | Raw candidate area | Audit-adjusted area (95% range) | Audit-adjusted home equivalents (95% range) |
+| --- | ---: | ---: | ---: | ---: |
+| Wildfire | 52.6% (945,760/1,797,028 cells) | 19.33 ha | 10.31 ha (5.82–14.53) | 441 (249–622) |
+| Landslide | 49.8% (672,958/1,350,700 cells) | 6.27 ha | 3.34 ha (1.89–4.71) | 132 (75–186) |
+
+**5.51 raw candidate ha** fall in both screened zones; do not add the totals. The adjustment applies one cluster-level share to both zones. Clusters vary in size, so this is a scenario, not measured pixel-level precision. The Wilson range is a binomial reference, not sampling uncertainty about this fully reviewed pool. It does not capture reviewer error, mapping gaps or home-size assumptions.
+The home-equivalent estimate assumes the same building coverage as existing settled cells in each zone and one median mapped footprint per home. It is not a count of new homes. The polygons may represent roads, other surfaces, or false positives; missing Overture footprints do not show that a site was unpermitted or that it is missing from an official inventory. The screen does not extrapolate to clouds or validation margins.
+
+![Map of candidate cells in wildfire and landslide zones](results/headline.png)
+
+[Audit labels and chip paths](results/audit.csv) · [Audit montage](results/audit_montage.png) · [Numbers, assumptions, and source receipts](results/headline.json). This analysis is separate from the judge sampling pool.
 
 ## region-01 · Populated built-up area
 
