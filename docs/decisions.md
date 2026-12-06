@@ -27,3 +27,11 @@ The official commune includes offshore islands. Site suggestions use the mainlan
 R1. Keep the official shaking count in every comparison and ledger. Use liquefaction as the local earthquake siting screen, following the toolkit catalogue's “via liquefaction” comparison. Proposed homes still require a recorded shaking-risk acceptance at grading when the threshold is exceeded. Seismic building design is a design measure and earns no reduction in shaking exposure. See [site selection rules](qa/site_rules.md) for the remaining screening choices and data sources.
 
 The city analyst returned an area approval prompt for analysis `f3be5f84-1b53-42ab-a2ef-5fa8bb11f9a3`. The optional brief contains zero findings pending that approval. The hotspot figure therefore uses no analyst place labels. Regenerate the ignored block cache offline with `.venv/bin/python scripts/cache_blocks.py --offline`; the toolkit responses and the issue catalog are committed.
+
+## Round design (C4)
+
+OpenAI Responses model `gpt-6.1-terra` accepts the proposal contract through strict `text.format` JSON Schema. The live endpoint rejected the optional `temperature` field, so this model uses its default sampling configuration. Each call has a 120-second deadline and the proposal is validated locally. The planner context uses one column header for the block table to reduce tokens. Numeric screening claims from the analyst stay outside the planner's evidence keys. [Provider documentation](https://developers.openai.com/api/docs/guides/structured-outputs)
+
+R12. Clamp design heights to 6–60 m. Check the population of a freely drawn clearance by intersecting its polygon with the nominal 100 m grid and distributing each cell's residents by intersected area. Use R5 for preliminary housing capacity and R6 for allocated footprint. The toolkit supplies the final moved total. Deterministic largest-remainder allocation preserves fractional GHSL residents and respects each site's capacity.
+
+The live wildfire request used 199 real block records. The model returned two interventions in 8.177 seconds. Both passed the local geometry and proposal checks. The answer disclosed that its proposed measures leave measured wildfire exposure unchanged. This was a planner check and produced no accepted city state. [Planner log](../log/planner.jsonl)

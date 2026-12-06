@@ -1,0 +1,73 @@
+"""Materialize the active feature chain as reproducible browser assets."""
+import gzip,math
+from pathlib import Path
+import numpy as np
+import shapely
+import rasterio
+from shapely.affinity import translate
+from shapely.geometry import shape,box,Point,mapping
+from .geoio import BASE,ROOT,read,save,collection,feature,metric,lonlat
+from .geometry import parts
+
+def slabs(block,target):
+    area=metric(block)
+    if not 0<target<=area.area*1.000001:raise ValueError('Planned footprint must fit the housing block')
+    xmin,ymin,xmax,ymax=area.bounds
+    # Use parallel slabs separated by twelve metres. Fewer strips leave room for larger footprints.
+    count=max(1,min(64,int((xmax-xmin)/26)))
+    while count>1:
+        width=(xmax-xmin-12*(count-1))/count
+        if width>0:
+            strips=shapely.union_all([box(xmin+i*(width+12),ymin,xmin+i*(width+12)+width,ymax) for i in range(count)])
+            available=area.intersection(strips)
+            if available.area>=target:break
+        count-=1
+    if count==1:available=area
+    bottom,top=ymin,ymax
+    for _ in range(46):
+        mid=(bottom+top)/2
+        if available.intersection(box(xmin,ymin,xmax,mid)).area<target:bottom=mid
+        else:top=mid
+    return sorted([lonlat(p) for p in parts(available.intersection(box(xmin,ymin,xmax,top))) if p.area>1e-8],key=lambda p:p.bounds)
+
+def build_variant(folder,features,baseline_dir=None,terrain_path=None):
+    folder=Path(folder);base=Path(baseline_dir or BASE)
+    features=list(features.get('features',[]) if isinstance(features,dict) else features)
+    features=sorted(features,key=lambda f:(f['properties'].get('round',0),str(f['properties'].get('intervention_id',f.get('id')))))
+    markers=[];seen=[];new=[];clears=[]
+    for f in features:
+        g=shape(f['geometry']);props=f['properties'];kind=props['effect_class'];ident=props.get('intervention_id',f.get('id'))
+        if kind=='relocate_out':clears.append(g)
+        point=g.interpolate(.5,normalized=True) if g.geom_type in ('LineString','MultiLineString') else g.representative_point()
+        m=metric(point)
+        original=m
+        number=0
+        while any(m.distance(prior)<10 for prior in seen):
+            number+=1
+            angle=number*2.399963
+            m=translate(original,11*math.sqrt(number)*math.cos(angle),11*math.sqrt(number)*math.sin(angle))
+        seen.append(m)
+        markers.append(feature(ident,lonlat(m),{'intervention_id':ident,'round':props['round'],'effect_class':kind,'scored':props['scored'],'title':props.get('type',kind),'icon':kind}))
+        if kind=='house':
+            tags=props.get('zone_shares') or {}
+            for i,slab in enumerate(slabs(g,props['built_m2'])):
+                new.append(feature(f"{ident}-slab-{i}",slab,dict(src='design_input',round=props['round'],intervention_id=ident,h=props['height_m'],h_src='design_input',ground_m=None,**{'z_'+k:int(float(v)>=.5) for k,v in tags.items()})))
+    if new:
+        with rasterio.open(terrain_path or ROOT/'data/raw/terrain_20m.tif') as ds:
+            samples=ds.sample([shape(f['geometry']).centroid.coords[0] for f in new],indexes=1,masked=True)
+            for f,v in zip(new,samples):
+                if np.ma.is_masked(v[0]) or not np.isfinite(v[0]):raise ValueError('No terrain measurement at housing site')
+                f['properties']['ground_m']=round(float(v[0]),1)
+    existing=read(base/'buildings.geojson')['features']
+    all_count=len(existing)
+    if clears:
+        centroids=shapely.centroid([shape(f['geometry']) for f in existing])
+        removed=shapely.covers(shapely.union_all(clears),centroids)
+        existing=[f for f,clear in zip(existing,removed) if not clear]
+    for f in existing:f['properties'].update(src='baseline',round=0,intervention_id=None)
+    save(folder/'buildings.geojson',collection(existing+new))
+    data=(folder/'buildings.geojson').read_bytes()
+    (folder/'buildings.geojson.gz').write_bytes(gzip.compress(data,compresslevel=6,mtime=0))
+    save(folder/'interventions.geojson',collection(features))
+    save(folder/'markers.geojson',collection(markers))
+    return {'baseline':all_count,'cleared':all_count-len(existing),'new':len(new),'building_count':len(existing)+len(new),'markers':len(markers)}
