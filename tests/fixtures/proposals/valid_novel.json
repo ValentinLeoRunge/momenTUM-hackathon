@@ -1,0 +1,32 @@
+{
+  "interventions": [
+    {
+      "id": "escape",
+      "type": "Accessible escape corridor",
+      "effect_class": "none",
+      "geometry": {
+        "source": "line_buffer",
+        "ids": null,
+        "wkt": "LINESTRING (-71.615 -33.061,-71.611 -33.060)",
+        "buffer_m": 10
+      },
+      "addresses": [
+        "free"
+      ],
+      "answers_findings": [
+        "access"
+      ],
+      "idea_source": "planner",
+      "rationale": "Provide public green space.",
+      "height_m": null,
+      "residents_share": null
+    }
+  ],
+  "accepted_risks": [],
+  "reply": {
+    "headline": "Connect the hillside paths",
+    "approach": "unscored_only",
+    "explanation": "Use the selected sites.",
+    "limits": "No measured count changes."
+  }
+}

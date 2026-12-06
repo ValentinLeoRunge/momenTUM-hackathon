@@ -1,0 +1,125 @@
+{
+  "head": 2,
+  "rounds": [
+    {
+      "round": 1,
+      "request": {
+        "goal": "safety",
+        "issue": "wildfire",
+        "text": "Move exposed homes.",
+        "constraints": {
+          "max_relocated_share": null,
+          "keep_historic_core": false
+        }
+      },
+      "state_ref": "fixture-state-1",
+      "save_call_ids": [
+        "fixture-save-1"
+      ],
+      "feature_count": 2,
+      "ledger": {
+        "hazard.wildfire.residents_in_zone": {
+          "value": 0,
+          "unit": "people",
+          "terms": [
+            {
+              "sign": 1,
+              "factors": [
+                {
+                  "value": 100,
+                  "kind": "pangeai",
+                  "call_id": "fixture-toolkit",
+                  "source_path": "fixture.exposed",
+                  "round": 0
+                }
+              ]
+            },
+            {
+              "sign": -1,
+              "factors": [
+                {
+                  "value": 100,
+                  "kind": "pangeai",
+                  "call_id": "fixture-toolkit",
+                  "source_path": "fixture.moved",
+                  "round": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analysis_ids": [],
+      "status": "accepted"
+    },
+    {
+      "round": 2,
+      "request": {
+        "goal": "quality",
+        "issue": "green",
+        "text": "Create a public garden.",
+        "constraints": {
+          "max_relocated_share": null,
+          "keep_historic_core": false
+        }
+      },
+      "state_ref": "fixture-state-2",
+      "save_call_ids": [
+        "fixture-save-2"
+      ],
+      "feature_count": 3,
+      "ledger": {
+        "hazard.wildfire.residents_in_zone": {
+          "value": 0,
+          "unit": "people",
+          "terms": [
+            {
+              "sign": 1,
+              "factors": [
+                {
+                  "value": 100,
+                  "kind": "pangeai",
+                  "call_id": "fixture-toolkit",
+                  "source_path": "fixture.exposed",
+                  "round": 0
+                }
+              ]
+            },
+            {
+              "sign": -1,
+              "factors": [
+                {
+                  "value": 100,
+                  "kind": "pangeai",
+                  "call_id": "fixture-toolkit",
+                  "source_path": "fixture.moved",
+                  "round": 1
+                }
+              ]
+            }
+          ]
+        },
+        "green_area": {
+          "value": 40000,
+          "unit": "m²",
+          "terms": [
+            {
+              "sign": 1,
+              "factors": [
+                {
+                  "value": 40000,
+                  "kind": "pangeai",
+                  "call_id": "fixture-toolkit",
+                  "source_path": "fixture.area",
+                  "round": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "analysis_ids": [],
+      "status": "accepted"
+    }
+  ]
+}

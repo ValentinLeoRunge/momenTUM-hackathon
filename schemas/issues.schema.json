@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "goal": {
+        "type": "string",
+        "enum": [
+          "safety",
+          "quality"
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "metric": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "layers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "hint_effect_classes": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "enum": [
+            "relocate_out",
+            "house",
+            "green",
+            "energy_site",
+            "none"
+          ]
+        }
+      },
+      "relocation_effect": {
+        "type": "string",
+        "enum": [
+          "none",
+          "weak",
+          "measurable"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "goal",
+      "title",
+      "metric",
+      "layers",
+      "hint_effect_classes",
+      "relocation_effect"
+    ]
+  }
+}

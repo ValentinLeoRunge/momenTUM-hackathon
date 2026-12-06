@@ -1,0 +1,50 @@
+{
+  "hazard.wildfire.residents_in_zone": {
+    "value": 0,
+    "unit": "people",
+    "terms": [
+      {
+        "sign": 1,
+        "factors": [
+          {
+            "value": 100,
+            "kind": "pangeai",
+            "call_id": "fixture-toolkit",
+            "source_path": "fixture.exposed",
+            "round": 0
+          }
+        ]
+      },
+      {
+        "sign": -1,
+        "factors": [
+          {
+            "value": 100,
+            "kind": "pangeai",
+            "call_id": "fixture-toolkit",
+            "source_path": "fixture.moved",
+            "round": 1
+          }
+        ]
+      }
+    ]
+  },
+  "green_area": {
+    "value": 40000,
+    "unit": "m²",
+    "terms": [
+      {
+        "sign": 1,
+        "factors": [
+          {
+            "value": 40000,
+            "kind": "pangeai",
+            "call_id": "fixture-toolkit",
+            "source_path": "fixture.area",
+            "round": 2
+          }
+        ]
+      }
+    ]
+  }
+}

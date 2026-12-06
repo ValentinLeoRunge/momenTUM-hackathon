@@ -1,0 +1,55 @@
+{
+  "interventions": [
+    {
+      "id": "move",
+      "type": "Voluntary move",
+      "effect_class": "relocate_out",
+      "geometry": {
+        "source": "candidate",
+        "ids": [
+          "clear"
+        ],
+        "wkt": null,
+        "buffer_m": null
+      },
+      "addresses": [
+        "wildfire"
+      ],
+      "answers_findings": [
+        "risk"
+      ],
+      "idea_source": "suggested_site",
+      "rationale": "Prioritize exposed homes.",
+      "height_m": null,
+      "residents_share": null
+    },
+    {
+      "id": "homes",
+      "type": "Terraced homes",
+      "effect_class": "house",
+      "geometry": {
+        "source": "wkt",
+        "ids": null,
+        "wkt": "POLYGON ((0 0,1 1,0 1,1 0,0 0))",
+        "buffer_m": null
+      },
+      "addresses": [
+        "wildfire"
+      ],
+      "answers_findings": [
+        "risk"
+      ],
+      "idea_source": "suggested_site",
+      "rationale": "Keep neighbours together on the plateau.",
+      "height_m": 12,
+      "residents_share": 1
+    }
+  ],
+  "accepted_risks": [],
+  "reply": {
+    "headline": "Move exposed homes",
+    "approach": "relocation",
+    "explanation": "Use the selected sites.",
+    "limits": "Only supported changes affect the ledger."
+  }
+}

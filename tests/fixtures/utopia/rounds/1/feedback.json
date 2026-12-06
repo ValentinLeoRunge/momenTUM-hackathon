@@ -1,0 +1,45 @@
+{
+  "based_on_round": 0,
+  "findings": [
+    {
+      "id": "risk",
+      "issue": "wildfire",
+      "source": "toolkit",
+      "kind": "hotspot",
+      "block_ids": [
+        "block_west"
+      ],
+      "hexes": [],
+      "place_names": [],
+      "metrics": {
+        "exposed": {
+          "value": 100,
+          "unit": "people",
+          "source_path": "fixture.exposed",
+          "call_id": "fixture-toolkit"
+        }
+      },
+      "text": "Synthetic test finding"
+    },
+    {
+      "id": "access",
+      "issue": "wildfire",
+      "source": "analyst",
+      "kind": "idea",
+      "block_ids": [
+        "block_west"
+      ],
+      "hexes": [],
+      "place_names": [],
+      "metrics": {
+        "exposed": {
+          "value": 100,
+          "unit": "people",
+          "source_path": "fixture.exposed",
+          "analysis_id": "fixture-analyst"
+        }
+      },
+      "text": "Synthetic test finding"
+    }
+  ]
+}

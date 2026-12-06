@@ -1,0 +1,45 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "fixture_house",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.612,
+              -33.065
+            ],
+            [
+              -71.612,
+              -33.063
+            ],
+            [
+              -71.61399999999999,
+              -33.063
+            ],
+            [
+              -71.61399999999999,
+              -33.065
+            ],
+            [
+              -71.612,
+              -33.065
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "h": 12,
+        "h_src": "design_input",
+        "ground_m": 0,
+        "z_wildfire": 0,
+        "src": "design_input",
+        "round": 1,
+        "intervention_id": "homes"
+      }
+    }
+  ]
+}

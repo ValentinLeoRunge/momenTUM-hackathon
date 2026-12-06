@@ -1,0 +1,9 @@
+{
+  "goal": "safety",
+  "issue": "wildfire",
+  "text": "Move exposed homes.",
+  "constraints": {
+    "max_relocated_share": null,
+    "keep_historic_core": false
+  }
+}

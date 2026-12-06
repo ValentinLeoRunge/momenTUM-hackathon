@@ -22,3 +22,19 @@
 Keep the official population housed. Add the utopia variant, compare like-for-like hazard exposure, and record the before-and-after tour.
 
 A separate Chromium smoke run also passed at the Pages subpath `/momenTUM-hackathon/` on a plain local static server, including building selection and hillside exposure. [GitHub deployment run](https://github.com/ValentinLeoRunge/momenTUM-hackathon/actions/runs/47597670015).
+
+## Phase two · Utopia chat
+
+| Phase | Deliverable | Status |
+|---|---|---|
+| C1 | Contracts, fixtures and regression checks | DONE |
+| C2 | Backend, PangeAI client and probes | Pending |
+| C3 | City cache and issue catalogue | Pending |
+| C4 | Feedback, planner and geometry | Pending |
+| C5 | Ledger, locks and saved cities | Pending |
+| C6 | Chat and map changes | Pending |
+| C7 | Real demo, re-runs and public deployment | Pending |
+
+Live planner setup requires the chosen provider’s key in the local ignored `.env`. See [the phase-two plan](../UTOPIA_CHAT_BUILD.md) and [configuration example](../.env.example).
+
+C1 — DONE — All seven contracts and the two-round fixture are committed. Receipt checks, 20 Python tests, the baseline diff check, the production build and four Chromium specs passed. Live execution awaits the local planner key under section 0.1(b) of the plan.

@@ -13,3 +13,7 @@ Official scoring boundary `3f0ba727d07dd132` (receipt `636d7db8eb25ea4e`) includ
 | hot_days | 0 |
 
 The input scene supplies the dim surrounding map. All overlays and building tags are clipped to the mainland preview. Bookmarks point to the most populated qualifying grid cells in distinct mapped areas, with a western-sector view. They use descriptive labels because the export does not establish named neighborhood boundaries. Coastal shading uses the returned zone fraction. The offshore water level is available from the city receipt; the export contains no per-cell coastal depth.
+
+## Utopia chat groundwork
+
+Phase two starts from the existing phase-one atlas. There are no earlier U-phase checkpoints to migrate. Keep regression fixtures under `tests/fixtures/` so the public picker cannot display synthetic data. The regression runner uses xdist's file-level scheduling because the baseline determinism test rebuilds GIS assets shared by the other tests in that file. The current GitHub Pages destination returned HTTP 404 during the phase-two preflight.

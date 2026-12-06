@@ -1,0 +1,110 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "clear",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.616,
+              -33.065
+            ],
+            [
+              -71.616,
+              -33.063
+            ],
+            [
+              -71.618,
+              -33.063
+            ],
+            [
+              -71.618,
+              -33.065
+            ],
+            [
+              -71.616,
+              -33.065
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "clear",
+        "capacity": 0
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "site",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.612,
+              -33.065
+            ],
+            [
+              -71.612,
+              -33.063
+            ],
+            [
+              -71.61399999999999,
+              -33.063
+            ],
+            [
+              -71.61399999999999,
+              -33.065
+            ],
+            [
+              -71.612,
+              -33.065
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "housing",
+        "capacity": 100
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "park",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.608,
+              -33.065
+            ],
+            [
+              -71.608,
+              -33.063
+            ],
+            [
+              -71.61,
+              -33.063
+            ],
+            [
+              -71.61,
+              -33.065
+            ],
+            [
+              -71.608,
+              -33.065
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "kind": "green",
+        "capacity": 0
+      }
+    }
+  ]
+}

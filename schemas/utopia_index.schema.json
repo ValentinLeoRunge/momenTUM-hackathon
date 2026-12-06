@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "name": {
+        "type": "string"
+      },
+      "slug": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:[-_][a-z0-9]+)*$"
+      },
+      "created_utc": {
+        "type": "string"
+      },
+      "rounds": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "head_state_ref": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "data_version": {
+        "type": "string"
+      },
+      "planner_model": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "name",
+      "slug",
+      "created_utc",
+      "rounds",
+      "head_state_ref",
+      "data_version",
+      "planner_model"
+    ]
+  }
+}

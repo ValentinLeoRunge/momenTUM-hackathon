@@ -1,0 +1,29 @@
+[
+  {
+    "id": "wildfire",
+    "goal": "safety",
+    "title": "Wildfire",
+    "metric": "hazard.wildfire.residents_in_zone",
+    "layers": [
+      "wildfire"
+    ],
+    "hint_effect_classes": [
+      "relocate_out",
+      "house"
+    ],
+    "relocation_effect": "measurable"
+  },
+  {
+    "id": "green",
+    "goal": "quality",
+    "title": "Green space",
+    "metric": "green_area",
+    "layers": [
+      "greenness"
+    ],
+    "hint_effect_classes": [
+      "green"
+    ],
+    "relocation_effect": "none"
+  }
+]

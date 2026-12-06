@@ -1,0 +1,51 @@
+{
+  "expected": "no_worse",
+  "proposal": {
+    "interventions": [
+      {
+        "id": "garden",
+        "type": "Community garden",
+        "effect_class": "green",
+        "geometry": {
+          "source": "candidate",
+          "ids": [
+            "park"
+          ],
+          "wkt": null,
+          "buffer_m": null
+        },
+        "addresses": [
+          "green"
+        ],
+        "answers_findings": [
+          "risk"
+        ],
+        "idea_source": "suggested_site",
+        "rationale": "Provide public green space.",
+        "height_m": null,
+        "residents_share": null
+      }
+    ],
+    "accepted_risks": [],
+    "reply": {
+      "headline": "Create a public garden",
+      "approach": "quality",
+      "explanation": "Use the selected sites.",
+      "limits": "Only supported changes affect the ledger."
+    }
+  },
+  "grading": {
+    "moved": 100,
+    "placed": 100,
+    "outside": false,
+    "overlap": false,
+    "house_zone_share": 0,
+    "accepted_risks": [],
+    "prior_exposed": 200,
+    "next_exposed": 201,
+    "goal": "quality",
+    "quality_before": 0,
+    "quality_after": 1,
+    "city_residents": 200000
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "head": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "round": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "request": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "goal": {
+                "type": "string",
+                "enum": [
+                  "safety",
+                  "quality"
+                ]
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "maxLength": 1000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "constraints": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "max_relocated_share": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "keep_historic_core": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "max_relocated_share",
+                  "keep_historic_core"
+                ]
+              }
+            },
+            "required": [
+              "goal",
+              "issue",
+              "text",
+              "constraints"
+            ],
+            "anyOf": [
+              {
+                "properties": {
+                  "issue": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            ]
+          },
+          "state_ref": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "save_call_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "feature_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "ledger": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string"
+                },
+                "terms": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "sign": {
+                        "enum": [
+                          -1,
+                          1
+                        ]
+                      },
+                      "factors": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            },
+                            "kind": {
+                              "type": "string",
+                              "enum": [
+                                "pangeai",
+                                "design_input"
+                              ]
+                            },
+                            "call_id": {
+                              "anyOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "source_path": {
+                              "type": "string"
+                            },
+                            "round": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "required": [
+                            "value",
+                            "kind",
+                            "call_id",
+                            "source_path",
+                            "round"
+                          ]
+                        }
+                      }
+                    },
+                    "required": [
+                      "sign",
+                      "factors"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "value",
+                "unit",
+                "terms"
+              ]
+            }
+          },
+          "analysis_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "accepted"
+            ]
+          }
+        },
+        "required": [
+          "round",
+          "request",
+          "state_ref",
+          "save_call_ids",
+          "feature_count",
+          "ledger",
+          "analysis_ids",
+          "status"
+        ]
+      }
+    }
+  },
+  "required": [
+    "head",
+    "rounds"
+  ]
+}

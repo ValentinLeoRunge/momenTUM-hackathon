@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "based_on_round": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "toolkit"
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "hotspot",
+                  "safe_land",
+                  "city_wide",
+                  "scarcity",
+                  "quality_gap",
+                  "siting"
+                ]
+              },
+              "block_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "hexes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "place_names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "metrics": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "source_path": {
+                      "type": "string"
+                    },
+                    "call_id": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "source_path",
+                    "call_id"
+                  ]
+                }
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "issue",
+              "source",
+              "kind",
+              "block_ids",
+              "hexes",
+              "place_names",
+              "metrics",
+              "text"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "type": "string",
+                "enum": [
+                  "analyst"
+                ]
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "idea"
+                ]
+              },
+              "block_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "hexes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "place_names": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "metrics": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "value": {
+                      "type": "number"
+                    },
+                    "unit": {
+                      "type": "string"
+                    },
+                    "source_path": {
+                      "type": "string"
+                    },
+                    "analysis_id": {
+                      "type": "string",
+                      "pattern": "\\S"
+                    }
+                  },
+                  "required": [
+                    "value",
+                    "unit",
+                    "source_path",
+                    "analysis_id"
+                  ]
+                }
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "issue",
+              "source",
+              "kind",
+              "block_ids",
+              "hexes",
+              "place_names",
+              "metrics",
+              "text"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "based_on_round",
+    "findings"
+  ]
+}

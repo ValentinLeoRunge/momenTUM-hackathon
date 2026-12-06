@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "goal": {
+      "type": "string",
+      "enum": [
+        "safety",
+        "quality"
+      ]
+    },
+    "issue": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "text": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 1000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "max_relocated_share": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "keep_historic_core": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "max_relocated_share",
+        "keep_historic_core"
+      ]
+    }
+  },
+  "required": [
+    "goal",
+    "issue",
+    "text",
+    "constraints"
+  ],
+  "anyOf": [
+    {
+      "properties": {
+        "issue": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    {
+      "properties": {
+        "text": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    }
+  ]
+}

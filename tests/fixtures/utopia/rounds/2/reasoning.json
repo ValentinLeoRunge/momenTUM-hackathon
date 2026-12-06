@@ -1,0 +1,142 @@
+{
+  "request": {
+    "goal": "quality",
+    "issue": "green",
+    "text": "Create a public garden.",
+    "constraints": {
+      "max_relocated_share": null,
+      "keep_historic_core": false
+    }
+  },
+  "reply": {
+    "headline": "Create a public garden",
+    "approach": "quality",
+    "explanation": "Use the selected sites.",
+    "limits": "Only supported changes affect the ledger."
+  },
+  "interventions": [
+    {
+      "intervention_id": "garden",
+      "round": 2,
+      "scored": true,
+      "type": "Community garden",
+      "effect_class": "green",
+      "idea_source": "suggested_site",
+      "addresses": [
+        "green"
+      ],
+      "rationale": "Provide public green space.",
+      "answers_findings": [
+        "risk"
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.608,
+              -33.065
+            ],
+            [
+              -71.608,
+              -33.063
+            ],
+            [
+              -71.61,
+              -33.063
+            ],
+            [
+              -71.61,
+              -33.065
+            ],
+            [
+              -71.608,
+              -33.065
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "interventions": [
+          {
+            "id": "garden",
+            "type": "Community garden",
+            "effect_class": "green",
+            "geometry": {
+              "source": "candidate",
+              "ids": [
+                "park"
+              ],
+              "wkt": null,
+              "buffer_m": null
+            },
+            "addresses": [
+              "green"
+            ],
+            "answers_findings": [
+              "risk"
+            ],
+            "idea_source": "suggested_site",
+            "rationale": "Provide public green space.",
+            "height_m": null,
+            "residents_share": null
+          }
+        ],
+        "accepted_risks": [],
+        "reply": {
+          "headline": "Create a public garden",
+          "approach": "quality",
+          "explanation": "Use the selected sites.",
+          "limits": "Only supported changes affect the ledger."
+        }
+      },
+      "violations": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "risk",
+      "issue": "wildfire",
+      "source": "toolkit",
+      "kind": "hotspot",
+      "block_ids": [
+        "block_west"
+      ],
+      "hexes": [],
+      "place_names": [],
+      "metrics": {
+        "exposed": {
+          "value": 100,
+          "unit": "people",
+          "source_path": "fixture.exposed",
+          "call_id": "fixture-toolkit"
+        }
+      },
+      "text": "Synthetic test finding"
+    },
+    {
+      "id": "access",
+      "issue": "wildfire",
+      "source": "analyst",
+      "kind": "idea",
+      "block_ids": [
+        "block_west"
+      ],
+      "hexes": [],
+      "place_names": [],
+      "metrics": {
+        "exposed": {
+          "value": 100,
+          "unit": "people",
+          "source_path": "fixture.exposed",
+          "analysis_id": "fixture-analyst"
+        }
+      },
+      "text": "Synthetic test finding"
+    }
+  ]
+}

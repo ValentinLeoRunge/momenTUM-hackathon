@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "interventions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "effect_class": {
+            "type": "string",
+            "enum": [
+              "relocate_out",
+              "house",
+              "green",
+              "energy_site",
+              "none"
+            ]
+          },
+          "geometry": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source": {
+                "type": "string",
+                "enum": [
+                  "candidate",
+                  "blocks",
+                  "h3",
+                  "wkt",
+                  "line_buffer"
+                ]
+              },
+              "ids": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "wkt": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "buffer_m": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "source",
+              "ids",
+              "wkt",
+              "buffer_m"
+            ]
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answers_findings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "idea_source": {
+            "type": "string",
+            "enum": [
+              "suggested_site",
+              "analyst",
+              "planner"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "height_m": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "residents_share": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "effect_class",
+          "geometry",
+          "addresses",
+          "answers_findings",
+          "idea_source",
+          "rationale",
+          "height_m",
+          "residents_share"
+        ]
+      }
+    },
+    "accepted_risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intervention_id": {
+            "type": "string"
+          },
+          "hazard": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "intervention_id",
+          "hazard",
+          "reason"
+        ]
+      }
+    },
+    "reply": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "approach": {
+          "type": "string",
+          "enum": [
+            "relocation",
+            "quality",
+            "unscored_only",
+            "mixed"
+          ]
+        },
+        "explanation": {
+          "type": "string"
+        },
+        "limits": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "headline",
+        "approach",
+        "explanation",
+        "limits"
+      ]
+    }
+  },
+  "required": [
+    "interventions",
+    "accepted_risks",
+    "reply"
+  ]
+}

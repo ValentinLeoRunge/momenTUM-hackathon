@@ -10,3 +10,7 @@ playwright-report/
 .pytest_cache/
 *.part
 data/raw/s2_scene.tif
+.env
+twin/public/data/utopias/_draft/
+twin/public/data/utopias/_cache/
+log/.started-C*

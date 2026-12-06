@@ -1,0 +1,207 @@
+{
+  "request": {
+    "goal": "safety",
+    "issue": "wildfire",
+    "text": "Move exposed homes.",
+    "constraints": {
+      "max_relocated_share": null,
+      "keep_historic_core": false
+    }
+  },
+  "reply": {
+    "headline": "Move exposed homes",
+    "approach": "relocation",
+    "explanation": "Use the selected sites.",
+    "limits": "Only supported changes affect the ledger."
+  },
+  "interventions": [
+    {
+      "intervention_id": "move",
+      "round": 1,
+      "scored": true,
+      "type": "Voluntary move",
+      "effect_class": "relocate_out",
+      "idea_source": "suggested_site",
+      "addresses": [
+        "wildfire"
+      ],
+      "rationale": "Prioritize exposed homes.",
+      "answers_findings": [
+        "risk"
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.616,
+              -33.065
+            ],
+            [
+              -71.616,
+              -33.063
+            ],
+            [
+              -71.618,
+              -33.063
+            ],
+            [
+              -71.618,
+              -33.065
+            ],
+            [
+              -71.616,
+              -33.065
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "intervention_id": "homes",
+      "round": 1,
+      "scored": true,
+      "type": "Terraced homes",
+      "effect_class": "house",
+      "idea_source": "suggested_site",
+      "addresses": [
+        "wildfire"
+      ],
+      "rationale": "Keep neighbours together on the plateau.",
+      "answers_findings": [
+        "risk"
+      ],
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.612,
+              -33.065
+            ],
+            [
+              -71.612,
+              -33.063
+            ],
+            [
+              -71.61399999999999,
+              -33.063
+            ],
+            [
+              -71.61399999999999,
+              -33.065
+            ],
+            [
+              -71.612,
+              -33.065
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "proposal": {
+        "interventions": [
+          {
+            "id": "move",
+            "type": "Voluntary move",
+            "effect_class": "relocate_out",
+            "geometry": {
+              "source": "candidate",
+              "ids": [
+                "clear"
+              ],
+              "wkt": null,
+              "buffer_m": null
+            },
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "risk"
+            ],
+            "idea_source": "suggested_site",
+            "rationale": "Prioritize exposed homes.",
+            "height_m": null,
+            "residents_share": null
+          },
+          {
+            "id": "homes",
+            "type": "Terraced homes",
+            "effect_class": "house",
+            "geometry": {
+              "source": "candidate",
+              "ids": [
+                "site"
+              ],
+              "wkt": null,
+              "buffer_m": null
+            },
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "risk"
+            ],
+            "idea_source": "suggested_site",
+            "rationale": "Keep neighbours together on the plateau.",
+            "height_m": 12,
+            "residents_share": 1
+          }
+        ],
+        "accepted_risks": [],
+        "reply": {
+          "headline": "Move exposed homes",
+          "approach": "relocation",
+          "explanation": "Use the selected sites.",
+          "limits": "Only supported changes affect the ledger."
+        }
+      },
+      "violations": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "risk",
+      "issue": "wildfire",
+      "source": "toolkit",
+      "kind": "hotspot",
+      "block_ids": [
+        "block_west"
+      ],
+      "hexes": [],
+      "place_names": [],
+      "metrics": {
+        "exposed": {
+          "value": 100,
+          "unit": "people",
+          "source_path": "fixture.exposed",
+          "call_id": "fixture-toolkit"
+        }
+      },
+      "text": "Synthetic test finding"
+    },
+    {
+      "id": "access",
+      "issue": "wildfire",
+      "source": "analyst",
+      "kind": "idea",
+      "block_ids": [
+        "block_west"
+      ],
+      "hexes": [],
+      "place_names": [],
+      "metrics": {
+        "exposed": {
+          "value": 100,
+          "unit": "people",
+          "source_path": "fixture.exposed",
+          "analysis_id": "fixture-analyst"
+        }
+      },
+      "text": "Synthetic test finding"
+    }
+  ]
+}

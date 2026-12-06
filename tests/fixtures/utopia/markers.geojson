@@ -1,0 +1,77 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "move",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.61699999999999,
+          -33.064
+        ]
+      },
+      "properties": {
+        "title": "Voluntary move",
+        "icon": "relocate_out",
+        "intervention_id": "move",
+        "round": 1,
+        "scored": true,
+        "type": "Voluntary move",
+        "effect_class": "relocate_out",
+        "idea_source": "suggested_site",
+        "addresses": [
+          "wildfire"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "homes",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.613,
+          -33.064
+        ]
+      },
+      "properties": {
+        "title": "Terraced homes",
+        "icon": "house",
+        "intervention_id": "homes",
+        "round": 1,
+        "scored": true,
+        "type": "Terraced homes",
+        "effect_class": "house",
+        "idea_source": "suggested_site",
+        "addresses": [
+          "wildfire"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "garden",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.60900000000001,
+          -33.064
+        ]
+      },
+      "properties": {
+        "title": "Community garden",
+        "icon": "green",
+        "intervention_id": "garden",
+        "round": 2,
+        "scored": true,
+        "type": "Community garden",
+        "effect_class": "green",
+        "idea_source": "suggested_site",
+        "addresses": [
+          "green"
+        ]
+      }
+    }
+  ]
+}

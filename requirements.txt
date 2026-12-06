@@ -7,3 +7,14 @@ Pillow
 mercantile
 pytest
 matplotlib
+fastapi
+uvicorn[standard]
+httpx
+jsonschema
+mcp
+python-dotenv
+sse-starlette
+pyarrow
+h3
+pytest-xdist
+pyyaml

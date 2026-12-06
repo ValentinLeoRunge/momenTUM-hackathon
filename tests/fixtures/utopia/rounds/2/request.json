@@ -1,0 +1,9 @@
+{
+  "goal": "quality",
+  "issue": "green",
+  "text": "Create a public garden.",
+  "constraints": {
+    "max_relocated_share": null,
+    "keep_historic_core": false
+  }
+}

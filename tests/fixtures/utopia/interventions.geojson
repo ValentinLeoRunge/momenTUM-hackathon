@@ -1,0 +1,131 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "move",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.616,
+              -33.065
+            ],
+            [
+              -71.616,
+              -33.063
+            ],
+            [
+              -71.618,
+              -33.063
+            ],
+            [
+              -71.618,
+              -33.065
+            ],
+            [
+              -71.616,
+              -33.065
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "intervention_id": "move",
+        "round": 1,
+        "scored": true,
+        "type": "Voluntary move",
+        "effect_class": "relocate_out",
+        "idea_source": "suggested_site",
+        "addresses": [
+          "wildfire"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "homes",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.612,
+              -33.065
+            ],
+            [
+              -71.612,
+              -33.063
+            ],
+            [
+              -71.61399999999999,
+              -33.063
+            ],
+            [
+              -71.61399999999999,
+              -33.065
+            ],
+            [
+              -71.612,
+              -33.065
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "intervention_id": "homes",
+        "round": 1,
+        "scored": true,
+        "type": "Terraced homes",
+        "effect_class": "house",
+        "idea_source": "suggested_site",
+        "addresses": [
+          "wildfire"
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "garden",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -71.608,
+              -33.065
+            ],
+            [
+              -71.608,
+              -33.063
+            ],
+            [
+              -71.61,
+              -33.063
+            ],
+            [
+              -71.61,
+              -33.065
+            ],
+            [
+              -71.608,
+              -33.065
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "intervention_id": "garden",
+        "round": 2,
+        "scored": true,
+        "type": "Community garden",
+        "effect_class": "green",
+        "idea_source": "suggested_site",
+        "addresses": [
+          "green"
+        ]
+      }
+    }
+  ]
+}
