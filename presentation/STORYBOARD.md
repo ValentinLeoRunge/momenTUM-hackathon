@@ -1,4 +1,4 @@
-# Storyboard · PromptCity
+# Storyboard · MetroMind
 
 Draft for the one-minute film (demoreel, 1920×1080) and the three-minute live flythrough at judging. Every caption below uses a number from our receipts. The table at the end gives each number's source.
 
