@@ -28,8 +28,8 @@ A separate Chromium smoke run also passed at the Pages subpath `/momenTUM-hackat
 | Phase | Deliverable | Status |
 |---|---|---|
 | C1 | Contracts, fixtures and regression checks | DONE |
-| C2 | Backend, PangeAI client and probes | Pending |
-| C3 | City cache and issue catalogue | Pending |
+| C2 | Backend, PangeAI client and probes | Client and probe receipts available; phase closeout pending |
+| C3 | City cache and issue catalogue | DONE |
 | C4 | Feedback, planner and geometry | Pending |
 | C5 | Ledger, locks and saved cities | Pending |
 | C6 | Chat and map changes | Pending |
@@ -38,3 +38,5 @@ A separate Chromium smoke run also passed at the Pages subpath `/momenTUM-hackat
 Live planner setup requires the chosen provider’s key in the local ignored `.env`. See [the phase-two plan](../UTOPIA_CHAT_BUILD.md) and [configuration example](../.env.example).
 
 C1 — DONE — All seven contracts and the two-round fixture are committed. Receipt checks, 20 Python tests, the baseline diff check, the production build and four Chromium specs passed. Live execution awaits the local planner key under section 0.1(b) of the plan.
+
+C3 — DONE — Both page series cover all 199 blocks. The largest absolute difference from official counting-hazard exposure is 0.0022%. Fifteen suggested housing sites provide design capacity for 9,456 additional residents. The optional analyst brief awaits area approval. Receipt, Python, baseline, production build and all four Chromium checks passed. [Consistency](qa/feedback_consistency.md) · [Hotspots](qa/feedback_hotspots.png) · [Site rules](qa/site_rules.md).

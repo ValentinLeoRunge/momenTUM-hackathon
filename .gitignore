@@ -14,3 +14,6 @@ data/raw/s2_scene.tif
 twin/public/data/utopias/_draft/
 twin/public/data/utopias/_cache/
 log/.started-C*
+log/relay/
+log/planner-fixture.jsonl
+log/utopia-work/

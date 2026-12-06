@@ -17,3 +17,13 @@ The input scene supplies the dim surrounding map. All overlays and building tags
 ## Utopia chat groundwork
 
 Phase two starts from the existing phase-one atlas. There are no earlier U-phase checkpoints to migrate. Keep regression fixtures under `tests/fixtures/` so the public picker cannot display synthetic data. The regression runner uses xdist's file-level scheduling because the baseline determinism test rebuilds GIS assets shared by the other tests in that file. The current GitHub Pages destination returned HTTP 404 during the phase-two preflight.
+
+The live planner uses OpenAI Responses with model `gpt-6.1-terra`. Both a model lookup and a non-stored response succeeded for this project. The planner requests a strict JSON schema through the text format and validates the response locally. [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs)
+
+## City cache (C3)
+
+The official commune includes offshore islands. Site suggestions use the mainland screening grid, while block totals include every component of the commune. The existing 199-block partition groups five-by-five cells on the toolkit's geographic population grid before merging sparsely populated neighbours. A nominal 500 m block has a latitude-dependent footprint. Clipping uses a simplified municipal outline to fit the toolkit's vertex budget. The reconciliation report quantifies the effect on counting hazards.
+
+R1. Keep the official shaking count in every comparison and ledger. Use liquefaction as the local earthquake siting screen, following the toolkit catalogue's “via liquefaction” comparison. Proposed homes still require a recorded shaking-risk acceptance at grading when the threshold is exceeded. Seismic building design is a design measure and earns no reduction in shaking exposure. See [site selection rules](qa/site_rules.md) for the remaining screening choices and data sources.
+
+The city analyst returned an area approval prompt for analysis `f3be5f84-1b53-42ab-a2ef-5fa8bb11f9a3`. The optional brief contains zero findings pending that approval. The hotspot figure therefore uses no analyst place labels. Regenerate the ignored block cache offline with `.venv/bin/python scripts/cache_blocks.py --offline`; the toolkit responses and the issue catalog are committed.

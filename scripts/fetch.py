@@ -1,6 +1,7 @@
 import argparse
 import fcntl
 import json
+import os
 import tempfile
 from pathlib import Path
 import requests
@@ -12,6 +13,8 @@ p.add_argument('dest',type=Path)
 p.add_argument('--call_id',required=True)
 p.add_argument('--tool',required=True)
 a=p.parse_args()
+if a.url == '@PANGEAI_TEMP_DOWNLOAD_URL':
+    a.url = os.environ['PANGEAI_TEMP_DOWNLOAD_URL']
 a.dest.parent.mkdir(parents=True,exist_ok=True)
 with tempfile.NamedTemporaryFile(dir=a.dest.parent, suffix='.part',delete=False) as f:
     tmp=Path(f.name)

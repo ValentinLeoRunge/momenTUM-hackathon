@@ -8,6 +8,14 @@
     "fetched_at": "2026-12-06T02:11:48.240782+00:00"
   },
   {
+    "path": "data/raw/chat_exports/5a1cafe8a9c4fa3b-grid_100m_a96b197f.tif",
+    "call_id": "5a1cafe8a9c4fa3b",
+    "tool": "export_grid",
+    "sha256": "a96b197f8bdcad7c7813790bda5bccf4979df8af9a8e54b9fe87b1b5512e8083",
+    "bytes": 1524,
+    "fetched_at": "2026-12-06T05:19:52.404360+00:00"
+  },
+  {
     "path": "data/raw/grid_100m.tif",
     "call_id": "33d1ea00d4d6a439",
     "tool": "export_grid",
