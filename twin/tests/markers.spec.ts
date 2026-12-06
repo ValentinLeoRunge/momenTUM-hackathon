@@ -17,6 +17,8 @@ test('projected map markers share the resolved cards and link to their chat entr
   await page.setViewportSize({width:1440,height:900})
   await routeCity(page,'replay')
   const errors=await load(page,'default')
+  // The chat opens with the page and covers the right of the map: close it so every pin can be clicked. 'Show in chat' reopens it.
+  if(await page.locator('#chat-panel').isVisible())await page.locator('#chat-close').click()
   const cluster=page.locator('.change-cluster').first()
   await expect(cluster).toBeVisible()
   await cluster.click()
