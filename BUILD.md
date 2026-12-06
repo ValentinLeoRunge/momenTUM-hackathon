@@ -324,7 +324,7 @@ Don't make any PangeAI call in this step. Logging is proven with the first real 
 - `check_receipts.py` exits 0.
 - **Population:** the sum of the people band in `grid_100m.tif` (nodata masked) is within **±0.5 %** of the extent's `check_city` residents.
 - **Zones:** for each hazard with an `:in_zone` band and a `check_city` count, `sum(population × in_zone)` is within ±1 % (or ±50 people) of `residents_in_zone`. `flood_coast` is only printed, since its band may read higher.
-- `scripts/qa_hillshade.py` writes `docs/qa/terrain_hillshade.png`. **Look at it:** the steep hills and ravines are clear, with no tile seams.
+- `scripts/qa_hillshade.py` writes `docs/qa/screenshots/terrain_hillshade.png`. **Look at it:** the steep hills and ravines are clear, with no tile seams.
 
 **If it fails:**
 - Expired link → repeat the identical call and fetch at once.
@@ -372,7 +372,7 @@ Don't make any PangeAI call in this step. Logging is proven with the first real 
 7. **Deterministic output:** `sort_keys`, no timestamps, PNGs without metadata.
 8. **Size budget:** `buildings.geojson` ≤ 30 MB and `baseline/` ≤ 80 MB. If it's over, round coordinates to 5 decimals, then lower the terrain maxzoom to 13. Never drop buildings silently.
 
-Also write `scripts/preview.py`, which saves `docs/qa/overlays_preview.png`: small multiples of the satellite image, the boundary and each overlay, each labelled with its colour.
+Also write `scripts/preview.py`, which saves `docs/qa/screenshots/overlays_preview.png`: small multiples of the satellite image, the boundary and each overlay, each labelled with its colour.
 
 **Test before moving on:**
 - `pytest tests/test_build.py`:
@@ -382,7 +382,7 @@ Also write `scripts/preview.py`, which saves `docs/qa/overlays_preview.png`: sma
   - `overlays/index.json` covers every hazard in `hazards.json`, and the files exist;
   - **colour check:** the pairwise CIE76 ΔE between all overlay colours and the building red is ≥ 20.
 - `git diff --exit-code twin/public/data/baseline/numbers.json` (unchanged), and `check_receipts.py` exits 0.
-- **Look at** `docs/qa/overlays_preview.png`:
+- **Look at** `docs/qa/screenshots/overlays_preview.png`:
   - the overlays line up with the boundary and the coast;
   - each one sits where its hazard plausibly is;
   - the colours are clearly different.
@@ -448,7 +448,7 @@ Also write `scripts/preview.py`, which saves `docs/qa/overlays_preview.png`: sma
   - every `[data-key]` has a `data-value` equal to its `numbers.json` value;
   - if bookmarks were built, `goTo` between two of them moves the centre more than 1 km;
   - if the click panel was built, clicking `map.project()` of a building centroid opens a panel containing "Height".
-- Screenshot the opening view to `docs/qa/overview.png` and **look at it:** the hills look steep and real, and the buildings sit on the slopes, neither floating nor buried.
+- Screenshot the opening view to `docs/qa/screenshots/overview.png` and **look at it:** the hills look steep and real, and the buildings sit on the slopes, neither floating nor buried.
 - The Pages URL loads the twin.
 
 **If it fails:**
@@ -501,8 +501,8 @@ Also write `scripts/preview.py`, which saves `docs/qa/overlays_preview.png`: sma
 
 **Test before moving on:**
 - `npx playwright test tests/hazards.spec.ts`:
-  - **for each switch:** click it, its overlay layer(s) exist and are visible, every card `data-value` strictly equals `numbers.json`, and the test saves `docs/qa/hazard_<id>.png`;
-  - **"All worst cases":** all cards show and the test saves `docs/qa/hazard_all.png`;
+  - **for each switch:** click it, its overlay layer(s) exist and are visible, every card `data-value` strictly equals `numbers.json`, and the test saves `docs/qa/screenshots/hazard_<id>.png`;
+  - **"All worst cases":** all cards show and the test saves `docs/qa/screenshots/hazard_all.png`;
   - **all off:** 0 overlay layers and `state.active` is empty.
 - **Stress ("11 out of 10"), `tests/stress.spec.ts`:**
   - 200 random toggles, including all-on/all-off, as fast as possible;
@@ -586,4 +586,4 @@ Also write `scripts/preview.py`, which saves `docs/qa/overlays_preview.png`: sma
   - Total residents must equal `city.residents_2025`.
 - **Twin:** add a baseline/utopia toggle that loads `data/<variant>/`. `hazards.ts` and the switches are reused unchanged.
 - **The one-minute tour (`?tour`) for the demoreel film:** build it in the utopia round. It flies baseline → utopia using the same bookmarks and switches.
-- **Slides:** take figures only from the two `numbers.json` files, and screenshots from `docs/qa/`.
+- **Slides:** take figures only from the two `numbers.json` files, and screenshots from `docs/qa/screenshots/`.

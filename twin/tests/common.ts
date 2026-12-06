@@ -1,6 +1,6 @@
 import {expect,type Page} from '@playwright/test'
 import {resolve} from 'node:path'
-export const qa=(name:string)=>resolve('../docs/qa',name+'.png')
+export const qa=(name:string)=>resolve('../docs/qa/screenshots',name+'.png')
 export async function load(page:Page,world:'original'|'default'='original'){
   const errors:string[]=[]
   page.on('pageerror',e=>errors.push(e.message))

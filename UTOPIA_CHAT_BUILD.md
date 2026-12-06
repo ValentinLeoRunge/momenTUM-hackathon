@@ -344,7 +344,7 @@ utopia.residents_in_zone[h] =
   - every suggested housing site is valid, inside, non-overlapping and under the hazard limit;
   - `issues.json` validates and covers every hazard in `hazards.json`.
 - **Consistency:** for each counting hazard, Σ block residents in zone is within **±2 %** of `numbers.json`. Write `docs/qa/feedback_consistency.md`. If it's off, check `next_offset` paging first.
-- `docs/qa/feedback_hotspots.png` (blocks shaded by residents in zone per hazard, with the analyst's named places as labels if present). **Look at it:** the hotspots sit on the hills and ravines, not in the sea.
+- `docs/qa/screenshots/feedback_hotspots.png` (blocks shaded by residents in zone per hazard, with the analyst's named places as labels if present). **Look at it:** the hotspots sit on the hills and ravines, not in the sea.
 - The regression gate is green.
 
 **If it fails:**
@@ -469,7 +469,7 @@ utopia.residents_in_zone[h] =
   - every intervention has exactly one marker;
   - `git diff --exit-code twin/public/data/baseline/`.
 - `pytest tests/test_store.py`: save → load → save gives identical files; the index validates; a save with a broken ledger is refused.
-- `docs/qa/utopia_preview.png`: original and utopia side by side, with markers. **Look at it.**
+- `docs/qa/screenshots/utopia_preview.png`: original and utopia side by side, with markers. **Look at it.**
 - The regression gate is green.
 
 **If it fails:**
@@ -535,7 +535,7 @@ utopia.residents_in_zone[h] =
   - "Show in chat" scrolls to the matching card;
   - clicking a card highlights the matching marker.
 - `tests/chat_stress.spec.ts`: 200 random toggles of world, utopia and hazards, plus `setAll(true)` and random marker clicks while jumping the camera to 10 random views, at 1280×720 and 1920×1080. **Zero console errors**, the final UI matches the state, and an `evaluate` round-trip takes < 2 s.
-- Screenshots `docs/qa/chat_thread.png`, `utopia_markers.png`, `marker_popup.png`, `utopia_all_hazards.png`. **Look at them:** the markers are readable on the slopes, the popups read clearly, and new housing isn't red with all hazards on (unless an accepted risk says so).
+- Screenshots `docs/qa/screenshots/chat_thread.png`, `utopia_markers.png`, `marker_popup.png`, `utopia_all_hazards.png`. **Look at them:** the markers are readable on the slopes, the popups read clearly, and new housing isn't red with all hazards on (unless an accepted risk says so).
 - The regression gate is green, including the new specs.
 
 **If it fails:**
@@ -567,7 +567,7 @@ utopia.residents_in_zone[h] =
 3. Commit `twin/public/data/utopias/demo/`, `index.json`, `demo/requests.yaml` and the logs. Pages defaults to `demo`.
 4. **Re-run check:** `scripts/pick_rerun.py --utopia demo --n 5` picks 5 ledger toolkit terms and 5 utopia `numbers.json` keys from **distinct calls**. Re-call them with identical args (`--rerun` bypasses the cache), and write `docs/qa/rerun_utopia.md` (key, expected, got, old and new `call_id`, ✓/✗). Re-read the demo's final `state_ref` once and check that the echoed housing residents match the ledger. Run `check_ledger.py --all`.
 5. **README**, a new section "Redesigning Valparaíso by chat":
-   - what it does, in 5 lines, with `docs/qa/utopia_markers.png` and `marker_popup.png`;
+   - what it does, in 5 lines, with `docs/qa/screenshots/utopia_markers.png` and `marker_popup.png`;
    - Safety vs Quality of living; chips **and** free text;
    - **"Open ideas, fixed judging"**: effect classes, scored vs unscored;
    - **PangeAI's two halves**: toolkit receipts vs analyst ideas, and why analyst numbers never enter the counts;
@@ -605,5 +605,5 @@ utopia.residents_in_zone[h] =
 - **Whole-city re-grade:** one button that reads the full `state_ref` and rebuilds the ledger from that single read.
 - **Branches:** fork a utopia at any round and compare two side by side.
 - **The one-minute film tour (`?tour`):** fly original → demo along the change markers, round by round.
-- **Slides:** figures only from `numbers.json` files and `ledger.json`; screenshots from `docs/qa/`.
+- **Slides:** figures only from `numbers.json` files and `ledger.json`; screenshots from `docs/qa/screenshots/`.
 - **A satellite-model bonus:** detect informal hillside housing from `s2_scene.tif` to sharpen the clear ideas.

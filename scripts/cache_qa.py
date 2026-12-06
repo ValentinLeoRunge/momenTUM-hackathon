@@ -56,7 +56,7 @@ def plot(data):
     axes.flat[-1].axis("off")
     axes.flat[-1].text(.01,.75,"Residents in each zone\nper planning block\n\nMainland detail\nSeparate scales per hazard",va="top")
     fig.suptitle("Valparaíso  ·  baseline exposure",fontsize=18)
-    fig.savefig(ROOT/"docs/qa/feedback_hotspots.png",dpi=125)
+    fig.savefig(ROOT/"docs/qa/screenshots/feedback_hotspots.png",dpi=125)
     plt.close(fig)
 if __name__=="__main__":
     cache=load_cache()
