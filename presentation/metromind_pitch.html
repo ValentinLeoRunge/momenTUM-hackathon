@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetroMind – Everyone Deserves a Utopia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap">
+<style>
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center center; overflow: hidden; }
+#stage > section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: none; }
+#stage > section.active { display: flex; }
+#stage > section aside { display: none; }
+#progress { position: fixed; left: 0; bottom: 0; height: 3px; background: #2997FF; transition: width .5s ease; z-index: 10; }
+#notes { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: min(1000px, 92vw); padding: 20px 28px; border-radius: 18px;
+  background: rgba(29,29,31,.9); color: #F5F5F7; font: 18px/1.5 Inter, -apple-system, Arial, sans-serif; display: none; z-index: 11; }
+#notes.show { display: block; }
+#hint { position: fixed; right: 20px; top: 16px; font: 13px Inter, Arial, sans-serif; color: #86868B; z-index: 11; transition: opacity 1s ease; }
+/* deck styles */
+:root {
+  --bg: #0B0B0D;
+  --bg2: #161618;
+  --ink: #F5F5F7;
+  --mute: #A1A1A6;
+  --soft: #8E8E93;
+  --line: #2C2C2E;
+  --blue: #2997FF;
+  --deep: #0060C0;
+  --green: #7DD3A8;
+  --fire: #FF9F0A;
+  --slide: #FFD60A;
+  --quake: #FF453A;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+
+section { padding: 128px; background: var(--bg); box-sizing: border-box; display: flex; flex-direction: column; }
+section.alt { background: var(--bg2); }
+section.accent { background: var(--deep); color: var(--ink); }
+section.foot { padding: 128px 128px 160px; }
+section.center { justify-content: center; }
+
+/* type scale: 200 / 120 / 80 / 32 / 24 */
+.mega { font-size: 200px; font-weight: 800; letter-spacing: -9px; line-height: 1; margin: 0; color: var(--ink); }
+.hero { font-size: 120px; font-weight: 800; letter-spacing: -5px; line-height: 1.04; margin: 0; color: var(--ink); }
+.title { font-size: 80px; font-weight: 700; letter-spacing: -3px; line-height: 1.06; margin: 0; color: var(--ink); }
+.num { font-size: 120px; font-weight: 800; letter-spacing: -5px; line-height: 1; margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 32px; font-weight: 600; letter-spacing: -0.5px; margin: 0 0 24px; color: var(--blue); }
+.lead { font-size: 32px; font-weight: 400; line-height: 1.4; margin: 0; color: var(--mute); }
+.lead b { color: var(--ink); font-weight: 600; }
+.small { font-size: 24px; line-height: 1.4; margin: 0; color: var(--mute); }
+.src { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; margin: 0; color: var(--soft); }
+section.accent .eyebrow { color: #CFE6FF; }
+section.accent .lead { color: #E3F0FF; }
+
+.c-blue { color: var(--blue); }
+.c-green { color: var(--green); }
+.c-fire { color: var(--fire); }
+.c-slide { color: var(--slide); }
+.c-quake { color: var(--quake); }
+.c-ink { color: var(--ink); }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes settle { from { opacity: 0; transform: scale(1.04); } to { opacity: 1; transform: scale(1); } }
+.r { animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 90ms); }
+.s { animation: settle 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* cover */
+.bg-img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: 0.6; }
+.bg-scrim { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(90deg, rgba(11,11,13,0.96) 0%, rgba(11,11,13,0.2) 100%); }
+.cover-body { display: flex; flex-direction: column; justify-content: flex-end; flex: 1; width: 1400px; }
+.team { font-size: 32px; font-weight: 500; color: var(--mute); margin: 48px 0 0; }
+.brand { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; color: var(--blue); margin: 0 0 32px; }
+
+/* split: text left, picture bleeding right */
+.split-pic { position: absolute; left: 860px; top: 0; width: 1060px; height: 1080px; object-fit: cover; }
+.split-shade { position: absolute; left: 860px; top: 0; width: 260px; height: 1080px; background: linear-gradient(90deg, #0B0B0D 0%, rgba(11,11,13,0) 100%); }
+.split-text { display: flex; flex-direction: column; justify-content: center; flex: 1; width: 660px; }
+.split-text .num { margin: 8px 0 24px; }
+
+/* steps */
+.steps4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; margin-top: auto; }
+.card { background: var(--bg2); border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+section.alt .card { background: #1F1F22; }
+.card .n { font-size: 24px; font-weight: 700; margin: 0; color: var(--blue); }
+.card h3 { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin: 0; color: var(--ink); }
+.card .small { color: var(--mute); }
+
+/* locks */
+.locks { display: grid; grid-template-columns: 1fr 1fr; gap: 0 96px; margin-top: auto; }
+.lock { display: flex; gap: 24px; align-items: center; border-top: 2px solid rgba(245,245,247,0.25); padding: 22px 0; }
+.lock .k { font-size: 32px; font-weight: 700; margin: 0; color: #CFE6FF; width: 40px; }
+.lock .t { font-size: 32px; font-weight: 500; margin: 0; color: var(--ink); }
+
+/* facts */
+.facts3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 64px; margin-top: auto; }
+.fact { display: flex; flex-direction: column; gap: 16px; border-top: 2px solid var(--line); padding-top: 32px; }
+.fact .num { font-size: 80px; letter-spacing: -3px; }
+
+/* image + text */
+.shot { position: absolute; border-radius: 24px; object-fit: cover; }
+.col { display: flex; flex-direction: column; width: 620px; flex: 1; }
+.col .lead { margin-top: 32px; }
+.deltas { display: flex; flex-direction: column; gap: 20px; margin-top: auto; }
+.delta { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--line); padding-top: 16px; }
+.delta .v { font-size: 32px; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+
+/* result */
+.stats3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 64px; margin-top: auto; }
+.stat { display: flex; flex-direction: column; gap: 12px; border-top: 2px solid var(--line); padding-top: 32px; }
+.stat .num { font-size: 80px; letter-spacing: -3px; }
+
+/* compare */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: auto; }
+.pair-item { display: flex; flex-direction: column; gap: 20px; }
+.pair-item img { width: 816px; height: 480px; object-fit: cover; border-radius: 24px; }
+.cap { font-size: 32px; font-weight: 400; margin: 0; color: var(--mute); }
+.cap b { color: var(--ink); font-weight: 700; }
+
+/* chips */
+.chips4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; }
+.chip { display: flex; flex-direction: column; gap: 8px; }
+.chip .num { font-size: 80px; letter-spacing: -3px; }
+.lockcol { display: flex; flex-direction: column; }
+.src-narrow { width: 660px; }
+.chips2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; margin-top: auto; }
+.bg-scrim-bottom { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: linear-gradient(0deg, rgba(11,11,13,0.97) 0%, rgba(11,11,13,0.85) 30%, rgba(11,11,13,0) 65%); }
+
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" data-transition="fade">
+<img class="bg-img s" src="assets/cb_overview.jpg" alt="Satellite view of Valparaíso in the MetroMind twin, with blue markers for redesigned housing and cableway lines">
+<div class="bg-scrim"></div>
+<div class="cover-body">
+<p class="brand r" style="--i:0">MetroMind · Valparaíso 2100</p>
+<h1 class="mega r" style="--i:1">Everyone deserves a utopia.</h1>
+<p class="team r" style="--i:2">Max · Valentin · Arthur</p>
+</div>
+<aside>Hi, I’m Arthur, and this is my team, Max and Valentin. We believe everyone deserves a utopia.</aside>
+</section>
+<section id="framework" class="center" data-transition="fade">
+<p class="eyebrow r" style="--i:0">So we built a framework</p>
+<h2 class="hero r" style="--i:1; width:1600px">Anyone can code their city into their own utopia.</h2>
+<p class="lead r" style="--i:2; width:1200px; margin-top:56px">Say in plain words what your city should become. The planet’s own data decides whether it holds up.</p>
+<aside>So we built a framework where everyone can code their city into their own utopia. You just say what your city should become – and the planet’s own data decides whether it holds up.</aside>
+</section>
+<section id="how" class="alt" data-transition="fade">
+<p class="eyebrow r" style="--i:0">How MetroMind works</p>
+<h2 class="title r" style="--i:1">Prompt. Plan. Grade. Lock.</h2>
+<p class="lead r" style="--i:2; width:1300px; margin-top:40px">An iterative, agentic city optimizer. Every result lands in a 3D twin of the city, where each worst-case hazard can be switched on.</p>
+<div class="steps4">
+<div class="card r" style="--i:3"><p class="n">01</p><h3>You prompt</h3><p class="small">Type a request in plain words.</p></div>
+<div class="card r" style="--i:4"><p class="n">02</p><h3>AI planner</h3><p class="small">Claude drafts the change: housing, cleared slopes, parks, transit.</p></div>
+<div class="card r" style="--i:5"><p class="n">03</p><h3>PangeAI grades</h3><p class="small">Worst-case floods, quakes, landslides, wildfire and heat.</p></div>
+<div class="card r" style="--i:6"><p class="n">04</p><h3>Seven locks</h3><p class="small">They decide whether the change stands.</p></div>
+</div>
+<aside>It works in four steps. You type a request in plain words. An AI planner drafts the change – new housing, cleared slopes, parks, transit. PangeAI then measures it against the worst case: floods, quakes, landslides, wildfire and heat. Seven locks decide whether it stands. The same loop can run for any city that has a digital twin.</aside>
+</section>
+<section id="veto" class="accent" data-transition="fade">
+<p class="eyebrow r" style="--i:0">The planet has a veto</p>
+<h2 class="title r" style="--i:1">Seven locks, or the round doesn’t happen.</h2>
+<div class="locks">
+<div class="lockcol">
+<div class="lock r" style="--i:2"><p class="k">1</p><p class="t">Everyone stays housed</p></div>
+<div class="lock r" style="--i:3"><p class="k">2</p><p class="t">Every site stays inside the city</p></div>
+<div class="lock r" style="--i:4"><p class="k">3</p><p class="t">Valid shapes, no overlaps</p></div>
+<div class="lock r" style="--i:5"><p class="k">4</p><p class="t">No new homes deep in a hazard zone</p></div>
+</div>
+<div class="lockcol">
+<div class="lock r" style="--i:2"><p class="k">5</p><p class="t">No hazard gets worse</p></div>
+<div class="lock r" style="--i:3"><p class="k">6</p><p class="t">The goal is met, or we say so</p></div>
+<div class="lock r" style="--i:4"><p class="k">7</p><p class="t">At least 100,000 residents</p></div>
+</div>
+</div>
+<aside>The planet has a veto. A round is only accepted if everyone stays housed, no hazard gets worse, every site stays inside the city, and the goal is actually met. If one lock fails, the round goes back to the planner – it never reaches the map.</aside>
+</section>
+<section id="why" class="foot" data-transition="fade">
+<p class="eyebrow r" style="--i:0">Our first city</p>
+<h2 class="hero r" style="--i:1">We chose Valparaíso.</h2>
+<p class="lead r" style="--i:2; width:1300px; margin-top:40px">Because it has had <b>severe wildfires and landslides</b>. Its people live on steep hills cut by ravines – a city where design decisions actually move the numbers.</p>
+<div class="facts3">
+<div class="fact r" style="--i:3"><p class="num">264,393</p><p class="small">people on the hills above the Pacific</p></div>
+<div class="fact r" style="--i:4"><p class="num c-fire">2,900</p><p class="small">homes destroyed by a single fire in 2014</p></div>
+<div class="fact r" style="--i:5"><p class="num c-fire">130+</p><p class="small">dead in the 2024 megafire next door in Viña del Mar</p></div>
+</div>
+<p class="src">Residents: PangeAI check_city (GHSL 2025). Fire figures: rounded from public reporting on the 2014 and 2024 fires.</p>
+<aside>We chose Valparaíso because it has had severe wildfires and landslides. 264,393 people live on steep hills cut by ravines. In 2014, a single fire destroyed about 2,900 homes, and in 2024 the megafire next door in Viña del Mar killed more than 130 people. It’s a city where design decisions really matter.</aside>
+</section>
+<section id="wildfire" class="foot" data-transition="fade">
+<img class="split-pic s" src="assets/cb_fire_original.jpg" alt="MetroMind twin: the worst-case wildfire zone in amber, with every exposed building in Valparaíso’s hills coloured red">
+<div class="split-shade"></div>
+<div class="split-text">
+<p class="eyebrow r c-fire" style="--i:0">The risk · Wildfire</p>
+<h2 class="title r" style="--i:1">Where fire meets homes.</h2>
+<p class="num c-fire r" style="--i:2">193,467</p>
+<p class="lead r" style="--i:3">residents – almost <b>three in four</b> – live in the worst-case wildfire zone. Every red building is exposed.</p>
+</div>
+<p class="src src-narrow">PangeAI check_city · Global WUI 2020 + MODIS burns 2017–2024 · 73% of residents</p>
+<aside>Here is the Earth’s turn. 193,467 people – almost three in four – live where wildfire meets homes. In the twin, every building in that zone turns red.</aside>
+</section>
+<section id="landslide" class="foot" data-transition="fade">
+<img class="split-pic s" src="assets/cb_slide_original.jpg" alt="MetroMind twin: the landslide susceptibility zone in brown across Valparaíso’s hills, exposed buildings in red">
+<div class="split-shade"></div>
+<div class="split-text">
+<p class="eyebrow r c-slide" style="--i:0">The risk · Landslide</p>
+<h2 class="title r" style="--i:1">Ground that can slide.</h2>
+<p class="num c-slide r" style="--i:2">140,655</p>
+<p class="lead r" style="--i:3">residents – more than <b>half the city</b> – live on slopes with moderate to very high landslide susceptibility.</p>
+</div>
+<p class="src src-narrow">PangeAI check_city · NASA Global Landslide Susceptibility, 1 km grid · 53% of residents</p>
+<aside>And 140,655 people, more than half the city, live on ground that can slide. Fire and landslides feed each other: a fire strips the vegetation that holds the slopes, and the next rain brings them down.</aside>
+</section>
+<section id="chat" class="alt" data-transition="fade">
+<img class="shot s" src="assets/cb_chat.jpg" alt="MetroMind city chat: a round-one safety request to rehouse residents from wildfire and landslide hotspots, with the measured result listed below" style="left:820px; top:184px; width:972px; height:712px">
+<div class="col">
+<p class="eyebrow r" style="--i:0">Redesign by chat</p>
+<h2 class="title r" style="--i:1">Ask in plain words.</h2>
+<p class="lead r" style="--i:2">Claude plans the change. PangeAI measures it. Round 1 asked to rehouse people from shared wildfire and landslide hotspots.</p>
+<div class="deltas">
+<div class="delta r" style="--i:3"><p class="small">moved to new homes</p><p class="v">25,396</p></div>
+<div class="delta r" style="--i:4"><p class="small">fewer in the wildfire zone</p><p class="v c-green">−25,129</p></div>
+<div class="delta r" style="--i:5"><p class="small">fewer in the landslide zone</p><p class="v c-green">−24,877</p></div>
+</div>
+</div>
+<aside>This is the chat. You ask in plain words – here: rehouse residents from shared wildfire and landslide hotspots. Claude drafts the plan, PangeAI measures it, and the locks check it. Round one alone moved 25,396 people to new homes and cut the wildfire zone by 25,129 people.</aside>
+</section>
+<section id="result" class="foot" data-transition="fade">
+<p class="eyebrow r c-green" style="--i:0">The result · Valparaíso 2100</p>
+<p class="mega r c-green" style="--i:1">44,037</p>
+<p class="lead r" style="--i:2; width:1300px; margin-top:32px">residents rehoused in terraced housing on screened ground. <b>Everyone stays in Valparaíso.</b></p>
+<div class="stats3">
+<div class="stat r" style="--i:3"><p class="num c-green">−43,771</p><p class="small">fewer people in the wildfire zone</p></div>
+<div class="stat r" style="--i:4"><p class="num c-green">−43,518</p><p class="small">fewer people on ground that can slide</p></div>
+<div class="stat r" style="--i:5"><p class="num">7 of 7</p><p class="small">locks passed, in every round</p></div>
+</div>
+<p class="src">MetroMind ledger, current best design · every figure traces to a saved PangeAI receipt</p>
+<aside>Our current design rehouses 44,037 residents in terraced housing on screened ground, linked by cableways and civic commons. That puts 43,771 fewer people in the wildfire zone and 43,518 fewer on ground that can slide. Everyone stays in Valparaíso, and every round passed all seven locks.</aside>
+</section>
+<section id="compare" class="alt" data-transition="fade">
+<p class="eyebrow r" style="--i:0">Original → Utopia</p>
+<h2 class="title r" style="--i:1">Same fire. Fewer people in its way.</h2>
+<div class="pair">
+<div class="pair-item r" style="--i:2"><img src="assets/cb_fire_original.jpg" alt="Original city under the worst-case wildfire: dense red exposed buildings across the hills"><p class="cap"><b>Original</b> · 193,467 residents in the zone</p></div>
+<div class="pair-item r" style="--i:3"><img src="assets/cb_fire_utopia.jpg" alt="Utopia under the same wildfire: cleared slopes turned into green parks, fewer red buildings"><p class="cap"><b><span class="c-green">Utopia</span></b> · 149,696 residents in the zone</p></div>
+</div>
+<aside>Same worst-case wildfire on both sides. On the right, the slopes we cleared and turned into parks – 193,467 people in the zone before, 149,696 after.</aside>
+</section>
+<section id="newcity" class="foot" data-transition="fade">
+<img class="shot s" src="assets/metromind_terraces.jpg" alt="MetroMind twin: stepped terraced housing blocks on a hillside plateau, linked to cableway stations" style="left:760px; top:184px; width:1032px; height:666px">
+<div class="col" style="width:560px">
+<p class="eyebrow r" style="--i:0">The new city</p>
+<h2 class="title r" style="--i:1">Terraces, cableways, commons.</h2>
+<p class="lead r" style="--i:2">New homes on screened ground, with planted roofs and solar.</p>
+<div class="chips2">
+<div class="chip r" style="--i:3"><p class="num c-blue">4</p><p class="small">cableways</p></div>
+<div class="chip r" style="--i:4"><p class="num c-blue">8</p><p class="small">bus corridors</p></div>
+<div class="chip r" style="--i:5"><p class="num c-blue">7</p><p class="small">clean-air centres</p></div>
+<div class="chip r" style="--i:6"><p class="num c-blue">4</p><p class="small">civic commons</p></div>
+</div>
+</div>
+<p class="src" style="width:560px">Design inventory of the current best design · design targets, not measured performance</p>
+<aside>The new city: terraced housing on screened ground, with planted roofs and solar panels, linked by four cableways and eight bus corridors. Seven public clean-air centres and four civic commons give every neighbourhood a place to meet – and a place to shelter.</aside>
+</section>
+<section id="market" data-transition="fade">
+<img class="bg-img s" src="assets/cb_market.jpg" alt="MetroMind twin: the Saturday market plaza on the western terrace, with food-truck pitches, a stage and a design card describing the evening" style="opacity:1">
+<div class="bg-scrim-bottom"></div>
+<div class="cover-body" style="width:1300px">
+<p class="eyebrow r c-green" style="--i:0">Sábados en la Terraza Oeste</p>
+<h2 class="hero r" style="--i:1">A city worth living in.</h2>
+<p class="lead r" style="--i:2; margin-top:32px; color:#D1D1D6">Every Saturday evening, the western terrace becomes a family market: food trucks, shared tables, dancing and an outdoor film.</p>
+</div>
+<aside>A utopia isn’t only about safety. On Saturday evenings, the western terrace becomes a family market with food trucks, shared tables, dancing and an outdoor film – right next to a refuge and the late buses home.</aside>
+</section>
+<section id="receipts" class="alt" data-transition="fade">
+<img class="shot s" src="assets/metromind_receipt.jpg" alt="MetroMind twin: a change marker’s evidence panel showing a hazard change with its PangeAI receipt ID and source path" style="left:760px; top:184px; width:1032px; height:666px">
+<div class="col" style="width:560px">
+<p class="eyebrow r" style="--i:0">Receipts</p>
+<h2 class="title r" style="--i:1">Every number opens to its receipt.</h2>
+<p class="lead r" style="--i:2">Tap any figure and you see the PangeAI call behind it – one you can re-run yourself.</p>
+<p class="lead r" style="--i:3">Only toolkit receipts enter the grade. <b>The planner can’t score itself.</b></p>
+</div>
+<aside>Every number on screen opens to its receipt: the exact PangeAI call that produced it, which anyone can re-run. The planner can propose anything, but it can’t score itself – only toolkit receipts enter the grade.</aside>
+</section>
+<section id="honest" class="foot" data-transition="fade">
+<p class="eyebrow r c-quake" style="--i:0">What we can’t fix</p>
+<h2 class="title r" style="--i:1">Quake shaking still reaches nearly everyone.</h2>
+<p class="mega r c-quake" style="--i:2; margin-top:auto">264,362</p>
+<p class="lead r" style="--i:3; width:1300px; margin-top:24px">of 264,393 residents. Shaking is regional, so moving people within the city can’t change it. <b>We say so – and recommend seismic design instead.</b></p>
+<p class="src">PangeAI check_city · GEM Global Seismic Hazard Map 2023, 475-year PGA ≥ 0.1 g</p>
+<aside>We also show what we can’t fix. Earthquake shaking still reaches 264,362 of 264,393 residents. Moving people within the city can’t change that, so MetroMind says so honestly and recommends seismic design instead.</aside>
+</section>
+<section id="close" data-transition="fade">
+<img class="bg-img s" src="assets/cb_overview.jpg" alt="Satellite view of the redesigned Valparaíso in the MetroMind twin">
+<div class="bg-scrim"></div>
+<div class="cover-body">
+<p class="brand r" style="--i:0">MetroMind</p>
+<h2 class="hero r" style="--i:1; width:1500px">SimCity, except the planet has a veto.</h2>
+<p class="lead r" style="--i:2; width:1200px; margin-top:40px; color:#D1D1D6">Everyone deserves a utopia. With MetroMind, anyone can code their city into the best one the Earth allows.</p>
+<p class="team r" style="--i:3">Max · Valentin · Arthur</p>
+</div>
+<aside>SimCity, except the planet has a veto. We believe everyone deserves a utopia – and with MetroMind, anyone can code their city into the best one the Earth allows. Thank you.</aside>
+</section>
+</div>
+<div id="progress"></div>
+<div id="notes"></div>
+<div id="hint">← → navigate · N notes · F fullscreen</div>
+<script>
+const stage = document.getElementById('stage');
+const slides = [...stage.children];
+const notes = document.getElementById('notes');
+const progress = document.getElementById('progress');
+let i = Math.max(0, Math.min(slides.length - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+function show(n) {
+  i = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach((el, k) => el.classList.toggle('active', k === i));
+  progress.style.width = `${((i + 1) / slides.length) * 100}%`;
+  const a = slides[i].querySelector('aside');
+  notes.textContent = a ? a.textContent : '';
+  history.replaceState(null, '', `#${i + 1}`);
+}
+addEventListener('resize', fit);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+  else if (e.key === 'Home') show(0);
+  else if (e.key === 'End') show(slides.length - 1);
+  else if (e.key.toLowerCase() === 'n') notes.classList.toggle('show');
+  else if (e.key.toLowerCase() === 'f') {
+    const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+    if (p && p.catch) p.catch(() => {});
+  }
+});
+addEventListener('click', e => { if (!e.target.closest('#notes')) show(i + (e.clientX < innerWidth / 3 ? -1 : 1)); });
+setTimeout(() => document.getElementById('hint').style.opacity = 0, 4000);
+fit(); show(i);
+</script>
+</body>
+</html>
