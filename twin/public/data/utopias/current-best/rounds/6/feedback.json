@@ -1,0 +1,28 @@
+{
+  "based_on_round": 5,
+  "findings": [
+    {
+      "analysis_id": "e0926659-d872-4345-bbdb-4ff97014b884",
+      "block_ids": [],
+      "hexes": [],
+      "id": "civic_review",
+      "issue": null,
+      "kind": "idea",
+      "metrics": {},
+      "place_names": [],
+      "source": "analyst",
+      "text": "PangeAI recommended distinct neighborhood commons, shared protected approaches and explicit local service loads; performance remains unverified."
+    },
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "civic_sites",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {},
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Each complete addition passed the official toolkit boundary check; civic sites passed the mapped hazard and vacancy screen."
+    }
+  ]
+}

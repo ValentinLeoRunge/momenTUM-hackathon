@@ -1,0 +1,198 @@
+{
+  "accepted_risks": [],
+  "attempts": [
+    {
+      "violations": []
+    }
+  ],
+  "author": "User-led Western Terraces design",
+  "boundary_revision": {
+    "actions": [],
+    "source_state": "a1c500ffe3a83fb4"
+  },
+  "interventions": [
+    {
+      "addresses": [
+        "wildfire",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "market_review",
+        "market_siting"
+      ],
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "primary_refuge": "r4-interchange-western-terraces",
+        "primary_refuge_round": 4,
+        "proposed_alignment_m": 96.0
+      },
+      "design_kind": "market_connection",
+      "design_steps": [
+        "Keep the marked passage open through setup, trading and dispersal",
+        "Stage late and replacement buses away from the protected route",
+        "Provide an independent assisted boarding point and test wheelchair travel with one closure"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r5-west-market-refuge-link",
+      "rationale": "A clearly marked passage links the plaza with the existing Western Terraces interchange.",
+      "round": 5,
+      "scored": false,
+      "type": "Market refuge and late bus connection"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "market_review",
+        "market_siting"
+      ],
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "event_schedule": "Saturdays, 17:30–22:30",
+        "food_truck_pitches": 8,
+        "primary_refuge": "r4-interchange-western-terraces",
+        "primary_refuge_round": 4
+      },
+      "design_kind": "terrace_market",
+      "design_steps": [
+        "Open eight electric food-truck pitches with affordable rotating slots for Valparaíso vendors",
+        "Hold family hours from 17:30 with shared tables, visible play and accessible restrooms",
+        "Stagger the music and film changeover, and finish at 22:30 with district-coded late buses already staged",
+        "Keep vendor operations, passenger queues and the protected aisle physically separate",
+        "Run the cable and bus itinerary with the same accessible fallback when a cableway closes"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r5-west-terrace-market",
+      "rationale": "On Saturday evenings, the western terrace becomes a family market with shared meals, dancing and an outdoor film.",
+      "round": 5,
+      "scored": false,
+      "type": "Sábados en la Terraza Oeste"
+    }
+  ],
+  "locks": [
+    {
+      "call_ids": [],
+      "detail": "Resolved polygons are valid and their land uses are compatible",
+      "lock": "geometry",
+      "status": "pass"
+    },
+    {
+      "call_ids": [],
+      "detail": "Every footprint and rendered structure is inside the official city; measured sites also passed the toolkit boundary check",
+      "lock": "inside",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "36b52189f3d26b39",
+        "478eb6a4fb73e544",
+        "636d7db8eb25ea4e",
+        "69260004b57ed323",
+        "75c74e171f3bccd8",
+        "9fadad87995531ec",
+        "9fd29a4dff7fdbdb",
+        "ba58a5b9e9d7b30b",
+        "bc3650109d75a2c3"
+      ],
+      "detail": "Across accepted rounds and this proposal, 44037.1 placed and 44037.1 moved",
+      "lock": "everyone_stays",
+      "status": "pass"
+    },
+    {
+      "call_ids": [],
+      "detail": "No housing exceeds the counting-hazard threshold",
+      "lock": "safe_housing",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "1f52724d90c42338",
+        "36b52189f3d26b39",
+        "478eb6a4fb73e544",
+        "636d7db8eb25ea4e",
+        "668d03faa963289b",
+        "69260004b57ed323",
+        "75c74e171f3bccd8",
+        "7f64ff233b29dceb",
+        "9fadad87995531ec",
+        "9fd29a4dff7fdbdb",
+        "ba2d6266903eeb56",
+        "ba58a5b9e9d7b30b",
+        "bc3650109d75a2c3",
+        "d1cf95eb0052b002",
+        "ed47379e107f8576",
+        "fe802703c2129573"
+      ],
+      "detail": "Exposure stayed level or fell for every required hazard versus the previous round",
+      "lock": "no_worse",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "1f52724d90c42338",
+        "36b52189f3d26b39",
+        "478eb6a4fb73e544",
+        "636d7db8eb25ea4e",
+        "668d03faa963289b",
+        "69260004b57ed323",
+        "75c74e171f3bccd8",
+        "7f64ff233b29dceb",
+        "9fadad87995531ec",
+        "9fd29a4dff7fdbdb",
+        "ba2d6266903eeb56",
+        "ba58a5b9e9d7b30b",
+        "bc3650109d75a2c3",
+        "d1cf95eb0052b002",
+        "ed47379e107f8576",
+        "fe802703c2129573"
+      ],
+      "detail": "The reply explains the unmodelled design's unchanged counts",
+      "lock": "goal_met",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "36b52189f3d26b39",
+        "478eb6a4fb73e544",
+        "636d7db8eb25ea4e",
+        "69260004b57ed323",
+        "75c74e171f3bccd8",
+        "9fadad87995531ec",
+        "9fd29a4dff7fdbdb",
+        "ba58a5b9e9d7b30b",
+        "bc3650109d75a2c3"
+      ],
+      "detail": "The city retains 264393 residents",
+      "lock": "challenge",
+      "status": "pass"
+    }
+  ],
+  "receipts": {
+    "echo_call_ids": [
+      "ebedeecd60ae2d11"
+    ],
+    "save_call_ids": [
+      "69d5be9c2bb48b8b"
+    ],
+    "site_call_ids": [
+      "ccab478008037435"
+    ],
+    "state_ref": "41454ffaf4d7efb7"
+  },
+  "reply": {
+    "approach": "unscored_only",
+    "explanation": "A market plaza beside the interchange hosts local food trucks, shared tables, dance and outdoor cinema. The event has its own queues and service space, with late buses and a reserved route to shelter.",
+    "headline": "Saturday nights on the Western Terraces",
+    "limits": "Residential exposure counts stay unchanged. The plaza layout and route are design inputs. Access time, event demand and evacuation performance require modeling."
+  },
+  "tabletop_cases": {
+    "blackout_smoke": "The plaza pauses and sends people along the lit passage to the separate shared refuge.",
+    "cable_outage": "The sheltered waiting terrace feeds district-coded replacement buses beyond the refuge route.",
+    "early_family_hour": "Food lines stay out of the family loop and play is visible from shared tables.",
+    "programme_change": "The film and stage releases are staggered and the vendor service lane stays separate."
+  }
+}

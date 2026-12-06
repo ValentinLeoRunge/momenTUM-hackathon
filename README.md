@@ -51,6 +51,8 @@ A failed lock goes back to the planner for repair. A rejected round is never ren
 
 **Valparaíso 2100 — Current best.** The latest saved design rehouses about 44,037 residents and combines terraced housing with landscaped refuges, cableway stations, and convertible clean-air bays. The exposure ledger measures the relocation. Refuge access and performance are shown as design targets. [Current design and evidence](docs/current-best.md)
 
+**Round 6 adds four civic commons**, protected station approaches, water/energy service yards and maintained ravine edges. Use **Visit a civic commons…** in the twin. Every active footprint, rendered structure and marker is constrained to the fixed shown boundary as well as the official municipality. The current boundary repair removes excluded coastal proposals; the active design has 222 features. [Design and evidence](docs/current-best.md#round-six--connected-civic-commons-safe-approaches-and-maintained-ravines)
+
 ### Where things live
 
 | Part | Location |

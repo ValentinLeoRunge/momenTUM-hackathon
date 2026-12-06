@@ -1,0 +1,1033 @@
+{
+  "accepted_risks": [],
+  "attempts": [
+    {
+      "violations": []
+    }
+  ],
+  "author": "User-approved microcommunity direction",
+  "boundary_policy": "Whole geometry, including all architecture, inside official detailed municipality",
+  "boundary_revision": {
+    "actions": [],
+    "source_state": "a1c500ffe3a83fb4"
+  },
+  "interventions": [
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "0c5c9486983db95a",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.0.outside_boundary"
+      },
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "growth_policy": "Check service, transit and suitable-refuge capacity before increasing demand",
+        "neighborhood_identity": "Care and learning commons",
+        "parent_station": "r4-interchange-central-terraces",
+        "primary_refuge": "r4-interchange-central-terraces",
+        "primary_refuge_round": 4,
+        "siting_method": "Minimum local terrain range among unused sites near the existing station",
+        "station_direct_m": 135,
+        "terrain_range_m": 4.0
+      },
+      "design_kind": "civic_commons",
+      "design_steps": [
+        "Keep the quiet garden, frequent rest seats and care-room entrance easy to find",
+        "Use the separate reading pavilion and small play area for calm intergenerational activity",
+        "Retain accessible toilets, shaded play, shared tables and protected station access",
+        "Keep ordinary civic rooms separate from the existing shared refuge; access grades and capacity still need testing"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-commons-central-terraces",
+      "rationale": "Prioritize care rooms, quiet learning and shaded rest for older residents and families, with ordinary civic rooms clearly separate from the shared refuge.",
+      "round": 6,
+      "scored": false,
+      "type": "Central Terraces civic commons"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "0c5c9486983db95a",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.3.outside_boundary"
+      },
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "growth_policy": "Check service, transit and suitable-refuge capacity before increasing demand",
+        "neighborhood_identity": "Daily services and food commons",
+        "parent_station": "r4-interchange-northeastern-terraces",
+        "primary_refuge": "r4-interchange-northeastern-terraces",
+        "primary_refuge_round": 4,
+        "siting_method": "Minimum local terrain range among unused sites near the existing station",
+        "station_direct_m": 165,
+        "terrain_range_m": 7.0
+      },
+      "design_kind": "civic_commons",
+      "design_steps": [
+        "Use the local-food row for daily neighborhood shopping, with shared tables nearby",
+        "Open library, homework and cooperative workshop space throughout the week",
+        "Retain accessible toilets, shaded play, shared tables and protected station access",
+        "Keep ordinary civic rooms separate from the existing shared refuge; access grades and capacity still need testing"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-commons-northeastern-terraces",
+      "rationale": "Bring modest local-food stalls, a cooperative library-workshop and school/work support into one everyday neighborhood destination.",
+      "round": 6,
+      "scored": false,
+      "type": "Northeastern Terraces civic commons"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "f66e2d3add605e2b",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.1.outside_boundary"
+      },
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "growth_policy": "Check service, transit and suitable-refuge capacity before increasing demand",
+        "neighborhood_identity": "Commuter and mobility commons",
+        "parent_station": "r4-interchange-southern-terraces",
+        "primary_refuge": "r4-interchange-southern-terraces",
+        "primary_refuge_round": 4,
+        "siting_method": "Minimum local terrain range among unused sites near the existing station",
+        "station_direct_m": 165,
+        "terrain_range_m": 4.0
+      },
+      "design_kind": "civic_commons",
+      "design_steps": [
+        "Use the expanded sheltered court for everyday and replacement-bus waiting without occupying boarding space",
+        "Provide cycle parking, journey information and a work lounge for longer-distance commuters",
+        "Retain accessible toilets, shaded play, shared tables and protected station access",
+        "Keep ordinary civic rooms separate from the existing shared refuge; access grades and capacity still need testing"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-commons-southern-terraces",
+      "rationale": "Make longer daily trips more comfortable with sheltered commuter waiting, toilets, cycle parking and a work lounge, while retaining a separate refuge aisle.",
+      "round": 6,
+      "scored": false,
+      "type": "Southern Terraces civic commons"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "f66e2d3add605e2b",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.4.outside_boundary"
+      },
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "growth_policy": "Check service, transit and suitable-refuge capacity before increasing demand",
+        "neighborhood_identity": "Market and family commons",
+        "parent_station": "r4-interchange-western-terraces",
+        "primary_refuge": "r4-interchange-western-terraces",
+        "primary_refuge_round": 4,
+        "siting_method": "Minimum local terrain range among unused sites near the existing station",
+        "station_direct_m": 165,
+        "terrain_range_m": 7.5
+      },
+      "design_kind": "civic_commons",
+      "design_steps": [
+        "Use the family courtyard for free seating and market overflow outside the protected aisle",
+        "Offer repair and maker workshops; keep food trading and performances at the existing Saturday market",
+        "Retain accessible toilets, shaded play, shared tables and protected station access",
+        "Keep ordinary civic rooms separate from the existing shared refuge; access grades and capacity still need testing"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-commons-western-terraces",
+      "rationale": "Support the existing Saturday market with family seating, shaded play and repair workshops, rather than building a competing market or stage.",
+      "round": 6,
+      "scored": false,
+      "type": "Western Terraces civic commons"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "0c5c9486983db95a",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.2.outside_boundary"
+      },
+      "design_inputs": {
+        "energy_yield": "Unmodelled design",
+        "intended_local_loads": [
+          "care-room essential sockets",
+          "care task lighting",
+          "accessible toilet pumps",
+          "communications",
+          "protected-route lighting"
+        ],
+        "primary_refuge": "r4-interchange-central-terraces",
+        "primary_refuge_round": 4,
+        "protected_refuge_power": "Existing refuge microgrid; no new refuge supply or autonomy claimed",
+        "water_autonomy": "Requires hydraulic sizing"
+      },
+      "design_kind": "civic_lifeline",
+      "design_steps": [
+        "Separate potable, fire-reserved and irrigation water and keep overflow away from unstable slopes",
+        "Supply only the listed local civic loads; coordinate with the existing refuge microgrid rather than assuming another independent refuge system",
+        "Keep inspection and waste pickup reachable without using the protected pedestrian aisle",
+        "Size usable water, storage and filtration against simultaneous demand; no autonomy result is claimed"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-lifeline-central-terraces",
+      "rationale": "Reserve local backup space for care-room essential sockets, care task lighting, accessible toilet pumps, communications, protected-route lighting; protected-refuge loads remain assigned to the existing refuge microgrid.",
+      "round": 6,
+      "scored": false,
+      "type": "Central Terraces water and energy service yard"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "f66e2d3add605e2b",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.0.outside_boundary"
+      },
+      "design_inputs": {
+        "energy_yield": "Unmodelled design",
+        "intended_local_loads": [
+          "library task lighting",
+          "food cold-storage allowance",
+          "accessible toilet pumps",
+          "communications",
+          "protected-route lighting"
+        ],
+        "primary_refuge": "r4-interchange-northeastern-terraces",
+        "primary_refuge_round": 4,
+        "protected_refuge_power": "Existing refuge microgrid; no new refuge supply or autonomy claimed",
+        "water_autonomy": "Requires hydraulic sizing"
+      },
+      "design_kind": "civic_lifeline",
+      "design_steps": [
+        "Separate potable, fire-reserved and irrigation water and keep overflow away from unstable slopes",
+        "Supply only the listed local civic loads; coordinate with the existing refuge microgrid rather than assuming another independent refuge system",
+        "Keep inspection and waste pickup reachable without using the protected pedestrian aisle",
+        "Size usable water, storage and filtration against simultaneous demand; no autonomy result is claimed"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-lifeline-northeastern-terraces",
+      "rationale": "Reserve local backup space for library task lighting, food cold-storage allowance, accessible toilet pumps, communications, protected-route lighting; protected-refuge loads remain assigned to the existing refuge microgrid.",
+      "round": 6,
+      "scored": false,
+      "type": "Northeastern Terraces water and energy service yard"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "f66e2d3add605e2b",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.3.outside_boundary"
+      },
+      "design_inputs": {
+        "energy_yield": "Unmodelled design",
+        "intended_local_loads": [
+          "journey information",
+          "waiting-area lighting",
+          "accessible toilet pumps",
+          "communications",
+          "protected-route lighting"
+        ],
+        "primary_refuge": "r4-interchange-southern-terraces",
+        "primary_refuge_round": 4,
+        "protected_refuge_power": "Existing refuge microgrid; no new refuge supply or autonomy claimed",
+        "water_autonomy": "Requires hydraulic sizing"
+      },
+      "design_kind": "civic_lifeline",
+      "design_steps": [
+        "Separate potable, fire-reserved and irrigation water and keep overflow away from unstable slopes",
+        "Supply only the listed local civic loads; coordinate with the existing refuge microgrid rather than assuming another independent refuge system",
+        "Keep inspection and waste pickup reachable without using the protected pedestrian aisle",
+        "Size usable water, storage and filtration against simultaneous demand; no autonomy result is claimed"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-lifeline-southern-terraces",
+      "rationale": "Reserve local backup space for journey information, waiting-area lighting, accessible toilet pumps, communications, protected-route lighting; protected-refuge loads remain assigned to the existing refuge microgrid.",
+      "round": 6,
+      "scored": false,
+      "type": "Southern Terraces water and energy service yard"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "2afdffb283da3929",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.1.outside_boundary"
+      },
+      "design_inputs": {
+        "energy_yield": "Unmodelled design",
+        "intended_local_loads": [
+          "workshop task lighting",
+          "accessible toilet pumps",
+          "communications",
+          "protected-route lighting"
+        ],
+        "primary_refuge": "r4-interchange-western-terraces",
+        "primary_refuge_round": 4,
+        "protected_refuge_power": "Existing refuge microgrid; no new refuge supply or autonomy claimed",
+        "water_autonomy": "Requires hydraulic sizing"
+      },
+      "design_kind": "civic_lifeline",
+      "design_steps": [
+        "Separate potable, fire-reserved and irrigation water and keep overflow away from unstable slopes",
+        "Supply only the listed local civic loads; coordinate with the existing refuge microgrid rather than assuming another independent refuge system",
+        "Keep inspection and waste pickup reachable without using the protected pedestrian aisle",
+        "Size usable water, storage and filtration against simultaneous demand; no autonomy result is claimed"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-lifeline-western-terraces",
+      "rationale": "Reserve local backup space for workshop task lighting, accessible toilet pumps, communications, protected-route lighting; protected-refuge loads remain assigned to the existing refuge microgrid.",
+      "round": 6,
+      "scored": false,
+      "type": "Western Terraces water and energy service yard"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "2afdffb283da3929",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.2.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-01"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-01",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 01 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "2afdffb283da3929",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.3.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-02"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-02",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 02 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "2afdffb283da3929",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.4.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-03"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-03",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 03 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "e52d5411758149ae",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.0.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-04"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-04",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 04 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "e52d5411758149ae",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.1.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-05"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-05",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 05 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "e52d5411758149ae",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.2.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-06"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-06",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 06 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "e52d5411758149ae",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.3.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-07"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-07",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 07 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "e52d5411758149ae",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.4.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-08"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-08",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 08 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "8b8f9f2be10c9022",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.0.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-09"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-09",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 09 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "8b8f9f2be10c9022",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.1.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-10"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-10",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 10 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "8b8f9f2be10c9022",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.2.outside_boundary"
+      },
+      "design_inputs": {
+        "hydraulic_capacity": "Unmodelled; edge and channel are conceptual zoning",
+        "maintenance_access": "Design reservation; road connections require network verification",
+        "original_park": "r3-ravine-11"
+      },
+      "design_kind": "ravine_care",
+      "design_steps": [
+        "Reserve the central ravine for runoff and debris passage rather than buildings or gathering space",
+        "Treat recreation edges as provisional; survey levels and ecology, and close paths during storm and fire warnings",
+        "Provide independent maintenance access and inspectable debris interception with a safe overflow route",
+        "Model outfalls, bridge bottlenecks and post-fire sediment before claiming flood or landslide protection"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-ravine-care-11",
+      "rationale": "A visible maintenance edge and reserved central drainage space keep ravine restoration inspectable.",
+      "round": 6,
+      "scored": false,
+      "type": "Quebrada 11 maintenance and drainage reservation"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "0c5c9486983db95a",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.1.outside_boundary"
+      },
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "primary_refuge": "r4-interchange-central-terraces",
+        "primary_refuge_round": 4,
+        "proposed_alignment_m": 54.9,
+        "route_status": "Concept alignment; grades, boarding conflicts and blackout access unverified"
+      },
+      "design_kind": "civic_connection",
+      "design_steps": [
+        "Keep furniture, food queues, vendor servicing and replacement-bus queues outside the passage",
+        "Design gentle grades, landings, manual egress and trained assistance for wheelchair users and injured residents",
+        "Test the complete route with cableways offline and a road closed before claiming accessible coverage"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-refuge-link-central-terraces",
+      "rationale": "A separately marked approach joins the commons aisle to the shared clean-air bay.",
+      "round": 6,
+      "scored": false,
+      "type": "Central Terraces protected station approach"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "0c5c9486983db95a",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.4.outside_boundary"
+      },
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "primary_refuge": "r4-interchange-northeastern-terraces",
+        "primary_refuge_round": 4,
+        "proposed_alignment_m": 85.9,
+        "route_status": "Concept alignment; grades, boarding conflicts and blackout access unverified"
+      },
+      "design_kind": "civic_connection",
+      "design_steps": [
+        "Keep furniture, food queues, vendor servicing and replacement-bus queues outside the passage",
+        "Design gentle grades, landings, manual egress and trained assistance for wheelchair users and injured residents",
+        "Test the complete route with cableways offline and a road closed before claiming accessible coverage"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-refuge-link-northeastern-terraces",
+      "rationale": "A separately marked approach joins the commons aisle to the shared clean-air bay.",
+      "round": 6,
+      "scored": false,
+      "type": "Northeastern Terraces protected station approach"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "f66e2d3add605e2b",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.2.outside_boundary"
+      },
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "primary_refuge": "r4-interchange-southern-terraces",
+        "primary_refuge_round": 4,
+        "proposed_alignment_m": 85.9,
+        "route_status": "Concept alignment; grades, boarding conflicts and blackout access unverified"
+      },
+      "design_kind": "civic_connection",
+      "design_steps": [
+        "Keep furniture, food queues, vendor servicing and replacement-bus queues outside the passage",
+        "Design gentle grades, landings, manual egress and trained assistance for wheelchair users and injured residents",
+        "Test the complete route with cableways offline and a road closed before claiming accessible coverage"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-refuge-link-southern-terraces",
+      "rationale": "A separately marked approach joins the commons aisle to the shared clean-air bay.",
+      "round": 6,
+      "scored": false,
+      "type": "Southern Terraces protected station approach"
+    },
+    {
+      "addresses": [
+        "wildfire",
+        "landslide",
+        "hot_days"
+      ],
+      "answers_findings": [
+        "civic_review",
+        "civic_sites"
+      ],
+      "boundary_check": {
+        "call_id": "2afdffb283da3929",
+        "local_check": "Full footprint and every rendered structure covered by the detailed municipal polygon",
+        "outside_boundary": false,
+        "source_path": "payload.sites.0.outside_boundary"
+      },
+      "design_inputs": {
+        "accessible_refuge_minutes_target": 5,
+        "primary_refuge": "r4-interchange-western-terraces",
+        "primary_refuge_round": 4,
+        "proposed_alignment_m": 55.0,
+        "route_status": "Concept alignment; grades, boarding conflicts and blackout access unverified"
+      },
+      "design_kind": "civic_connection",
+      "design_steps": [
+        "Keep furniture, food queues, vendor servicing and replacement-bus queues outside the passage",
+        "Design gentle grades, landings, manual egress and trained assistance for wheelchair users and injured residents",
+        "Test the complete route with cableways offline and a road closed before claiming accessible coverage"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r6-refuge-link-western-terraces",
+      "rationale": "A separately marked approach joins the commons aisle to the shared clean-air bay.",
+      "round": 6,
+      "scored": false,
+      "type": "Western Terraces protected station approach"
+    }
+  ],
+  "locks": [
+    {
+      "call_ids": [],
+      "detail": "Resolved polygons are valid and their land uses are compatible",
+      "lock": "geometry",
+      "status": "pass"
+    },
+    {
+      "call_ids": [],
+      "detail": "Every footprint and rendered structure is inside the official city; measured sites also passed the toolkit boundary check",
+      "lock": "inside",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "36b52189f3d26b39",
+        "478eb6a4fb73e544",
+        "636d7db8eb25ea4e",
+        "69260004b57ed323",
+        "75c74e171f3bccd8",
+        "9fadad87995531ec",
+        "9fd29a4dff7fdbdb",
+        "ba58a5b9e9d7b30b",
+        "bc3650109d75a2c3"
+      ],
+      "detail": "Across accepted rounds and this proposal, 44037.1 placed and 44037.1 moved",
+      "lock": "everyone_stays",
+      "status": "pass"
+    },
+    {
+      "call_ids": [],
+      "detail": "No housing exceeds the counting-hazard threshold",
+      "lock": "safe_housing",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "1f52724d90c42338",
+        "36b52189f3d26b39",
+        "478eb6a4fb73e544",
+        "636d7db8eb25ea4e",
+        "668d03faa963289b",
+        "69260004b57ed323",
+        "75c74e171f3bccd8",
+        "7f64ff233b29dceb",
+        "9fadad87995531ec",
+        "9fd29a4dff7fdbdb",
+        "ba2d6266903eeb56",
+        "ba58a5b9e9d7b30b",
+        "bc3650109d75a2c3",
+        "d1cf95eb0052b002",
+        "ed47379e107f8576",
+        "fe802703c2129573"
+      ],
+      "detail": "Exposure stayed level or fell for every required hazard versus the previous round",
+      "lock": "no_worse",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "1f52724d90c42338",
+        "36b52189f3d26b39",
+        "478eb6a4fb73e544",
+        "636d7db8eb25ea4e",
+        "668d03faa963289b",
+        "69260004b57ed323",
+        "75c74e171f3bccd8",
+        "7f64ff233b29dceb",
+        "9fadad87995531ec",
+        "9fd29a4dff7fdbdb",
+        "ba2d6266903eeb56",
+        "ba58a5b9e9d7b30b",
+        "bc3650109d75a2c3",
+        "d1cf95eb0052b002",
+        "ed47379e107f8576",
+        "fe802703c2129573"
+      ],
+      "detail": "The reply explains the unmodelled design's unchanged counts",
+      "lock": "goal_met",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "36b52189f3d26b39",
+        "478eb6a4fb73e544",
+        "636d7db8eb25ea4e",
+        "69260004b57ed323",
+        "75c74e171f3bccd8",
+        "9fadad87995531ec",
+        "9fd29a4dff7fdbdb",
+        "ba58a5b9e9d7b30b",
+        "bc3650109d75a2c3"
+      ],
+      "detail": "The city retains 264393 residents",
+      "lock": "challenge",
+      "status": "pass"
+    }
+  ],
+  "receipts": {
+    "echo_call_ids": [
+      "703c654c5091ee1b",
+      "e03ee1c0db9576e2",
+      "79775c7b1e371877"
+    ],
+    "save_call_ids": [
+      "0cc3da1a48f8e505"
+    ],
+    "site_call_ids": [
+      "0c5c9486983db95a",
+      "f66e2d3add605e2b",
+      "2afdffb283da3929",
+      "e52d5411758149ae",
+      "8b8f9f2be10c9022"
+    ],
+    "state_ref": "e8b9ec8bfea88217"
+  },
+  "reply": {
+    "approach": "unscored_only",
+    "explanation": "Western supports the existing family market; Northeastern offers food and daily services; Central prioritizes care and quiet learning; Southern supports commuters. All keep play, toilets, shade, seating and protected station approaches. Local backup yards identify their intended loads separately from the existing refuge microgrids.",
+    "headline": "Four commons with distinct neighborhood roles",
+    "limits": "Exposure counts remain unchanged. Community demand, accessibility, crowding, service autonomy and ravine performance require further evidence."
+  },
+  "revision": {
+    "previous_state_ref": "f5751f1b26545441",
+    "reason": "Distinct microcommunities approved by Max; existing sites retained"
+  }
+}

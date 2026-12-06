@@ -5,9 +5,9 @@ import numpy as np
 import shapely
 import rasterio
 from shapely.affinity import translate
-from shapely.geometry import shape,box
-from .geoio import BASE,ROOT,read,save,collection,feature,metric,lonlat
-from .geometry import parts
+from shapely.geometry import shape,box,mapping
+from .geoio import BASE,ROOT,read,save,collection,feature,metric,lonlat,extent,boundary
+from .geometry import parts,validate_city_features
 
 def slabs(block,target):
     area=metric(block)
@@ -34,7 +34,9 @@ def build_variant(folder,features,baseline_dir=None,terrain_path=None):
     folder=Path(folder);base=Path(baseline_dir or BASE)
     features=list(features.get('features',[]) if isinstance(features,dict) else features)
     features=sorted(features,key=lambda f:(f['properties'].get('round',0),str(f['properties'].get('intervention_id',f.get('id')))))
+    validate_city_features(features)
     markers=[];seen=[];new=[];clears=[]
+    shown=extent().intersection(boundary())
     for f in features:
         g=shape(f['geometry']);props=f['properties'];kind=props['effect_class'];ident=props.get('intervention_id',f.get('id'))
         if kind=='relocate_out':clears.append(g)
@@ -44,8 +46,13 @@ def build_variant(folder,features,baseline_dir=None,terrain_path=None):
         number=0
         while any(m.distance(prior)<10 for prior in seen):
             number+=1
+            if number>256:
+                m=original
+                break
             angle=number*2.399963
             m=translate(original,11*math.sqrt(number)*math.cos(angle),11*math.sqrt(number)*math.sin(angle))
+            if not shown.covers(lonlat(m)):
+                m=original
         seen.append(m)
         markers.append(feature(ident,lonlat(m),{'intervention_id':ident,'round':props['round'],'effect_class':kind,'scored':props['scored'],'title':props.get('type',kind),'icon':props.get('design_kind',kind)}))
         if kind=='house':
@@ -82,7 +89,15 @@ def build_variant(folder,features,baseline_dir=None,terrain_path=None):
     data=(folder/'buildings.geojson').read_bytes()
     (folder/'buildings.geojson.gz').write_bytes(gzip.compress(data,compresslevel=6,mtime=0))
     # Ghost footprints let the map show where homes were taken down.
-    save(folder/'removed.geojson',collection(removed))
+    # Removal ghosts are a display layer: whole original buildings can straddle a clearance edge.
+    # Keep their red geometry within the same fixed area as every design overlay.
+    ghosts=[]
+    ghost_area=shown.buffer(-1e-7)  # centimetre-scale inset avoids floating-point edge overhangs
+    for f in removed:
+        clipped=shapely.union_all(parts(shapely.make_valid(shape(f['geometry'])).intersection(ghost_area)))
+        if not clipped.is_empty:
+            ghosts.append(dict(f,geometry=mapping(clipped)))
+    save(folder/'removed.geojson',collection(ghosts))
     save(folder/'interventions.geojson',collection(features))
     save(folder/'markers.geojson',collection(markers))
     return {'baseline':all_count,'cleared':all_count-len(existing),'new':len(new),'building_count':len(existing)+len(new),'markers':len(markers)}

@@ -707,7 +707,7 @@
       {
         "factors": [
           {
-            "call_id": "75c74e171f3bccd8",
+            "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.flood_coast.residents_in_zone",
@@ -722,7 +722,7 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.flood_coast.residents_in_zone",
+            "source_path": "payload.sites.2.exposure.flood_coast.residents_in_zone",
             "value": 0
           }
         ],
@@ -734,7 +734,7 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_coast.residents_in_zone",
+            "source_path": "payload.sites.0.exposure.flood_coast.residents_in_zone",
             "value": 0
           }
         ],
@@ -758,42 +758,6 @@
             "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.flood_coast.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.1.exposure.flood_coast.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_coast.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
             "source_path": "payload.sites.3.exposure.flood_coast.residents_in_zone",
             "value": 0
           }
@@ -803,10 +767,10 @@
       {
         "factors": [
           {
-            "call_id": "478eb6a4fb73e544",
+            "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.flood_coast.residents_in_zone",
+            "source_path": "payload.sites.1.exposure.flood_coast.residents_in_zone",
             "value": 0
           }
         ],
@@ -818,7 +782,7 @@
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.flood_coast.residents_in_zone",
+            "source_path": "payload.sites.0.exposure.flood_coast.residents_in_zone",
             "value": 0
           }
         ],
@@ -839,21 +803,38 @@
       {
         "factors": [
           {
-            "call_id": null,
-            "kind": "design_input",
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
             "round": 3,
-            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
-            "value": 2271
-          },
+            "source_path": "payload.sites.2.exposure.flood_coast.residents_in_zone",
+            "value": 0
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
           {
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.flood_coast.zone_share",
+            "source_path": "payload.sites.1.exposure.flood_coast.residents_in_zone",
             "value": 0
           }
         ],
-        "sign": 1
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.flood_coast.residents_in_zone",
+            "value": 0
+          }
+        ],
+        "sign": -1
       },
       {
         "factors": [
@@ -861,14 +842,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_7334aa7ced25ee22.residents",
-            "value": 2270
+            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "value": 324
           },
           {
-            "call_id": "1f52724d90c42338",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
+            "source_path": "payload.sites.2.exposure.flood_coast.zone_share",
             "value": 0
           }
         ],
@@ -888,25 +869,6 @@
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.flood_coast.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
-            "value": 2268
-          },
-          {
-            "call_id": "1f52724d90c42338",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_coast.zone_share",
             "value": 0
           }
         ],
@@ -956,11 +918,30 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_73e543a73a01ef07.residents",
-            "value": 1134.2978920448368
+            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
+            "value": 2268
           },
           {
-            "call_id": "668d03faa963289b",
+            "call_id": "1f52724d90c42338",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.2.exposure.flood_coast.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_7334aa7ced25ee22.residents",
+            "value": 2270
+          },
+          {
+            "call_id": "1f52724d90c42338",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
@@ -975,14 +956,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_c1f134b287138b28.residents",
-            "value": 810
+            "source_path": "r3-housing_73e543a73a01ef07.residents",
+            "value": 1134.2978920448368
           },
           {
             "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.flood_coast.zone_share",
+            "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
             "value": 0
           }
         ],
@@ -1013,49 +994,11 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_f7520b41ec6885ed.residents",
-            "value": 487
+            "source_path": "r3-housing_8af4109113ef7a88.residents",
+            "value": 324
           },
           {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.flood_coast.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_a953d47bccee5694.residents",
-            "value": 487
-          },
-          {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.4.exposure.flood_coast.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_987ce487702dc0a2.residents",
-            "value": 486
-          },
-          {
-            "call_id": "ed47379e107f8576",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
@@ -1089,14 +1032,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "source_path": "r3-housing_987ce487702dc0a2.residents",
             "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_coast.zone_share",
+            "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
             "value": 0
           }
         ],
@@ -1108,14 +1051,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_fb746c88d96f68e8.residents",
-            "value": 324
+            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.flood_coast.zone_share",
+            "source_path": "payload.sites.2.exposure.flood_coast.zone_share",
             "value": 0
           }
         ],
@@ -1146,14 +1089,52 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_8af4109113ef7a88.residents",
-            "value": 324
+            "source_path": "r3-housing_a953d47bccee5694.residents",
+            "value": 487
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
+            "source_path": "payload.sites.4.exposure.flood_coast.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_c1f134b287138b28.residents",
+            "value": 810
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.flood_coast.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
+            "value": 2271
+          },
+          {
+            "call_id": "478eb6a4fb73e544",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.flood_coast.zone_share",
             "value": 0
           }
         ],
@@ -1184,14 +1165,33 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "source_path": "r3-housing_f7520b41ec6885ed.residents",
+            "value": 487
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.flood_coast.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_fb746c88d96f68e8.residents",
             "value": 324
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_coast.zone_share",
+            "source_path": "payload.sites.3.exposure.flood_coast.zone_share",
             "value": 0
           }
         ],
@@ -1694,7 +1694,7 @@
       {
         "factors": [
           {
-            "call_id": "75c74e171f3bccd8",
+            "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.flood_river.residents_in_zone",
@@ -1709,7 +1709,7 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.flood_river.residents_in_zone",
+            "source_path": "payload.sites.2.exposure.flood_river.residents_in_zone",
             "value": 0
           }
         ],
@@ -1721,7 +1721,7 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_river.residents_in_zone",
+            "source_path": "payload.sites.0.exposure.flood_river.residents_in_zone",
             "value": 0
           }
         ],
@@ -1745,42 +1745,6 @@
             "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.flood_river.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.1.exposure.flood_river.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_river.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
             "source_path": "payload.sites.3.exposure.flood_river.residents_in_zone",
             "value": 0
           }
@@ -1790,10 +1754,10 @@
       {
         "factors": [
           {
-            "call_id": "478eb6a4fb73e544",
+            "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.flood_river.residents_in_zone",
+            "source_path": "payload.sites.1.exposure.flood_river.residents_in_zone",
             "value": 0
           }
         ],
@@ -1805,7 +1769,7 @@
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.flood_river.residents_in_zone",
+            "source_path": "payload.sites.0.exposure.flood_river.residents_in_zone",
             "value": 0
           }
         ],
@@ -1826,21 +1790,38 @@
       {
         "factors": [
           {
-            "call_id": null,
-            "kind": "design_input",
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
             "round": 3,
-            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
-            "value": 2271
-          },
+            "source_path": "payload.sites.2.exposure.flood_river.residents_in_zone",
+            "value": 0
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
           {
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.flood_river.zone_share",
+            "source_path": "payload.sites.1.exposure.flood_river.residents_in_zone",
             "value": 0
           }
         ],
-        "sign": 1
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.flood_river.residents_in_zone",
+            "value": 0
+          }
+        ],
+        "sign": -1
       },
       {
         "factors": [
@@ -1848,14 +1829,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_7334aa7ced25ee22.residents",
-            "value": 2270
+            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "value": 324
           },
           {
-            "call_id": "1f52724d90c42338",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.flood_river.zone_share",
+            "source_path": "payload.sites.2.exposure.flood_river.zone_share",
             "value": 0
           }
         ],
@@ -1875,25 +1856,6 @@
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.flood_river.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
-            "value": 2268
-          },
-          {
-            "call_id": "1f52724d90c42338",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_river.zone_share",
             "value": 0
           }
         ],
@@ -1943,11 +1905,30 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_73e543a73a01ef07.residents",
-            "value": 1134.2978920448368
+            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
+            "value": 2268
           },
           {
-            "call_id": "668d03faa963289b",
+            "call_id": "1f52724d90c42338",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.2.exposure.flood_river.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_7334aa7ced25ee22.residents",
+            "value": 2270
+          },
+          {
+            "call_id": "1f52724d90c42338",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.flood_river.zone_share",
@@ -1962,14 +1943,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_c1f134b287138b28.residents",
-            "value": 810
+            "source_path": "r3-housing_73e543a73a01ef07.residents",
+            "value": 1134.2978920448368
           },
           {
             "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.flood_river.zone_share",
+            "source_path": "payload.sites.0.exposure.flood_river.zone_share",
             "value": 0
           }
         ],
@@ -2000,49 +1981,11 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_f7520b41ec6885ed.residents",
-            "value": 487
+            "source_path": "r3-housing_8af4109113ef7a88.residents",
+            "value": 324
           },
           {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.flood_river.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_a953d47bccee5694.residents",
-            "value": 487
-          },
-          {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.4.exposure.flood_river.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_987ce487702dc0a2.residents",
-            "value": 486
-          },
-          {
-            "call_id": "ed47379e107f8576",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.flood_river.zone_share",
@@ -2076,14 +2019,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "source_path": "r3-housing_987ce487702dc0a2.residents",
             "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_river.zone_share",
+            "source_path": "payload.sites.0.exposure.flood_river.zone_share",
             "value": 0
           }
         ],
@@ -2095,14 +2038,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_fb746c88d96f68e8.residents",
-            "value": 324
+            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.flood_river.zone_share",
+            "source_path": "payload.sites.2.exposure.flood_river.zone_share",
             "value": 0
           }
         ],
@@ -2133,14 +2076,52 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_8af4109113ef7a88.residents",
-            "value": 324
+            "source_path": "r3-housing_a953d47bccee5694.residents",
+            "value": 487
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.flood_river.zone_share",
+            "source_path": "payload.sites.4.exposure.flood_river.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_c1f134b287138b28.residents",
+            "value": 810
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.flood_river.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
+            "value": 2271
+          },
+          {
+            "call_id": "478eb6a4fb73e544",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.flood_river.zone_share",
             "value": 0
           }
         ],
@@ -2171,14 +2152,33 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "source_path": "r3-housing_f7520b41ec6885ed.residents",
+            "value": 487
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.flood_river.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_fb746c88d96f68e8.residents",
             "value": 324
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.flood_river.zone_share",
+            "source_path": "payload.sites.3.exposure.flood_river.zone_share",
             "value": 0
           }
         ],
@@ -2681,7 +2681,7 @@
       {
         "factors": [
           {
-            "call_id": "75c74e171f3bccd8",
+            "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.hot_days.residents_in_zone",
@@ -2696,7 +2696,7 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.hot_days.residents_in_zone",
+            "source_path": "payload.sites.2.exposure.hot_days.residents_in_zone",
             "value": 0
           }
         ],
@@ -2708,7 +2708,7 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.hot_days.residents_in_zone",
+            "source_path": "payload.sites.0.exposure.hot_days.residents_in_zone",
             "value": 0
           }
         ],
@@ -2732,42 +2732,6 @@
             "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.hot_days.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.1.exposure.hot_days.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.hot_days.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
             "source_path": "payload.sites.3.exposure.hot_days.residents_in_zone",
             "value": 0
           }
@@ -2777,10 +2741,10 @@
       {
         "factors": [
           {
-            "call_id": "478eb6a4fb73e544",
+            "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.hot_days.residents_in_zone",
+            "source_path": "payload.sites.1.exposure.hot_days.residents_in_zone",
             "value": 0
           }
         ],
@@ -2792,7 +2756,7 @@
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.hot_days.residents_in_zone",
+            "source_path": "payload.sites.0.exposure.hot_days.residents_in_zone",
             "value": 0
           }
         ],
@@ -2813,21 +2777,38 @@
       {
         "factors": [
           {
-            "call_id": null,
-            "kind": "design_input",
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
             "round": 3,
-            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
-            "value": 2271
-          },
+            "source_path": "payload.sites.2.exposure.hot_days.residents_in_zone",
+            "value": 0
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
           {
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.hot_days.zone_share",
+            "source_path": "payload.sites.1.exposure.hot_days.residents_in_zone",
             "value": 0
           }
         ],
-        "sign": 1
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.hot_days.residents_in_zone",
+            "value": 0
+          }
+        ],
+        "sign": -1
       },
       {
         "factors": [
@@ -2835,14 +2816,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_7334aa7ced25ee22.residents",
-            "value": 2270
+            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "value": 324
           },
           {
-            "call_id": "1f52724d90c42338",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.hot_days.zone_share",
+            "source_path": "payload.sites.2.exposure.hot_days.zone_share",
             "value": 0
           }
         ],
@@ -2862,25 +2843,6 @@
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.hot_days.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
-            "value": 2268
-          },
-          {
-            "call_id": "1f52724d90c42338",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.hot_days.zone_share",
             "value": 0
           }
         ],
@@ -2930,11 +2892,30 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_73e543a73a01ef07.residents",
-            "value": 1134.2978920448368
+            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
+            "value": 2268
           },
           {
-            "call_id": "668d03faa963289b",
+            "call_id": "1f52724d90c42338",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.2.exposure.hot_days.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_7334aa7ced25ee22.residents",
+            "value": 2270
+          },
+          {
+            "call_id": "1f52724d90c42338",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.hot_days.zone_share",
@@ -2949,14 +2930,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_c1f134b287138b28.residents",
-            "value": 810
+            "source_path": "r3-housing_73e543a73a01ef07.residents",
+            "value": 1134.2978920448368
           },
           {
             "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.hot_days.zone_share",
+            "source_path": "payload.sites.0.exposure.hot_days.zone_share",
             "value": 0
           }
         ],
@@ -2987,49 +2968,11 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_f7520b41ec6885ed.residents",
-            "value": 487
+            "source_path": "r3-housing_8af4109113ef7a88.residents",
+            "value": 324
           },
           {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.hot_days.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_a953d47bccee5694.residents",
-            "value": 487
-          },
-          {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.4.exposure.hot_days.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_987ce487702dc0a2.residents",
-            "value": 486
-          },
-          {
-            "call_id": "ed47379e107f8576",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.hot_days.zone_share",
@@ -3063,14 +3006,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "source_path": "r3-housing_987ce487702dc0a2.residents",
             "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.hot_days.zone_share",
+            "source_path": "payload.sites.0.exposure.hot_days.zone_share",
             "value": 0
           }
         ],
@@ -3082,14 +3025,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_fb746c88d96f68e8.residents",
-            "value": 324
+            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.hot_days.zone_share",
+            "source_path": "payload.sites.2.exposure.hot_days.zone_share",
             "value": 0
           }
         ],
@@ -3120,14 +3063,52 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_8af4109113ef7a88.residents",
-            "value": 324
+            "source_path": "r3-housing_a953d47bccee5694.residents",
+            "value": 487
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.hot_days.zone_share",
+            "source_path": "payload.sites.4.exposure.hot_days.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_c1f134b287138b28.residents",
+            "value": 810
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.hot_days.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
+            "value": 2271
+          },
+          {
+            "call_id": "478eb6a4fb73e544",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.hot_days.zone_share",
             "value": 0
           }
         ],
@@ -3158,14 +3139,33 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "source_path": "r3-housing_f7520b41ec6885ed.residents",
+            "value": 487
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.hot_days.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_fb746c88d96f68e8.residents",
             "value": 324
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.hot_days.zone_share",
+            "source_path": "payload.sites.3.exposure.hot_days.zone_share",
             "value": 0
           }
         ],
@@ -3668,23 +3668,11 @@
       {
         "factors": [
           {
-            "call_id": "75c74e171f3bccd8",
+            "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.landslide.residents_in_zone",
-            "value": 2736.2147281032558
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "75c74e171f3bccd8",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.1.exposure.landslide.residents_in_zone",
-            "value": 2320.2967745044884
+            "value": 1716.7318330560747
           }
         ],
         "sign": -1
@@ -3707,6 +3695,18 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
+            "source_path": "payload.sites.0.exposure.landslide.residents_in_zone",
+            "value": 2736.2147281032558
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "75c74e171f3bccd8",
+            "kind": "pangeai",
+            "round": 3,
             "source_path": "payload.sites.3.exposure.landslide.residents_in_zone",
             "value": 1917.4049847705894
           }
@@ -3719,8 +3719,8 @@
             "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.landslide.residents_in_zone",
-            "value": 1716.7318330560747
+            "source_path": "payload.sites.3.exposure.landslide.residents_in_zone",
+            "value": 1559.288302142584
           }
         ],
         "sign": -1
@@ -3728,35 +3728,11 @@
       {
         "factors": [
           {
-            "call_id": "ba58a5b9e9d7b30b",
+            "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.landslide.residents_in_zone",
-            "value": 1704.5707141944192
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.landslide.residents_in_zone",
-            "value": 1600.3904079260442
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.landslide.residents_in_zone",
-            "value": 1559.288302142584
+            "value": 2320.2967745044884
           }
         ],
         "sign": -1
@@ -3779,18 +3755,6 @@
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.landslide.residents_in_zone",
-            "value": 1043.8856475868365
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "478eb6a4fb73e544",
-            "kind": "pangeai",
-            "round": 3,
             "source_path": "payload.sites.2.exposure.landslide.residents_in_zone",
             "value": 845.4428296755825
           }
@@ -3800,21 +3764,38 @@
       {
         "factors": [
           {
-            "call_id": null,
-            "kind": "design_input",
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
             "round": 3,
-            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
-            "value": 2271
-          },
+            "source_path": "payload.sites.2.exposure.landslide.residents_in_zone",
+            "value": 1600.3904079260442
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
           {
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.landslide.zone_share",
-            "value": 0
+            "source_path": "payload.sites.1.exposure.landslide.residents_in_zone",
+            "value": 1043.8856475868365
           }
         ],
-        "sign": 1
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.landslide.residents_in_zone",
+            "value": 1704.5707141944192
+          }
+        ],
+        "sign": -1
       },
       {
         "factors": [
@@ -3822,14 +3803,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_7334aa7ced25ee22.residents",
-            "value": 2270
+            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "value": 324
           },
           {
-            "call_id": "1f52724d90c42338",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.landslide.zone_share",
+            "source_path": "payload.sites.2.exposure.landslide.zone_share",
             "value": 0
           }
         ],
@@ -3849,25 +3830,6 @@
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.landslide.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
-            "value": 2268
-          },
-          {
-            "call_id": "1f52724d90c42338",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.landslide.zone_share",
             "value": 0
           }
         ],
@@ -3917,11 +3879,30 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_73e543a73a01ef07.residents",
-            "value": 1134.2978920448368
+            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
+            "value": 2268
           },
           {
-            "call_id": "668d03faa963289b",
+            "call_id": "1f52724d90c42338",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.2.exposure.landslide.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_7334aa7ced25ee22.residents",
+            "value": 2270
+          },
+          {
+            "call_id": "1f52724d90c42338",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.landslide.zone_share",
@@ -3936,14 +3917,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_c1f134b287138b28.residents",
-            "value": 810
+            "source_path": "r3-housing_73e543a73a01ef07.residents",
+            "value": 1134.2978920448368
           },
           {
             "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.landslide.zone_share",
+            "source_path": "payload.sites.0.exposure.landslide.zone_share",
             "value": 0
           }
         ],
@@ -3974,49 +3955,11 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_f7520b41ec6885ed.residents",
-            "value": 487
+            "source_path": "r3-housing_8af4109113ef7a88.residents",
+            "value": 324
           },
           {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.landslide.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_a953d47bccee5694.residents",
-            "value": 487
-          },
-          {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.4.exposure.landslide.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_987ce487702dc0a2.residents",
-            "value": 486
-          },
-          {
-            "call_id": "ed47379e107f8576",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.landslide.zone_share",
@@ -4050,14 +3993,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "source_path": "r3-housing_987ce487702dc0a2.residents",
             "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.landslide.zone_share",
+            "source_path": "payload.sites.0.exposure.landslide.zone_share",
             "value": 0
           }
         ],
@@ -4069,14 +4012,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_fb746c88d96f68e8.residents",
-            "value": 324
+            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.landslide.zone_share",
+            "source_path": "payload.sites.2.exposure.landslide.zone_share",
             "value": 0
           }
         ],
@@ -4107,14 +4050,52 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_8af4109113ef7a88.residents",
-            "value": 324
+            "source_path": "r3-housing_a953d47bccee5694.residents",
+            "value": 487
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.landslide.zone_share",
+            "source_path": "payload.sites.4.exposure.landslide.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_c1f134b287138b28.residents",
+            "value": 810
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.landslide.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
+            "value": 2271
+          },
+          {
+            "call_id": "478eb6a4fb73e544",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.landslide.zone_share",
             "value": 0
           }
         ],
@@ -4145,14 +4126,33 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "source_path": "r3-housing_f7520b41ec6885ed.residents",
+            "value": 487
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.landslide.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_fb746c88d96f68e8.residents",
             "value": 324
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.landslide.zone_share",
+            "source_path": "payload.sites.3.exposure.landslide.zone_share",
             "value": 0
           }
         ],
@@ -4655,7 +4655,7 @@
       {
         "factors": [
           {
-            "call_id": "75c74e171f3bccd8",
+            "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.liquefaction.residents_in_zone",
@@ -4670,7 +4670,7 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.liquefaction.residents_in_zone",
+            "source_path": "payload.sites.2.exposure.liquefaction.residents_in_zone",
             "value": 0
           }
         ],
@@ -4682,7 +4682,7 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.liquefaction.residents_in_zone",
+            "source_path": "payload.sites.0.exposure.liquefaction.residents_in_zone",
             "value": 0
           }
         ],
@@ -4706,42 +4706,6 @@
             "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.liquefaction.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.1.exposure.liquefaction.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.liquefaction.residents_in_zone",
-            "value": 0
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
             "source_path": "payload.sites.3.exposure.liquefaction.residents_in_zone",
             "value": 0
           }
@@ -4751,10 +4715,10 @@
       {
         "factors": [
           {
-            "call_id": "478eb6a4fb73e544",
+            "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.liquefaction.residents_in_zone",
+            "source_path": "payload.sites.1.exposure.liquefaction.residents_in_zone",
             "value": 0
           }
         ],
@@ -4766,7 +4730,7 @@
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.liquefaction.residents_in_zone",
+            "source_path": "payload.sites.0.exposure.liquefaction.residents_in_zone",
             "value": 0
           }
         ],
@@ -4787,21 +4751,38 @@
       {
         "factors": [
           {
-            "call_id": null,
-            "kind": "design_input",
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
             "round": 3,
-            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
-            "value": 2271
-          },
+            "source_path": "payload.sites.2.exposure.liquefaction.residents_in_zone",
+            "value": 0
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
           {
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.liquefaction.zone_share",
+            "source_path": "payload.sites.1.exposure.liquefaction.residents_in_zone",
             "value": 0
           }
         ],
-        "sign": 1
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.liquefaction.residents_in_zone",
+            "value": 0
+          }
+        ],
+        "sign": -1
       },
       {
         "factors": [
@@ -4809,14 +4790,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_7334aa7ced25ee22.residents",
-            "value": 2270
+            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "value": 324
           },
           {
-            "call_id": "1f52724d90c42338",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
+            "source_path": "payload.sites.2.exposure.liquefaction.zone_share",
             "value": 0
           }
         ],
@@ -4836,25 +4817,6 @@
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.liquefaction.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
-            "value": 2268
-          },
-          {
-            "call_id": "1f52724d90c42338",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.liquefaction.zone_share",
             "value": 0
           }
         ],
@@ -4904,11 +4866,30 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_73e543a73a01ef07.residents",
-            "value": 1134.2978920448368
+            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
+            "value": 2268
           },
           {
-            "call_id": "668d03faa963289b",
+            "call_id": "1f52724d90c42338",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.2.exposure.liquefaction.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_7334aa7ced25ee22.residents",
+            "value": 2270
+          },
+          {
+            "call_id": "1f52724d90c42338",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
@@ -4923,14 +4904,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_c1f134b287138b28.residents",
-            "value": 810
+            "source_path": "r3-housing_73e543a73a01ef07.residents",
+            "value": 1134.2978920448368
           },
           {
             "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.liquefaction.zone_share",
+            "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
             "value": 0
           }
         ],
@@ -4961,49 +4942,11 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_f7520b41ec6885ed.residents",
-            "value": 487
+            "source_path": "r3-housing_8af4109113ef7a88.residents",
+            "value": 324
           },
           {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.liquefaction.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_a953d47bccee5694.residents",
-            "value": 487
-          },
-          {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.4.exposure.liquefaction.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_987ce487702dc0a2.residents",
-            "value": 486
-          },
-          {
-            "call_id": "ed47379e107f8576",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
@@ -5037,14 +4980,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "source_path": "r3-housing_987ce487702dc0a2.residents",
             "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.liquefaction.zone_share",
+            "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
             "value": 0
           }
         ],
@@ -5056,14 +4999,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_fb746c88d96f68e8.residents",
-            "value": 324
+            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.liquefaction.zone_share",
+            "source_path": "payload.sites.2.exposure.liquefaction.zone_share",
             "value": 0
           }
         ],
@@ -5094,14 +5037,52 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_8af4109113ef7a88.residents",
-            "value": 324
+            "source_path": "r3-housing_a953d47bccee5694.residents",
+            "value": 487
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
+            "source_path": "payload.sites.4.exposure.liquefaction.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_c1f134b287138b28.residents",
+            "value": 810
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.liquefaction.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
+            "value": 2271
+          },
+          {
+            "call_id": "478eb6a4fb73e544",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.liquefaction.zone_share",
             "value": 0
           }
         ],
@@ -5132,14 +5113,33 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "source_path": "r3-housing_f7520b41ec6885ed.residents",
+            "value": 487
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.liquefaction.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_fb746c88d96f68e8.residents",
             "value": 324
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.liquefaction.zone_share",
+            "source_path": "payload.sites.3.exposure.liquefaction.zone_share",
             "value": 0
           }
         ],
@@ -5642,23 +5642,11 @@
       {
         "factors": [
           {
-            "call_id": "75c74e171f3bccd8",
+            "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.quake_pga.residents_in_zone",
-            "value": 2736.2147281032558
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "75c74e171f3bccd8",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.1.exposure.quake_pga.residents_in_zone",
-            "value": 2320.2967745044884
+            "value": 1716.7318330560747
           }
         ],
         "sign": -1
@@ -5681,6 +5669,18 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
+            "source_path": "payload.sites.0.exposure.quake_pga.residents_in_zone",
+            "value": 2736.2147281032558
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "75c74e171f3bccd8",
+            "kind": "pangeai",
+            "round": 3,
             "source_path": "payload.sites.3.exposure.quake_pga.residents_in_zone",
             "value": 1917.4049847705894
           }
@@ -5693,8 +5693,8 @@
             "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.quake_pga.residents_in_zone",
-            "value": 1716.7318330560747
+            "source_path": "payload.sites.3.exposure.quake_pga.residents_in_zone",
+            "value": 1559.288302142584
           }
         ],
         "sign": -1
@@ -5702,35 +5702,11 @@
       {
         "factors": [
           {
-            "call_id": "ba58a5b9e9d7b30b",
+            "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.quake_pga.residents_in_zone",
-            "value": 1704.5707141944192
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.quake_pga.residents_in_zone",
-            "value": 1600.3904079260442
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.quake_pga.residents_in_zone",
-            "value": 1559.288302142584
+            "value": 2320.2967745044884
           }
         ],
         "sign": -1
@@ -5753,18 +5729,6 @@
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.quake_pga.residents_in_zone",
-            "value": 1043.8856475868365
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "478eb6a4fb73e544",
-            "kind": "pangeai",
-            "round": 3,
             "source_path": "payload.sites.2.exposure.quake_pga.residents_in_zone",
             "value": 845.4428296755825
           }
@@ -5774,21 +5738,38 @@
       {
         "factors": [
           {
-            "call_id": null,
-            "kind": "design_input",
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
             "round": 3,
-            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
-            "value": 2271
-          },
+            "source_path": "payload.sites.2.exposure.quake_pga.residents_in_zone",
+            "value": 1600.3904079260442
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
           {
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.quake_pga.zone_share",
-            "value": 1
+            "source_path": "payload.sites.1.exposure.quake_pga.residents_in_zone",
+            "value": 1043.8856475868365
           }
         ],
-        "sign": 1
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.quake_pga.residents_in_zone",
+            "value": 1704.5707141944192
+          }
+        ],
+        "sign": -1
       },
       {
         "factors": [
@@ -5796,14 +5777,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_7334aa7ced25ee22.residents",
-            "value": 2270
+            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "value": 324
           },
           {
-            "call_id": "1f52724d90c42338",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
+            "source_path": "payload.sites.2.exposure.quake_pga.zone_share",
             "value": 1
           }
         ],
@@ -5823,25 +5804,6 @@
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.quake_pga.zone_share",
-            "value": 1
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
-            "value": 2268
-          },
-          {
-            "call_id": "1f52724d90c42338",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.quake_pga.zone_share",
             "value": 1
           }
         ],
@@ -5891,11 +5853,30 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_73e543a73a01ef07.residents",
-            "value": 1134.2978920448368
+            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
+            "value": 2268
           },
           {
-            "call_id": "668d03faa963289b",
+            "call_id": "1f52724d90c42338",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.2.exposure.quake_pga.zone_share",
+            "value": 1
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_7334aa7ced25ee22.residents",
+            "value": 2270
+          },
+          {
+            "call_id": "1f52724d90c42338",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
@@ -5910,14 +5891,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_c1f134b287138b28.residents",
-            "value": 810
+            "source_path": "r3-housing_73e543a73a01ef07.residents",
+            "value": 1134.2978920448368
           },
           {
             "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.quake_pga.zone_share",
+            "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
             "value": 1
           }
         ],
@@ -5948,49 +5929,11 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_f7520b41ec6885ed.residents",
-            "value": 487
+            "source_path": "r3-housing_8af4109113ef7a88.residents",
+            "value": 324
           },
           {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.quake_pga.zone_share",
-            "value": 1
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_a953d47bccee5694.residents",
-            "value": 487
-          },
-          {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.4.exposure.quake_pga.zone_share",
-            "value": 1
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_987ce487702dc0a2.residents",
-            "value": 486
-          },
-          {
-            "call_id": "ed47379e107f8576",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
@@ -6024,14 +5967,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "source_path": "r3-housing_987ce487702dc0a2.residents",
             "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.quake_pga.zone_share",
+            "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
             "value": 1
           }
         ],
@@ -6043,14 +5986,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_fb746c88d96f68e8.residents",
-            "value": 324
+            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.quake_pga.zone_share",
+            "source_path": "payload.sites.2.exposure.quake_pga.zone_share",
             "value": 1
           }
         ],
@@ -6081,14 +6024,52 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_8af4109113ef7a88.residents",
-            "value": 324
+            "source_path": "r3-housing_a953d47bccee5694.residents",
+            "value": 487
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
+            "source_path": "payload.sites.4.exposure.quake_pga.zone_share",
+            "value": 1
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_c1f134b287138b28.residents",
+            "value": 810
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.quake_pga.zone_share",
+            "value": 1
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
+            "value": 2271
+          },
+          {
+            "call_id": "478eb6a4fb73e544",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.quake_pga.zone_share",
             "value": 1
           }
         ],
@@ -6119,14 +6100,33 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "source_path": "r3-housing_f7520b41ec6885ed.residents",
+            "value": 487
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.quake_pga.zone_share",
+            "value": 1
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_fb746c88d96f68e8.residents",
             "value": 324
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.quake_pga.zone_share",
+            "source_path": "payload.sites.3.exposure.quake_pga.zone_share",
             "value": 1
           }
         ],
@@ -6629,23 +6629,11 @@
       {
         "factors": [
           {
-            "call_id": "75c74e171f3bccd8",
+            "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
-            "value": 2736.2147281032558
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "75c74e171f3bccd8",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
-            "value": 2320.2967745044884
+            "value": 1716.7318330560747
           }
         ],
         "sign": -1
@@ -6668,6 +6656,18 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
+            "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
+            "value": 2736.2147281032558
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "75c74e171f3bccd8",
+            "kind": "pangeai",
+            "round": 3,
             "source_path": "payload.sites.3.exposure.wildfire.residents_in_zone",
             "value": 1917.4049847705894
           }
@@ -6680,8 +6680,8 @@
             "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
-            "value": 1716.7318330560747
+            "source_path": "payload.sites.3.exposure.wildfire.residents_in_zone",
+            "value": 1559.288302142584
           }
         ],
         "sign": -1
@@ -6689,35 +6689,11 @@
       {
         "factors": [
           {
-            "call_id": "ba58a5b9e9d7b30b",
+            "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
-            "value": 1704.5707141944192
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
-            "value": 1600.3904079260442
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.wildfire.residents_in_zone",
-            "value": 1559.288302142584
+            "value": 2320.2967745044884
           }
         ],
         "sign": -1
@@ -6740,18 +6716,6 @@
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
-            "value": 1043.8856475868365
-          }
-        ],
-        "sign": -1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "478eb6a4fb73e544",
-            "kind": "pangeai",
-            "round": 3,
             "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
             "value": 845.4428296755825
           }
@@ -6761,21 +6725,38 @@
       {
         "factors": [
           {
-            "call_id": null,
-            "kind": "design_input",
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
             "round": 3,
-            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
-            "value": 2271
-          },
+            "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
+            "value": 1600.3904079260442
+          }
+        ],
+        "sign": -1
+      },
+      {
+        "factors": [
           {
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.wildfire.zone_share",
-            "value": 0
+            "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+            "value": 1043.8856475868365
           }
         ],
-        "sign": 1
+        "sign": -1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+            "value": 1704.5707141944192
+          }
+        ],
+        "sign": -1
       },
       {
         "factors": [
@@ -6783,14 +6764,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_7334aa7ced25ee22.residents",
-            "value": 2270
+            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "value": 324
           },
           {
-            "call_id": "1f52724d90c42338",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+            "source_path": "payload.sites.2.exposure.wildfire.zone_share",
             "value": 0
           }
         ],
@@ -6810,25 +6791,6 @@
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.exposure.wildfire.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
-            "value": 2268
-          },
-          {
-            "call_id": "1f52724d90c42338",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.exposure.wildfire.zone_share",
             "value": 0
           }
         ],
@@ -6878,11 +6840,30 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_73e543a73a01ef07.residents",
-            "value": 1134.2978920448368
+            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
+            "value": 2268
           },
           {
-            "call_id": "668d03faa963289b",
+            "call_id": "1f52724d90c42338",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.2.exposure.wildfire.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_7334aa7ced25ee22.residents",
+            "value": 2270
+          },
+          {
+            "call_id": "1f52724d90c42338",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.wildfire.zone_share",
@@ -6897,14 +6878,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_c1f134b287138b28.residents",
-            "value": 810
+            "source_path": "r3-housing_73e543a73a01ef07.residents",
+            "value": 1134.2978920448368
           },
           {
             "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.exposure.wildfire.zone_share",
+            "source_path": "payload.sites.0.exposure.wildfire.zone_share",
             "value": 0
           }
         ],
@@ -6935,49 +6916,11 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_f7520b41ec6885ed.residents",
-            "value": 487
+            "source_path": "r3-housing_8af4109113ef7a88.residents",
+            "value": 324
           },
           {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.exposure.wildfire.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_a953d47bccee5694.residents",
-            "value": 487
-          },
-          {
-            "call_id": "668d03faa963289b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.4.exposure.wildfire.zone_share",
-            "value": 0
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_987ce487702dc0a2.residents",
-            "value": 486
-          },
-          {
-            "call_id": "ed47379e107f8576",
+            "call_id": "d1cf95eb0052b002",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.exposure.wildfire.zone_share",
@@ -7011,14 +6954,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "source_path": "r3-housing_987ce487702dc0a2.residents",
             "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.wildfire.zone_share",
+            "source_path": "payload.sites.0.exposure.wildfire.zone_share",
             "value": 0
           }
         ],
@@ -7030,14 +6973,14 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_fb746c88d96f68e8.residents",
-            "value": 324
+            "source_path": "r3-housing_9a6f21b511aaf9c1.residents",
+            "value": 486
           },
           {
             "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.3.exposure.wildfire.zone_share",
+            "source_path": "payload.sites.2.exposure.wildfire.zone_share",
             "value": 0
           }
         ],
@@ -7068,14 +7011,52 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_8af4109113ef7a88.residents",
-            "value": 324
+            "source_path": "r3-housing_a953d47bccee5694.residents",
+            "value": 487
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "668d03faa963289b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+            "source_path": "payload.sites.4.exposure.wildfire.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_c1f134b287138b28.residents",
+            "value": 810
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.exposure.wildfire.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
+            "value": 2271
+          },
+          {
+            "call_id": "478eb6a4fb73e544",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.wildfire.zone_share",
             "value": 0
           }
         ],
@@ -7106,14 +7087,33 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "source_path": "r3-housing_f7520b41ec6885ed.residents",
+            "value": 487
+          },
+          {
+            "call_id": "668d03faa963289b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.3.exposure.wildfire.zone_share",
+            "value": 0
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_fb746c88d96f68e8.residents",
             "value": 324
           },
           {
-            "call_id": "d1cf95eb0052b002",
+            "call_id": "ed47379e107f8576",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.exposure.wildfire.zone_share",
+            "source_path": "payload.sites.3.exposure.wildfire.zone_share",
             "value": 0
           }
         ],
@@ -7285,20 +7285,8 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
-            "value": 2271
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_7334aa7ced25ee22.residents",
-            "value": 2270
+            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "value": 324
           }
         ],
         "sign": 1
@@ -7311,18 +7299,6 @@
             "round": 3,
             "source_path": "r3-housing_35036c89ab80052b.residents",
             "value": 2270
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
-            "value": 2268
           }
         ],
         "sign": 1
@@ -7357,8 +7333,8 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_73e543a73a01ef07.residents",
-            "value": 1134.2978920448368
+            "source_path": "r3-housing_5a7dcdd9ffe5cb62.residents",
+            "value": 2268
           }
         ],
         "sign": 1
@@ -7369,8 +7345,20 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_c1f134b287138b28.residents",
-            "value": 810
+            "source_path": "r3-housing_7334aa7ced25ee22.residents",
+            "value": 2270
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_73e543a73a01ef07.residents",
+            "value": 1134.2978920448368
           }
         ],
         "sign": 1
@@ -7393,32 +7381,8 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_f7520b41ec6885ed.residents",
-            "value": 487
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_a953d47bccee5694.residents",
-            "value": 487
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
-            "source_path": "r3-housing_987ce487702dc0a2.residents",
-            "value": 486
+            "source_path": "r3-housing_8af4109113ef7a88.residents",
+            "value": 324
           }
         ],
         "sign": 1
@@ -7430,6 +7394,18 @@
             "kind": "design_input",
             "round": 3,
             "source_path": "r3-housing_8cbc6240c5b049c0.residents",
+            "value": 486
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_987ce487702dc0a2.residents",
             "value": 486
           }
         ],
@@ -7453,18 +7429,6 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_fb746c88d96f68e8.residents",
-            "value": 324
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": null,
-            "kind": "design_input",
-            "round": 3,
             "source_path": "r3-housing_a3f33dbc75c8045c.residents",
             "value": 324
           }
@@ -7477,8 +7441,32 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_8af4109113ef7a88.residents",
-            "value": 324
+            "source_path": "r3-housing_a953d47bccee5694.residents",
+            "value": 487
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_c1f134b287138b28.residents",
+            "value": 810
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_d1d789ee3ed0ad19.residents",
+            "value": 2271
           }
         ],
         "sign": 1
@@ -7501,7 +7489,19 @@
             "call_id": null,
             "kind": "design_input",
             "round": 3,
-            "source_path": "r3-housing_2de32a75b982e1c5.residents",
+            "source_path": "r3-housing_f7520b41ec6885ed.residents",
+            "value": 487
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": null,
+            "kind": "design_input",
+            "round": 3,
+            "source_path": "r3-housing_fb746c88d96f68e8.residents",
             "value": 324
           }
         ],
@@ -7744,23 +7744,11 @@
       {
         "factors": [
           {
-            "call_id": "75c74e171f3bccd8",
+            "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.0.values.population.mean",
-            "value": 2736.2147281032558
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "75c74e171f3bccd8",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.1.values.population.mean",
-            "value": 2320.2967745044884
+            "value": 1716.7318330560747
           }
         ],
         "sign": 1
@@ -7783,6 +7771,18 @@
             "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
+            "source_path": "payload.sites.0.values.population.mean",
+            "value": 2736.2147281032558
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "75c74e171f3bccd8",
+            "kind": "pangeai",
+            "round": 3,
             "source_path": "payload.sites.3.values.population.mean",
             "value": 1917.4049847705894
           }
@@ -7795,8 +7795,8 @@
             "call_id": "ba58a5b9e9d7b30b",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.0.values.population.mean",
-            "value": 1716.7318330560747
+            "source_path": "payload.sites.3.values.population.mean",
+            "value": 1559.288302142584
           }
         ],
         "sign": 1
@@ -7804,35 +7804,11 @@
       {
         "factors": [
           {
-            "call_id": "ba58a5b9e9d7b30b",
+            "call_id": "75c74e171f3bccd8",
             "kind": "pangeai",
             "round": 3,
             "source_path": "payload.sites.1.values.population.mean",
-            "value": 1704.5707141944192
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.2.values.population.mean",
-            "value": 1600.3904079260442
-          }
-        ],
-        "sign": 1
-      },
-      {
-        "factors": [
-          {
-            "call_id": "ba58a5b9e9d7b30b",
-            "kind": "pangeai",
-            "round": 3,
-            "source_path": "payload.sites.3.values.population.mean",
-            "value": 1559.288302142584
+            "value": 2320.2967745044884
           }
         ],
         "sign": 1
@@ -7855,8 +7831,20 @@
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.1.values.population.mean",
-            "value": 1043.8856475868365
+            "source_path": "payload.sites.2.values.population.mean",
+            "value": 845.4428296755825
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.2.values.population.mean",
+            "value": 1600.3904079260442
           }
         ],
         "sign": 1
@@ -7867,8 +7855,20 @@
             "call_id": "478eb6a4fb73e544",
             "kind": "pangeai",
             "round": 3,
-            "source_path": "payload.sites.2.values.population.mean",
-            "value": 845.4428296755825
+            "source_path": "payload.sites.1.values.population.mean",
+            "value": 1043.8856475868365
+          }
+        ],
+        "sign": 1
+      },
+      {
+        "factors": [
+          {
+            "call_id": "ba58a5b9e9d7b30b",
+            "kind": "pangeai",
+            "round": 3,
+            "source_path": "payload.sites.1.values.population.mean",
+            "value": 1704.5707141944192
           }
         ],
         "sign": 1

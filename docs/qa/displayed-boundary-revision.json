@@ -1,0 +1,190 @@
+{
+  "actions": [
+    {
+      "action": "remove",
+      "id": "r3-bus-01",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "retain_connected_interior_segment",
+      "id": "r3-bus-02",
+      "remaining_m2": 6185.38,
+      "type": "Interior rapid-bus corridor segment"
+    },
+    {
+      "action": "retain_connected_interior_segment",
+      "id": "r3-bus-08",
+      "remaining_m2": 64678.06,
+      "type": "Interior rapid-bus corridor segment"
+    },
+    {
+      "action": "remove",
+      "id": "r3-cable-1",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-cable-2",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "rebuild_interior_cable_endpoints",
+      "id": "r3-cable-3",
+      "remaining_m2": 31116.92,
+      "type": "Interior hillside cableway segment"
+    },
+    {
+      "action": "remove",
+      "id": "r3-harbor-wave",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "retain_connected_interior_segment",
+      "id": "r3-heat-reuse",
+      "remaining_m2": 8679.71,
+      "type": "Interior heat-recovery network reservation"
+    },
+    {
+      "action": "remove",
+      "id": "r3-microgrid-1",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-microgrid-2",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-promenade-1",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "retain_connected_interior_segment",
+      "id": "r3-promenade-2",
+      "remaining_m2": 2411.98,
+      "type": "Portales interior public garden"
+    },
+    {
+      "action": "remove",
+      "id": "r3-refuge-1",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-refuge-2",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-tsunami-1",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-tsunami-2",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-tsunami-3",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-tsunami-4",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-tsunami-5",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r3-tsunami-6",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "retain_connected_interior_segment",
+      "id": "r3-tsunami-7",
+      "remaining_m2": 12583.88,
+      "type": "Muelle Barón interior evacuation approach"
+    },
+    {
+      "action": "retain_connected_interior_segment",
+      "id": "r3-tsunami-8",
+      "remaining_m2": 13037.29,
+      "type": "Barón interior evacuation approach"
+    },
+    {
+      "action": "retain_connected_interior_segment",
+      "id": "r3-tsunami-9",
+      "remaining_m2": 12457.79,
+      "type": "Caleta Portales interior evacuation approach"
+    },
+    {
+      "action": "remove",
+      "id": "r4-cable-1-stations",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r4-cable-2-stations",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "rebuild_interior_cable_endpoints",
+      "id": "r4-cable-3-stations",
+      "remaining_m2": 62249.67,
+      "type": "Interior hillside cable terminals and cabins"
+    },
+    {
+      "action": "rebuild_interior_cable_endpoints",
+      "id": "r4-cable-4-stations",
+      "remaining_m2": 59017.22,
+      "type": "Interior hillside cable terminals and cabins"
+    },
+    {
+      "action": "remove",
+      "id": "r4-flood-gate-portales",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r4-flood-gate-torpederas",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r4-harbor-energy",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r4-waterfront-almendral",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "relocate_complete_station_inland",
+      "id": "r4-waterfront-portales",
+      "remaining_m2": 10944.0,
+      "type": "Portales inland transfer and refuge concept"
+    },
+    {
+      "action": "remove",
+      "id": "r4-waterfront-puerto",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    },
+    {
+      "action": "remove",
+      "id": "r4-waterfront-torpederas",
+      "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+    }
+  ],
+  "boundary": "baseline/extent.geojson",
+  "original_count": 245,
+  "revised_count": 222,
+  "source_state": "a1c500ffe3a83fb4",
+  "state_ref": "e8b9ec8bfea88217"
+}
