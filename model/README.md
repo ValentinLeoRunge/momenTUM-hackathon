@@ -1,8 +1,8 @@
 # Valparaíso satellite hazard-zone detector
 
-This is the original CPU-light RGB baseline. For the upgraded multispectral ensemble, polygon finds and offline map, see the [advanced model](advanced/README.md).
+This is the original CPU-light RGB baseline, not the judge submission. The only judge sampling pool is the [advanced held-out polygon set](advanced/results/finds.geojson).
 
-Open [the judge’s ten](results/JUDGES.md) to compare the model’s building detections with the original imagery and the PangeAI hazard masks. The [point layer](results/finds.geojson) includes each score, coordinate, applicable hazard shares and the source bands behind them. In a GIS, load it alongside [the mainland score raster](results/predictions.tif).
+Open the [baseline examples](results/JUDGES.md) to compare the RGB model’s building detections with the original imagery and PangeAI hazard masks. The [baseline point layer](results/finds.geojson) includes per-point scores, coordinates and hazard sources. In a GIS, load it alongside the [baseline score raster](results/predictions.tif).
 
 ## What the model learns
 

@@ -7,9 +7,7 @@ import rasterio
 from rasterio.features import geometry_mask
 from rasterio.warp import transform_geom
 from shapely.geometry import shape
-
-torch = pytest.importorskip('torch')
-pytest.importorskip('sklearn')
+import torch
 
 from model import satellite as base
 from model.advanced import imagery, publish, train
@@ -61,6 +59,17 @@ def test_paired_transition_respects_mask_and_spectral_evidence():
     assert np.all(changed[:, 3, 3] > .7)
 
 
+def test_change_joins_nearby_large_support_without_adding_cells():
+    eligible = np.zeros((60, 60), bool)
+    eligible[1:25, 1:25] = True
+    eligible[1:25, 28:50] = True
+    eligible[45:55, 45:55] = True
+    labels, n = publish.connected_support(eligible, publish.CHANGE_JOIN_RADIUS)
+    assert n == 2
+    assert labels[1, 1] == labels[1, 28] != labels[45, 45]
+    np.testing.assert_array_equal(labels > 0, eligible)
+
+
 def test_advanced_artifacts_are_aligned_and_receipted():
     output = train.OUTPUT
     doc = base.read_json(output / 'receipts.json')
@@ -69,9 +78,8 @@ def test_advanced_artifacts_are_aligned_and_receipted():
     assert all(len(f['calibration_thresholds']) == len(CLASSES) for f in metrics['fold_metrics'])
     assert set(metrics['same_holdout_comparison']) == set(base.CLASSES)
     finds = base.read_json(output / 'finds.geojson')['features']
-    assert len(finds) == doc['counts']['polygons'] >= 10
-    assert len({f['properties']['class_name'] for f in finds}) >= 3
-    assert len({f['properties']['primary_hazard'] for f in finds}) >= 2
+    assert 0 < len(finds) == doc['counts']['polygons'] <= publish.FIND_LIMIT
+    assert set(doc['counts']['by_class']) <= set(publish.STYLES)
     for i in range(1, train.N_FOLDS + 1):
         bundle = torch.load(output / f'fold-{i}.pt', weights_only=True, map_location='cpu')
         SentinelUNet().load_state_dict(bundle['state'])
@@ -85,9 +93,14 @@ def test_advanced_artifacts_are_aligned_and_receipted():
         valid = seg.read_masks(1) > 0
         temporal = change.read_masks(1) > 0
         assert not np.any(temporal & ~valid)
+        _, core, _ = train.block_grid(seg.shape)
+        assert not np.any(valid & ~core)
         zones = base.hazard_bands(valid, seg.transform, seg.crs)
         city = shape(transform_geom('EPSG:4326', seg.crs,
                                     base.read_json(base.RAW / 'boundary_mainland.geojson')['geometry']))
+        scores = dict(zip(seg.descriptions, seg.read()))
+        scores.update(zip(change.descriptions, change.read()))
+        gallery = (output.parent / 'JUDGES.md').read_text()
         for f in finds:
             p = f['properties']
             geographic = transform_geom('EPSG:4326', seg.crs, f['geometry'])
@@ -95,7 +108,15 @@ def test_advanced_artifacts_are_aligned_and_receipted():
             assert polygon.is_valid and city.buffer(.01).covers(polygon)
             assert abs(polygon.area - p['area_m2']) < 1
             pixels = geometry_mask([geographic], seg.shape, seg.transform, invert=True)
-            assert pixels.sum() == p['native_pixels']
+            assert pixels.sum() == p['native_pixels'] >= 30
+            assert p['held_out'] is True
+            assert p['primary_scenario'] != 'the map'
+            assert p['score_mean'] >= .9 and p['uncertainty_std'] < .1
+            kind = p['class_name']
+            band = 'vegetated_land' if kind == publish.OPEN_SPACE else kind
+            assert np.all((temporal if kind in publish.TRANSITIONS else valid)[pixels])
+            assert np.all(scores[band][pixels] >= .9 * publish.SCALE)
+            assert np.all(scores[f'{band}_dropout_sd'][pixels] <= .1 * publish.SCALE)
             evidence = next(h for h in p['hazards'] if h['layer'] == p['primary_hazard'])
             share = zones[evidence['layer']][pixels]
             assert evidence['source_file'] == base.hazard_file(evidence['layer'])
@@ -103,10 +124,12 @@ def test_advanced_artifacts_are_aligned_and_receipted():
             assert np.count_nonzero(share >= base.ZONE_THRESHOLD) == evidence['zone_pixels']
             assert evidence['zone_fraction'] >= publish.MIN_ZONE_OVERLAP
             assert p['rank_score'] == pytest.approx(p['score_mean'] * evidence['priority'])
+            assert f"(results/{p['chip']})" in gallery
             with Image.open(output / p['chip']) as chip:
                 assert chip.size == (776, 278)
                 chip.verify()
     html = (output / 'judge.html').read_text()
     payload = json.loads(html.split('id="payload" type="application/json">', 1)[1].split('</script>', 1)[0])
     assert len(payload['regions']) == len(finds)
+    assert [r['id'] for r in payload['regions']] == [f['id'] for f in finds]
     assert all(payload['dates'][year].startswith('data:image/webp;base64,') for year in ('2019', '2026'))

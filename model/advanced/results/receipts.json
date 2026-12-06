@@ -432,17 +432,36 @@
     "current_clear_pixels": 2913301,
     "archive_clear_pixels": 2895072,
     "paired_clear_pixels": 2579078,
-    "polygons": 20,
+    "polygons": 15,
+    "mainland_cells": 2913411,
+    "mainland_zone_cells": {
+      "flood_river": 8073,
+      "flood_coast": 4024,
+      "wildfire": 1797028,
+      "liquefaction": 24060,
+      "landslide": 1350700,
+      "quake_pga": 2913395,
+      "hot_days": 0
+    },
+    "mainland_zone_fraction": {
+      "flood_river": 0.0027709787599483906,
+      "flood_coast": 0.0013811988765059238,
+      "wildfire": 0.616812389326463,
+      "liquefaction": 0.008258361075728759,
+      "landslide": 0.4636146427675326,
+      "quake_pga": 0.9999945081555606,
+      "hot_days": 0.0
+    },
     "by_class": {
-      "building": 2,
-      "populated_built_area": 2,
-      "urban_green_candidate": 8,
-      "new_built_surface": 6,
-      "land_clearing": 2
+      "vegetated_open_space_in_built_up_areas": 8,
+      "populated_built_area": 4,
+      "new_built_surface": 2,
+      "building": 1
     },
     "by_primary_hazard": {
-      "wildfire": 15,
-      "landslide": 5
+      "flood_coast": 1,
+      "wildfire": 12,
+      "landslide": 2
     }
   },
   "grid": {
@@ -479,33 +498,12 @@
       6,
       7
     ],
-    "limits": {
-      "building": [
-        0.4,
-        3,
-        128
-      ],
-      "populated_built_area": [
-        0.65,
-        12,
-        450
-      ],
-      "urban_green_candidate": [
-        0.85,
-        8,
-        350
-      ],
-      "new_built_surface": [
-        0.22,
-        5,
-        250
-      ],
-      "land_clearing": [
-        0.16,
-        5,
-        250
-      ]
-    },
+    "min_score": 0.9,
+    "max_sd_exclusive": 0.1,
+    "min_pixels": 30,
+    "max_finds": 15,
+    "change_join_radius_pixels": 2,
+    "dropout_draws": 8,
     "zone_pixel_cutoff": 0.5,
     "minimum_zone_fraction": 0.25,
     "per_hazard_weight": {
@@ -575,14 +573,14 @@
         "model/advanced/results/fold-3.pt",
         "model/advanced/results/fold-4.pt"
       ],
-      "step": "Apply each model to harmonized current Sentinel-2 reflectance, Platt-scale the logits, combine mean probability and population standard deviation over four model members per native 10 m pixel."
+      "step": "Use only the checkpoint that excluded the pixel’s entire spatial block from fitting and calibration; Platt-scale repeated dropout logits and compute the mean and population standard deviation across those draws. Mask block margins and invalid imagery."
     },
     "change.tif": {
       "files": [
         "model/advanced/publish.py",
         "model/advanced/imagery.py"
       ],
-      "step": "Apply the same models to 2019 and 2026; evaluate per-member new-built or clearing score using differences in built/vegetated/bare likelihood and NDVI/NDBI, stable water exclusion and SCL quality flags. Aggregate paired scores across the four fold models; not a calibrated probability."
+      "step": "Apply the same models to 2019 and 2026; evaluate per-member new-built or clearing score using differences in built/vegetated/bare likelihood and NDVI/NDBI, stable water exclusion and SCL quality flags. Reuse each dropout seed for the two dates; aggregate paired draws of the pixel’s held-out checkpoint only. Change evidence is not a calibrated probability."
     },
     "finds.geojson counts, native_pixels, area_m2, geometry and coordinates": {
       "files": [
@@ -592,7 +590,7 @@
         "data/raw/grid_100m.tif",
         "data/raw/terrain_20m.tif"
       ],
-      "step": "Threshold deployment rasters and local zones; form 4-connected components of eligible size, vectorize native cells, clip rings to the mainland polygon, measure EPSG:32719 polygon m², convert to WGS84 and count spatially separated class/hazard selections."
+      "step": "Apply the score and disagreement gates to every held-out native cell. Form connected components; temporarily dilate change support for grouping, then remove all dilated-only cells. Require size and primary-hazard overlap, vectorize native cells, clip to mainland, measure area in EPSG:32719, and convert to WGS84."
     },
     "finds.geojson scores and uncertainties": {
       "files": [
@@ -601,7 +599,7 @@
         "data/raw/grid_100m.tif",
         "data/raw/terrain_20m.tif"
       ],
-      "step": "Average full-precision pixel scores and ensemble standard deviations within each component. Rank by mean × primary-hazard zoned fraction × its documented display weight; these weights do not compare hazard consequences."
+      "step": "Average full-precision pixel scores and dropout standard deviations within each component. Rank by mean × primary-hazard zoned fraction × its documented display weight; these weights do not compare hazard consequences."
     },
     "finds.geojson per-feature hazards": {
       "files": [
@@ -611,6 +609,15 @@
         "twin/public/data/baseline/hazards.json"
       ],
       "step": "Nearest-neighbor warp each share band onto the 10 m grid, count finite and ≥0.5 cells, divide zoned pixels by polygon raster support, average share in zoned pixels; attach per-hit file, band, receipt, export cell size and catalogue scenario."
+    },
+    "mainland zone coverage": {
+      "files": [
+        "data/raw/grid_100m.tif",
+        "data/raw/terrain_20m.tif",
+        "data/raw/boundary_mainland.geojson",
+        "data/raw/s2_scene.tif"
+      ],
+      "step": "Count every mainland grid cell with hazard share at or above the zone cutoff and divide by the entire mainland reference grid, including any cells with missing hazard data."
     },
     "chips and interactive map": {
       "files": [

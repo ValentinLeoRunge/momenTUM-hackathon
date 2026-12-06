@@ -1,10 +1,14 @@
 # Multispectral Valparaíso Hazard Atlas
 
-**[Open the judge map](results/judge.html)** in a browser. Open the downloaded file directly if a source-code host shows HTML as text. The map is self-contained: switch between the two dates, toggle PangeAI hazard layers, and click a map marker or find card to inspect the aligned chips, uncertainty and source bands. The [original RGB model](../README.md) remains available and unchanged in behavior.
+**Judge submission:** [finds.geojson](results/finds.geojson) is the only sampling pool. The [GitHub judge gallery](JUDGES.md) shows the same finds. Download and open the [offline map](results/judge.html) to switch dates, toggle PangeAI hazard layers and inspect the aligned chips. The [original RGB model](../README.md) is a baseline, not a second submission.
 
-## What was fine-tuned
+## Results: buildings first
 
-Four compact U-Nets each segment the same mainland scene on its native 10 m grid. The encoder stem transfers `conv1` and its batch normalization from [TorchGeo's ResNet-18 MoCo model](https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco), self-supervised on SSL4EO-S12. Its input kernel is projected onto the ten available Sentinel-2 bands in the correct spectral order and the stem is then updated during training. The decoder and a full-resolution detail branch (including NDVI and NDBI) are learned locally. Each member has 163,669 trainable parameters. Skip connections preserve detail; masked weighted binary cross-entropy plus soft Dice learns five independent targets that can overlap.
+Building AP was **0.642** on spatially held-out pixels, with **0.554 precision** and **0.754 recall** at the calibration-selected operating points. The RGB baseline's building precision at 0.5 was **0.364** on the common clear holdout (different operating point). These metrics measure agreement with weak labels from Overture, GHSL and land cover, not ground truth or the accuracy of the shortlisted polygons.
+
+## Architecture
+
+Four compact U-Nets each segment the same mainland scene on its native 10 m grid. Only the first convolution and its batch normalization were initialized from [TorchGeo's SSL4EO-S12 ResNet-18 MoCo weights](https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco); the rest was trained locally from scratch. The first layer was updated during training after its input kernel was projected onto the ten available Sentinel-2 bands. Each model has 163,669 trainable parameters and uses NDVI/NDBI inputs in a full-resolution detail branch. Masked weighted binary cross-entropy plus soft Dice learns five independent targets that can overlap.
 
 | Target | Weak labels already in this checkout |
 |---|---|
@@ -33,31 +37,31 @@ On the **same clear pixels of the original RGB holdout**, building AP improved *
 
 ## From imagery to hazard finds
 
-1. **Predict and quantify spread.** Run every fold model on both scenes. The segmentation GeoTIFF stores the ensemble mean calibrated label score and between-member standard deviation for each target. This is model disagreement, not a confidence interval or evidence of real-world safety.
-2. **Detect change.** Within pixels clear in both scenes, combine model transitions from vegetated or bare ground to built-up, or from vegetation to bare ground near existing development, with explicit NDVI/NDBI corroboration and water exclusion. Apply the rules per paired model, then aggregate. The values are evidence scores, **not probabilities** or proof of active construction. Seasonal conditions, shadows or earthworks can mimic development, and the date of a detected change is unknown.
-3. **Find compact regions.** A park-like candidate is a small vegetation segment in an imagery-predicted built-up neighborhood, not a verified park. Populated built-up is likewise a proxy, not a judgement of habitability. Polygonize connected native pixels, clip to the checkout’s mainland boundary, require a local hazard, and rank by mean class/evidence score × primary hazard overlap × a disclosed display-priority weight. Weights are editorial, not physically comparable hazard severity. The shortlist favors spatial and category/hazard diversity, not just the global top score.
-4. **Inspect evidence.** Each GeoJSON feature carries its geometry, area, uncertainty, per-hazard crossed-pixel counts and source band/receipt. Pair the left and middle chips for 2019/2026, then use the right chip for the prediction and primary hazard overlay. Native hazard resolution remains coarser than imagery; neither the polygon edges nor the hazard intersection are parcel-level surveys. The deployment finds use the ensemble and are not the out-of-fold validation set.
+1. **Score only held-out pixels.** Each pixel is scored by the single fold model that used neither that block's imagery nor its labels for fitting or calibration. The rasters store the mean and standard deviation of eight Monte Carlo dropout draws of that model. This measures within-model disagreement, not disagreement across models trained on the same block, a confidence interval, or evidence of safety. The metrics table reports deterministic fold predictions before this dropout screening.
+2. **Detect change.** On paired clear imagery, combine a predicted transition from vegetation or bare ground to built-up, or from vegetation to bare ground near development, with NDVI/NDBI corroboration and water exclusion. Pair the dropout settings between dates. These evidence scores are **not probabilities** or proof of active construction. Seasons, shadows or earthworks can mimic development, and the exact date of any change is unknown.
+3. **Group only eligible cells.** Every contributing 10 m pixel must have score **≥0.9** and dropout SD **<0.1**; a find needs **≥30** eligible pixels. For change only, connect nearby support by temporarily dilating it by two pixels, then discard the added cells. One find can therefore be a MultiPolygon, with no unsupported gaps filled and no upper size cutoff. Chips expand to show the entire find. A vegetated open space in a built-up area may be a ravine or slope, not a park. Populated built-up is a proxy, not a judgement of habitability.
+4. **Intersect hazards and inspect evidence.** Require local hazard overlap and rank by mean score × zoned fraction × a documented editorial priority, not comparable hazard severity. Wildfire covers **61.7%** of the mainland grid, landslide **46.4%**, and quake shaking almost all of it; overlap alone is not strong evidence. See [receipts](results/receipts.json) for the coverage counts and method. The shortlist favors spatial, category and hazard diversity only among finds that pass every gate. Neither the masks nor the polygon edges are parcel surveys.
 
 Inputs and every output-number group are linked to processing steps and source files in [receipts.json](results/receipts.json), including each imagery asset URL, acquisition date, scale/offset and crop checksum. Hazard metadata and licence notes also live in the [baseline catalogue](../../docs/layers.md).
 
 ## Run on CPU
 
-From the repository root with Python 3.10–3.13 (tested on Python 3.10/Linux):
+From the repository root with Python **3.12** (pinned in `.python-version`; install through [python.org](https://www.python.org/downloads/) or a version manager such as pyenv):
 
 ```sh
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r model/advanced/requirements.txt
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3 python -m model.advanced.train
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=3 python -m model.advanced.publish
-pytest -q tests/test_satellite.py tests/test_advanced_satellite.py
+python -m pytest -q tests/test_satellite.py tests/test_advanced_satellite.py
 ```
 
 On Linux, use `--extra-index-url https://download.pytorch.org/whl/cpu` for the CPU wheel. `train` ranges the needed crop from public COGs and downloads the checksum-verified SSL4EO weights into ignored `cache/`; `publish` ranges the historical crop. The included four fold checkpoints let you run only `publish` to regenerate the final products without training or downloading pretrained weights. No PangeAI credentials or external label sources are used. If missing, the original public RGB scene is automatically fetched and checked against its receipt to recreate the reference grid.
 
 | Included file | What it is |
 |---|---|
-| `results/fold-{1,2,3,4}.pt` | Fine-tuned state dictionaries and fitted calibration coefficients |
+| `results/fold-{1,2,3,4}.pt` | Trained state dictionaries and fitted calibration coefficients |
 | [`results/metrics.json`](results/metrics.json), [`results/diagnostics.png`](results/diagnostics.png) | Spatial validation, calibration, baseline comparison, learning curves and confusion figure |
 | [`results/segmentation.tif`](results/segmentation.tif), [`results/change.tif`](results/change.tif) | GeoTIFF means and uncertainty; stored as uint16 with scale `0.0001`, nodata `65535` |
 | [`results/finds.geojson`](results/finds.geojson), `results/chips/`, [`results/judge.html`](results/judge.html) | Polygon inspection data, three-panel thumbnails and interactive offline atlas |

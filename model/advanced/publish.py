@@ -1,6 +1,8 @@
-"""Apply the calibrated ensemble to both dates and package polygon finds with receipts."""
+"""Publish held-out polygon finds and paired temporal evidence."""
 import argparse
 from collections import Counter
+from hashlib import sha256
+from inspect import getsource
 from pathlib import Path
 
 import numpy as np
@@ -8,7 +10,7 @@ from PIL import Image, ImageDraw
 import rasterio
 from rasterio.features import shapes, rasterize
 from rasterio.warp import transform_geom
-from scipy.ndimage import find_objects, label, uniform_filter
+from scipy.ndimage import binary_dilation, find_objects, label, uniform_filter
 from shapely.geometry import mapping, shape
 from shapely.ops import unary_union
 import torch
@@ -16,18 +18,21 @@ import torch
 from model import satellite as base
 from model.advanced import imagery
 from model.advanced.network import CLASSES, SentinelUNet
-from model.advanced.train import N_FOLDS, OUTPUT, configs, logits_map, probabilities
+from model.advanced.train import N_FOLDS, OUTPUT, SEED, block_grid, block_logits, configs, masks, probabilities
 
 TRANSITIONS = ('new_built_surface', 'land_clearing')
-STYLES = {'building': '#4AD5FF', 'populated_built_area': '#A9A4FF', 'urban_green_candidate': '#5CFC98',
+OPEN_SPACE = 'vegetated_open_space_in_built_up_areas'
+STYLES = {'building': '#4AD5FF', 'populated_built_area': '#A9A4FF', OPEN_SPACE: '#5CFC98',
           'new_built_surface': '#FFE050', 'land_clearing': '#FF91BB'}
-LIMITS = {'building': (.40, 3, 128), 'populated_built_area': (.65, 12, 450),
-          'urban_green_candidate': (.85, 8, 350), 'new_built_surface': (.22, 5, 250),
-          'land_clearing': (.16, 5, 250)}
+FIND_MIN_SCORE = .9
+FIND_MAX_SD = .1
+FIND_MIN_PIXELS = 30
+CHANGE_JOIN_RADIUS = 2
+DROPOUT_DRAWS = 8
 HAZARD_PRIORITIES = {'flood_river': 1., 'flood_coast': 1., 'wildfire': .95, 'liquefaction': .90,
                      'landslide': .90, 'quake_pga': .50, 'hot_days': .45}
 MIN_ZONE_OVERLAP = .25
-FIND_LIMIT = 20
+FIND_LIMIT = 15
 NODATA = 65535
 SCALE = 10_000
 
@@ -66,34 +71,49 @@ def update_moments(mean, m2, sample, n):
     m2 += delta * (sample - mean)
 
 
-def batches(cache, output, early, late, active, archive_active, change_valid):
-    path = cache / 'ensemble.npz'
+def batches(cache, output, early, late, active, change_valid, scenes):
+    path = cache / 'heldout.npz'
     dependencies = [base.digest(output / f'fold-{i}.pt') for i in range(1, N_FOLDS + 1)]
-    dependencies.append(base.digest(Path(__file__)))
-    dependencies.append(base.digest(Path(imagery.__file__)))
     dependencies.extend(base.digest(Path(__file__).with_name(name)) for name in ('network.py', 'train.py'))
+    dependencies.append(base.digest(Path(imagery.__file__)))
+    dependencies.append(base.digest(Path(base.__file__)))
+    dependencies.extend(asset['window_sha256'] for scene in scenes for asset in scene['assets'].values())
+    dependencies.append(sha256(''.join(getsource(f) for f in
+                        (batches, indices, temporal_context, temporal_scores, update_moments)).encode()).hexdigest())
+    dependencies.append(str(DROPOUT_DRAWS))
     grid_key = '|'.join(dependencies)
     if path.exists():
         with np.load(path, allow_pickle=False) as result:
             if str(result['key']) == grid_key:
-                print('Loaded ensemble raster cache', flush=True)
+                print('Loaded held-out raster cache', flush=True)
                 return [result[k] for k in ('mean', 'sigma', 'delta', 'delta_sigma')]
     mean = np.zeros((len(CLASSES), *active.shape), np.float32)
-    m2 = np.zeros_like(mean)
+    sigma = np.zeros_like(mean)
     delta = np.zeros((len(TRANSITIONS), *active.shape), np.float32)
-    delta_m2 = np.zeros_like(delta)
+    delta_sigma = np.zeros_like(delta)
     context = temporal_context(early, late)
     for i in range(1, N_FOLDS + 1):
         bundle = torch.load(output / f'fold-{i}.pt', weights_only=True, map_location='cpu')
         model = SentinelUNet().to(memory_format=torch.channels_last)
         model.load_state_dict(bundle['state'])
-        after = probabilities(logits_map(model, late, active), bundle['calibration'])
-        before = probabilities(logits_map(model, early, archive_active), bundle['calibration'])
-        update_moments(mean, m2, after, i)
-        update_moments(delta, delta_m2, temporal_scores(before, after, change_valid, context), i)
-        print(f'Ensemble inference {i}/{N_FOLDS}: current + archive', flush=True)
-    sigma = np.sqrt(np.maximum(m2 / N_FOLDS, 0))
-    delta_sigma = np.sqrt(np.maximum(delta_m2 / N_FOLDS, 0))
+        _, _, held = masks(active.shape, active, i - 1)
+        paired = held & change_valid
+        fold_mean = np.zeros((len(CLASSES), int(held.sum())), np.float32)
+        fold_delta = np.zeros((len(TRANSITIONS), int(paired.sum())), np.float32)
+        m2, delta_m2 = np.zeros_like(fold_mean), np.zeros_like(fold_delta)
+        for draw in range(DROPOUT_DRAWS):
+            seed = SEED + i * DROPOUT_DRAWS + draw
+            torch.manual_seed(seed)
+            after = probabilities(block_logits(model, late, held, dropout=True), bundle['calibration'])
+            torch.manual_seed(seed)
+            before = probabilities(block_logits(model, early, held, dropout=True), bundle['calibration'])
+            update_moments(fold_mean, m2, after[:, held], draw + 1)
+            update_moments(fold_delta, delta_m2, temporal_scores(before, after, paired, context)[:, paired], draw + 1)
+        mean[:, held] = fold_mean
+        sigma[:, held] = np.sqrt(np.maximum(m2 / DROPOUT_DRAWS, 0))
+        delta[:, paired] = fold_delta
+        delta_sigma[:, paired] = np.sqrt(np.maximum(delta_m2 / DROPOUT_DRAWS, 0))
+        print(f'Held-out inference {i}/{N_FOLDS}: {DROPOUT_DRAWS} paired dropout draws', flush=True)
     np.savez(path, key=grid_key, mean=mean, sigma=sigma, delta=delta, delta_sigma=delta_sigma)
     return mean, sigma, delta, delta_sigma
 
@@ -118,7 +138,7 @@ def candidate_maps(mean, sigma, change, change_sigma, clear, temporal):
     # A green component must lie inside built-up context, not merely next to a rural hillside.
     urban_green = clear & (density >= .18) & (density <= .85) & (populated < .55)
     return {'building': (building, sigma[0], clear), 'populated_built_area': (populated, sigma[1], clear),
-            'urban_green_candidate': (green, sigma[2], urban_green),
+            OPEN_SPACE: (green, sigma[2], urban_green),
             'new_built_surface': (change[0], change_sigma[0], temporal),
             'land_clearing': (change[1], change_sigma[1], temporal)}
 
@@ -142,17 +162,26 @@ def hazard_details(pixel_mask, window, zones, index):
     return sorted(result, key=lambda h: (-h['priority'], h['layer']))
 
 
+def connected_support(eligible, join_radius):
+    if not join_radius:
+        return label(eligible)
+    structure = np.ones((3, 3), bool)
+    expanded = binary_dilation(eligible, structure=structure, iterations=join_radius)
+    connected, n = label(expanded, structure=structure)
+    connected[~eligible] = 0
+    return connected, n
+
+
 def regions(candidates, zones):
     index = base.read_json(base.BASELINE / 'overlays/index.json')
     local = base.HAZARDS[:-2]
-    local_zones = np.logical_or.reduce([zones[kind] >= base.ZONE_THRESHOLD for kind in local])
     choices = []
     for kind, (p, sd, use) in candidates.items():
-        cutoff, minimum, maximum = LIMITS[kind]
-        connected, n = label(use & (p >= cutoff) & local_zones)
+        eligible = use & (p >= FIND_MIN_SCORE) & (sd < FIND_MAX_SD)
+        connected, n = connected_support(eligible, CHANGE_JOIN_RADIUS if kind in TRANSITIONS else 0)
         counts = np.bincount(connected.ravel())
         for ident, sl in enumerate(find_objects(connected, max_label=n), 1):
-            if not minimum <= counts[ident] <= maximum:
+            if counts[ident] < FIND_MIN_PIXELS:
                 continue
             mask = connected[sl] == ident
             hazards = hazard_details(mask, sl, zones, index)
@@ -200,14 +229,19 @@ def shortlist(choices):
         if len(picked) >= FIND_LIMIT:
             break
         take(item)
-    return picked
+    return sorted(picked[:FIND_LIMIT], key=lambda site: -site['score'])
 
 
-def chip(path, early, late, archive_valid, current_valid, zone, geometry, row, col, tx, color):
+def chip(path, early, late, archive_valid, current_valid, zone, geometry, tx, color):
     h, w = zone.shape
-    radius = 32
-    y, x = max(0, min(h - 2*radius, row - radius)), max(0, min(w - 2*radius, col - radius))
-    window = slice(y, y+2*radius), slice(x, x+2*radius)
+    min_x, min_y, max_x, max_y = geometry.bounds
+    x0, y0 = (~tx) * (min_x, max_y)
+    x1, y1 = (~tx) * (max_x, min_y)
+    span = max(64, int(np.ceil(max(x1 - x0, y1 - y0))) + 20)
+    width, height = min(span, w), min(span, h)
+    x = max(0, min(w - width, round((x0 + x1 - width) / 2)))
+    y = max(0, min(h - height, round((y0 + y1 - height) / 2)))
+    window = slice(y, y+height), slice(x, x+width)
     early_rgb, late_rgb = (v[:, window[0], window[1]].transpose(1, 2, 0).copy() for v in (early, late))
     early_rgb[~archive_valid[window]] = [24, 29, 46]
     late_rgb[~current_valid[window]] = [24, 29, 46]
@@ -217,7 +251,7 @@ def chip(path, early, late, archive_valid, current_valid, zone, geometry, row, c
     side = 256
     pair = Image.new('RGB', (3 * side + 8, side + 22), '#101827')
     local_tx = tx * rasterio.Affine.translation(x, y)
-    footprint = rasterize([mapping(geometry)], (2*radius, 2*radius), transform=local_tx, dtype='uint8')
+    footprint = rasterize([mapping(geometry)], (height, width), transform=local_tx, dtype='uint8')
     for i, (panel, title) in enumerate(zip((early_rgb, late_rgb, overlay), ('Apr 2019', 'May 2026', 'May 2026 + hazard / find'))):
         offset = i * (side + 4)
         image = Image.fromarray(panel).resize((side, side), Image.Resampling.NEAREST)
@@ -246,28 +280,31 @@ def export_polygons(output, sites, tx, crs, early, late, archive_valid, clear, z
             continue
         ident = f'region-{len(result) + 1:02d}'
         kind, primary = site['kind'], site['primary']
-        row, col = (round(i) for i in site['center'])
         relpath = f'chips/{ident}.png'
-        chip(output / relpath, early, late, archive_valid, clear, zones[primary], geometry, row, col, tx, STYLES[kind])
+        chip(output / relpath, early, late, archive_valid, clear, zones[primary], geometry, tx, STYLES[kind])
         ll = transform_geom(crs, 'EPSG:4326', mapping(geometry))
         center = transform_geom(crs, 'EPSG:4326', mapping(geometry.representative_point()))['coordinates']
         meaning = ('paired spectral/model evidence, not a probability' if kind in TRANSITIONS else
-                   'calibrated vegetation-label probability, not park status' if kind == 'urban_green_candidate' else
+                   'calibrated vegetation-label probability, not park status' if kind == OPEN_SPACE else
                    'mean calibrated probability of the training proxy label')
+        hazard = catalogue[primary]
+        scenario = hazard['in_zone_rule'] if hazard['worst_case'] == 'the map' else hazard['worst_case']
         props = dict(class_name=kind, score_mean=site['confidence'], score_meaning=meaning,
                      uncertainty_std=site['uncertainty'], rank_score=site['score'], area_m2=geometry.area,
-                     native_pixels=int(site['mask'].sum()), longitude=center[0], latitude=center[1],
-                     primary_hazard=primary, primary_scenario=catalogue[primary]['worst_case'],
+                     native_pixels=int(site['mask'].sum()), held_out=True, longitude=center[0], latitude=center[1],
+                     primary_hazard=primary, primary_scenario=scenario,
                      hazards=site['hazards'], chip=relpath)
         result.append(dict(type='Feature', id=ident, geometry=ll, properties=props))
         geometries.append((ident, geometry))
-    if len(result) < 10:
-        raise ValueError(f'Only {len(result)} independent hazard polygons; need at least ten')
+    chips = {f['properties']['chip'] for f in result}
+    for path in chip_directory.glob('region-*.png'):
+        if f'chips/{path.name}' not in chips:
+            path.unlink()
     base.write_json(output / 'finds.geojson', dict(type='FeatureCollection', features=result))
     return result, geometries
 
 
-def receipts(output, current, archive, clear, archive_valid, change_valid, found, affine, crs):
+def receipts(output, current, archive, mainland, clear, archive_valid, change_valid, found, zones, affine, crs):
     previous = base.read_json(base.HERE / 'results/receipts.json')['sources']
     scopes = {
         'imagery, grid and counts': dict(files=['model/advanced/imagery.py', 'model/advanced/publish.py',
@@ -298,29 +335,38 @@ def receipts(output, current, archive, clear, archive_valid, change_valid, found
                  'data/derived/mainland_land_100m.tif'], step='Count trainable tensors; record per-epoch mean weighted '
                       'masked BCE + soft Dice training loss; list Platt coefficients and sample counts per fold.'),
         'segmentation.tif': dict(files=[f'model/advanced/results/fold-{i}.pt' for i in range(1, N_FOLDS+1)],
-                 step='Apply each model to harmonized current Sentinel-2 reflectance, Platt-scale the logits, combine '
-                      'mean probability and population standard deviation over four model members per native 10 m pixel.'),
+                 step='Use only the checkpoint that excluded the pixel’s entire spatial block from fitting and '
+                      'calibration; Platt-scale repeated dropout logits and compute the mean and population standard '
+                      'deviation across those draws. Mask block margins and invalid imagery.'),
         'change.tif': dict(files=['model/advanced/publish.py', 'model/advanced/imagery.py'],
                  step='Apply the same models to 2019 and 2026; evaluate per-member new-built or clearing score using '
                       'differences in built/vegetated/bare likelihood and NDVI/NDBI, stable water exclusion and SCL '
-                      'quality flags. Aggregate paired scores across the four fold models; not a calibrated probability.'),
+                      'quality flags. Reuse each dropout seed for the two dates; aggregate paired draws of the '
+                      'pixel’s held-out checkpoint only. Change evidence is not a calibrated probability.'),
         'finds.geojson counts, native_pixels, area_m2, geometry and coordinates': dict(files=['segmentation.tif', 'change.tif',
                  'data/raw/boundary_mainland.geojson', 'data/raw/grid_100m.tif', 'data/raw/terrain_20m.tif'],
-                 step='Threshold deployment rasters and local zones; form 4-connected components of eligible size, '
-                      'vectorize native cells, clip rings to the mainland polygon, measure EPSG:32719 polygon m², convert '
-                      'to WGS84 and count spatially separated class/hazard selections.'),
+                 step='Apply the score and disagreement gates to every held-out native cell. Form connected '
+                      'components; temporarily dilate change support for grouping, then remove all dilated-only cells. '
+                      'Require size and primary-hazard overlap, vectorize native cells, clip to mainland, measure area '
+                      'in EPSG:32719, and convert to WGS84.'),
         'finds.geojson scores and uncertainties': dict(files=['segmentation.tif', 'change.tif',
                  'data/raw/grid_100m.tif', 'data/raw/terrain_20m.tif'], step='Average full-precision pixel scores and '
-                      'ensemble standard deviations within each component. Rank by mean × primary-hazard zoned '
+                      'dropout standard deviations within each component. Rank by mean × primary-hazard zoned '
                       'fraction × its documented display weight; these weights do not compare hazard consequences.'),
         'finds.geojson per-feature hazards': dict(files=['data/raw/grid_100m.tif', 'data/raw/terrain_20m.tif',
                  'twin/public/data/baseline/overlays/index.json', 'twin/public/data/baseline/hazards.json'],
                  step='Nearest-neighbor warp each share band onto the 10 m grid, count finite and ≥0.5 cells, divide '
                       'zoned pixels by polygon raster support, average share in zoned pixels; attach per-hit file, band, '
                       'receipt, export cell size and catalogue scenario.'),
+        'mainland zone coverage': dict(files=['data/raw/grid_100m.tif', 'data/raw/terrain_20m.tif',
+                 'data/raw/boundary_mainland.geojson', 'data/raw/s2_scene.tif'],
+                 step='Count every mainland grid cell with hazard share at or above the zone cutoff and divide by '
+                      'the entire mainland reference grid, including any cells with missing hazard data.'),
         'chips and interactive map': dict(files=['finds.geojson', 'data/raw/grid_100m.tif', 'data/raw/terrain_20m.tif'],
                  step='Render both Sentinel-2 dates on the same grid with a common display stretch. Tint zoned pixels '
                       'and outline the clipped prediction polygons; downsample map imagery to browser dimensions.')}
+    mainland_cells = int(mainland.sum())
+    coverage = {kind: int(np.count_nonzero(mainland & (band >= base.ZONE_THRESHOLD))) for kind, band in zones.items()}
     base.write_json(output / 'receipts.json', dict(sources=previous,
         imagery={'current': current, 'archive': archive}, pretrained={'url': imagery.SSL_URL, 'sha256': imagery.SSL_SHA},
         labels={'building': 'base receipt: >=18.75% footprint vs zero coverage',
@@ -329,11 +375,14 @@ def receipts(output, current, archive, clear, archive_valid, change_valid, found
                 'water': 'mainland_land_100m.tif land_cover:water >=0.8 vs <=0.02',
                 'bare_ground': 'mainland_land_100m.tif land_cover:bare >=0.5 vs <=0.02'},
         counts=dict(current_clear_pixels=int(clear.sum()), archive_clear_pixels=int(archive_valid.sum()),
-                    paired_clear_pixels=int(change_valid.sum()), polygons=len(found),
+                    paired_clear_pixels=int(change_valid.sum()), polygons=len(found), mainland_cells=mainland_cells,
+                    mainland_zone_cells=coverage, mainland_zone_fraction={k: v / mainland_cells for k, v in coverage.items()},
                     by_class=dict(Counter(f['properties']['class_name'] for f in found)),
                     by_primary_hazard=dict(Counter(f['properties']['primary_hazard'] for f in found))),
         grid=dict(crop=list(clear.shape), crs=str(crs), affine=list(affine), storage_scale=SCALE, nodata=NODATA),
-        rules=dict(active_scl=imagery.CLEAR, temporal_scl=imagery.CHANGE_CLEAR, limits=LIMITS,
+        rules=dict(active_scl=imagery.CLEAR, temporal_scl=imagery.CHANGE_CLEAR,
+                   min_score=FIND_MIN_SCORE, max_sd_exclusive=FIND_MAX_SD, min_pixels=FIND_MIN_PIXELS,
+                   max_finds=FIND_LIMIT, change_join_radius_pixels=CHANGE_JOIN_RADIUS, dropout_draws=DROPOUT_DRAWS,
                    zone_pixel_cutoff=base.ZONE_THRESHOLD, minimum_zone_fraction=MIN_ZONE_OVERLAP,
                    per_hazard_weight=HAZARD_PRIORITIES), numbers=scopes))
 
@@ -346,17 +395,19 @@ def run(cache, output, threads):
     clear = valid & late_usable & np.isin(late_scl, imagery.CLEAR)
     archive_valid = valid & early_usable & np.isin(early_scl, imagery.CLEAR)
     temporal = clear & archive_valid & np.isin(early_scl, imagery.CHANGE_CLEAR) & np.isin(late_scl, imagery.CHANGE_CLEAR)
-    mean, sigma, delta, delta_sigma = batches(cache, output, early, late, clear, archive_valid, temporal)
+    mean, sigma, delta, delta_sigma = batches(cache, output, early, late, clear, temporal, (now, old))
     del early, late
-    write_raster(output / 'segmentation.tif', [*mean, *sigma], (*CLASSES, *(f'{k}_ensemble_sd' for k in CLASSES)),
-                 clear, tx, crs, 'calibrated pixel-label score and ensemble standard deviation')
-    write_raster(output / 'change.tif', [*delta, *delta_sigma], (*TRANSITIONS, *(f'{k}_ensemble_sd' for k in TRANSITIONS)),
-                 temporal, tx, crs, 'uncalibrated temporal evidence score and ensemble standard deviation')
-    cand = candidate_maps(mean, sigma, delta, delta_sigma, clear, temporal)
+    _, core, _ = block_grid(valid.shape)
+    held, held_temporal = clear & core, temporal & core
+    write_raster(output / 'segmentation.tif', [*mean, *sigma], (*CLASSES, *(f'{k}_dropout_sd' for k in CLASSES)),
+                 held, tx, crs, 'held-out calibrated pixel-label score and dropout standard deviation')
+    write_raster(output / 'change.tif', [*delta, *delta_sigma], (*TRANSITIONS, *(f'{k}_dropout_sd' for k in TRANSITIONS)),
+                 held_temporal, tx, crs, 'held-out temporal evidence score and dropout standard deviation')
+    cand = candidate_maps(mean, sigma, delta, delta_sigma, held, held_temporal)
     zones = base.hazard_bands(valid, tx, crs)
     selected = shortlist(regions(cand, zones))
     points, projected = export_polygons(output, selected, tx, crs, earlier_rgb, latest_rgb, archive_valid, clear, zones)
-    receipts(output, now, old, clear, archive_valid, temporal, points, tx, crs)
+    receipts(output, now, old, valid, clear, archive_valid, temporal, points, zones, tx, crs)
     from model.advanced.judge import render
     render(output, points, projected, earlier_rgb, latest_rgb, zones, tx, valid)
     counts = Counter(f['properties']['class_name'] for f in points)

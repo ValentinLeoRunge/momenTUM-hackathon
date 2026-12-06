@@ -15,6 +15,9 @@ from model.advanced.network import CLASSES
 PALETTE = {'flood_river': '#3ba8fa', 'flood_coast': '#00d6df', 'wildfire': '#ff7b36',
            'liquefaction': '#e083ff', 'landslide': '#ffd43b', 'quake_pga': '#d07cff', 'hot_days': '#fa5c7c'}
 WIDTH = 1440
+FIND_NAMES = {'building': 'Building cluster', 'populated_built_area': 'Populated built-up area',
+              'vegetated_open_space_in_built_up_areas': 'Vegetated open space in built-up areas',
+              'new_built_surface': 'New built surface candidate', 'land_clearing': 'Land clearing candidate'}
 
 
 def uri(payload, kind):
@@ -60,6 +63,32 @@ def diagnostics(path, m):
     fig.savefig(path, dpi=150, facecolor=fig.get_facecolor())
 
 
+def judge_markdown(output, features):
+    lines = ['# Satellite bonus: judge finds', '',
+             'Sample only the [submitted GeoJSON](results/finds.geojson). The [offline atlas](results/judge.html) '
+             'shows the same finds. Download the HTML and open it in a browser for the interactive layers.', '',
+             'Each chip shows April 2019, May 2026, then May 2026 with the primary hazard in orange and the '
+             'model support outlined. Change may be disconnected where intervening cells fail the quality gates.', '',
+             'Every outlined pixel is held out from its scoring model, scores at least 0.9, and has dropout '
+             'standard deviation below 0.1. Each find contains at least 30 eligible pixels. Scores are against '
+             'weak labels or are uncalibrated change evidence; they do not certify park use, active construction '
+             'or habitability.', '']
+    if not features:
+        lines.extend(['No finds met the submission gates.', ''])
+    for f in features:
+        p = f['properties']
+        title = FIND_NAMES[p['class_name']]
+        hazard = p['primary_hazard'].replace('_', ' ')
+        lines.extend([f"## {f['id']} · {title}", '',
+                      f"- **Location:** {p['latitude']:.5f}, {p['longitude']:.5f}",
+                      f"- **Primary hazard:** {hazard} — {p['primary_scenario']}",
+                      f"- **Held-out score:** {p['score_mean']:.3f} · **Dropout SD:** {p['uncertainty_std']:.3f}"
+                      f" · **Support:** {p['native_pixels']:,} pixels",
+                      '', f"![{title}: 2019, 2026, and 2026 with the fitted polygon and hazard]"
+                      f"(results/{p['chip']})", ''])
+    (output.parent / 'JUDGES.md').write_text('\n'.join(lines))
+
+
 def render(output, points, projected, before, after, zones, affine, valid):
     from model.advanced.publish import STYLES
     h, w = valid.shape
@@ -87,8 +116,9 @@ def render(output, points, projected, before, after, zones, affine, valid):
         x, y = (~affine) * (center.x, center.y)
         features.append(dict(id=ident, **p, x=x*ratio, y=y*ratio, path=paths(geom, ~affine, ratio),
                              image=uri((output / p['chip']).read_bytes(), 'png')))
-    data = dict(size=size, dates=images, hazards=overlays, regions=features, styles=STYLES)
+    data = dict(size=size, dates=images, hazards=overlays, regions=features, styles=STYLES, names=FIND_NAMES)
     template = Path(__file__).with_name('judge_template.html').read_text()
     serialized = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('<', '\\u003c')
     (output / 'judge.html').write_text(template.replace('/* JUDGE_PAYLOAD */', serialized))
+    judge_markdown(output, points)
     diagnostics(output / 'diagnostics.png', base.read_json(output / 'metrics.json'))

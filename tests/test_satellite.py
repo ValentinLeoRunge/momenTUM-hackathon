@@ -3,11 +3,10 @@ import json
 import numpy as np
 from PIL import Image
 from pyproj import Transformer
-import pytest
 import rasterio
 from shapely.geometry import Point, shape
 
-satellite = pytest.importorskip('model.satellite', exc_type=ModuleNotFoundError)
+from model import satellite
 
 
 def test_holdout_has_buffer_and_excludes_nodata():

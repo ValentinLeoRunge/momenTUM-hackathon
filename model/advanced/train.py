@@ -18,8 +18,6 @@ HERE = Path(__file__).resolve().parent
 OUTPUT = HERE / 'results'
 N_FOLDS = 4
 PATCH = 64
-CORE = 64
-HALO = 32
 SEED = 42
 THRESHOLD = .5
 
@@ -134,28 +132,9 @@ def fit(cube, target, train, weights, fold, epochs, n_patches, batch):
 
 
 @torch.inference_mode()
-def logits_map(model, cube, use, batch=12):
+def block_logits(model, cube, use, batch=12, dropout=False):
     model.eval()
-    h, w = use.shape
-    pad_h, pad_w = (-h) % CORE, (-w) % CORE
-    padded = np.pad(cube, ((0, 0), (HALO, HALO + pad_h), (HALO, HALO + pad_w)), mode='edge')
-    job = [(y, x) for y in range(0, h, CORE) for x in range(0, w, CORE)
-           if use[y:y+CORE, x:x+CORE].any()]
-    output = np.zeros((len(CLASSES), h, w), dtype=np.float32)
-    side = CORE + 2 * HALO
-    for start in range(0, len(job), batch):
-        coords = job[start:start+batch]
-        tile = np.stack([padded[:, y:y+side, x:x+side] for y, x in coords])
-        logits = model(torch.from_numpy(tile).contiguous(memory_format=torch.channels_last)).numpy()
-        for pred, (y, x) in zip(logits, coords):
-            hh, ww = min(CORE, h-y), min(CORE, w-x)
-            output[:, y:y+hh, x:x+ww] = pred[:, HALO:HALO+hh, HALO:HALO+ww]
-    return output
-
-
-@torch.inference_mode()
-def block_logits(model, cube, use, batch=12):
-    model.eval()
+    model.dropout.train(dropout)
     h, w = use.shape
     n = base.BLOCK
     padded = np.pad(cube, ((0, 0), (0, (-h) % n), (0, (-w) % n)), mode='edge')

@@ -83,8 +83,8 @@ Without a backend, the twin opens **Valparaíso 2100 — Current best**. The ori
 ### Redesign the city by chat
 
 ```sh
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+python3.12 -m venv .venv && source .venv/bin/activate
+python -m pip install -r model/advanced/requirements.txt
 cp .env.example .env                                 # fill it in, see below
 python scripts/cache_blocks.py --offline             # build the local screening cache
 make backend                                         # FastAPI on http://127.0.0.1:8787
@@ -122,7 +122,7 @@ python scripts/make_demo_utopia.py --mode fixture --planner mock --analyst off -
 cd twin && npx playwright install chromium && npx playwright test   # smoke, hazards, markers, chat, published demo
 ```
 
-**Full regression gate.** Receipt check, cache rebuild, pytest, a guard that the baseline data are unchanged, ledger recompute, production build and every browser test:
+**Full regression gate.** Use the Python 3.12 environment and model requirements from setup above. The gate checks receipts, rebuilds the cache, runs pytest (including both satellite models), verifies that baseline data are unchanged, recomputes the ledger, and runs the production build and browser tests:
 
 ```sh
 bash scripts/regress.sh
@@ -137,9 +137,11 @@ python scripts/pick_rerun.py --utopia demo --n 5
 
 To regenerate the baseline atlas from PangeAI (the first run downloads a full Sentinel-2 scene), run `python scripts/build_data.py`, then `python scripts/test_boundary.py` and `python scripts/test_raw.py`.
 
-## Satellite model bonus
+## Submission: satellite model bonus
 
-Open the [offline Valparaíso Hazard Atlas](model/advanced/results/judge.html) to inspect model polygons over 2019 and 2026 satellite imagery with toggleable PangeAI hazards. See the [multispectral model, validation and receipts](model/advanced/README.md), or use the [original RGB detector](model/README.md) and its [ten building examples](model/results/JUDGES.md) as a lightweight fallback.
+**Judge sampling file:** [`model/advanced/results/finds.geojson`](model/advanced/results/finds.geojson). Review the same finds in the [GitHub judge gallery](model/advanced/JUDGES.md), or download and open the [offline Valparaíso Hazard Atlas](model/advanced/results/judge.html) to toggle PangeAI hazards over the two imagery dates.
+
+On spatially held-out pixels, building AP was **0.642**, with **0.554 precision** and **0.754 recall** at the calibration-selected thresholds. These are pixel metrics against weak labels, not ground truth. See [model, validation and receipts](model/advanced/README.md). The [original RGB detector](model/README.md) is a baseline only; do not sample its finds for judging.
 
 ## Known limits
 

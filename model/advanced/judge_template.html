@@ -24,21 +24,21 @@ footer{margin:15px 0 0;color:var(--muted);font-size:12px;line-height:1.5}footer 
 <aside class="panel detail" aria-labelledby="find-title">
   <div class="filters"><label for="kind">Filter find type</label><select id="kind"><option value="all">All types</option></select></div>
   <div><div id="meta" class="meta"></div><h2 id="find-title"></h2><p id="scenario" class="scenario"></p></div>
-  <div class="tiles"><div class="metric"><span>Mean score</span><b id="confidence"></b></div><div class="metric"><span>Ensemble spread</span><b id="uncertainty"></b></div><div class="metric"><span>Polygon area</span><b id="area"></b></div></div>
+  <div class="tiles"><div class="metric"><span>Held-out score</span><b id="confidence"></b></div><div class="metric"><span>Dropout SD</span><b id="uncertainty"></b></div><div class="metric"><span>Polygon area</span><b id="area"></b></div></div>
   <p id="meaning" class="technical"></p>
   <img id="chip" class="chip" alt="April 2019, May 2026, and May 2026 with the selected hazard and polygon">
   <p id="coords" class="coords"></p><ul id="hazards" class="hazard-lines"></ul>
   <nav id="list" class="list" aria-label="Atlas finds"></nav>
 </aside>
 </main>
-<footer><strong>How to read this:</strong> orange in the right chip marks the primary hazard zone; the colored outline is the model polygon. Calibration measures agreement with held-out label proxies. Urban green and temporal change are leads to inspect, not validated park boundaries or active construction. Imagery: Copernicus Sentinel-2 via Earth Search. Hazard overlays: PangeAI exports.</footer>
+<footer><strong>How to read this:</strong> orange in the right chip marks the primary hazard zone; the colored outline is the held-out model support. Scores measure agreement with weak label proxies or uncalibrated change evidence. Vegetated open space is not a park inventory, and detected changes do not verify active construction. Imagery: Copernicus Sentinel-2 via Earth Search. Hazard overlays: PangeAI exports.</footer>
 <script id="payload" type="application/json">/* JUDGE_PAYLOAD */</script>
 <script>
 'use strict';
 const data = JSON.parse(document.getElementById('payload').textContent);
 const $ = id => document.getElementById(id);
 const svg = (tag, attrs) => { const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);return el; };
-const names = {building:'Building cluster', populated_built_area:'Populated built-up', urban_green_candidate:'Urban green candidate',new_built_surface:'New built surface candidate',land_clearing:'Land clearing candidate',flood_river:'River flood',flood_coast:'Coastal flood',wildfire:'Wildfire',landslide:'Landslide',liquefaction:'Liquefaction',quake_pga:'Quake shaking',hot_days:'Extreme heat'};
+const names = {...data.names,flood_river:'River flood',flood_coast:'Coastal flood',wildfire:'Wildfire',landslide:'Landslide',liquefaction:'Liquefaction',quake_pga:'Quake shaking',hot_days:'Extreme heat'};
 const num = new Intl.NumberFormat('en', {maximumFractionDigits:0});
 const pct = x => (100*x).toFixed(1)+'%';
 const [W,H] = data.size;
@@ -72,7 +72,7 @@ function select(f,focus){
   if (input&&!input.checked) {input.checked=true;input.onchange();}
   text('meta',`${f.id.toUpperCase()}  /  ${names[f.primary_hazard]}`);text('find-title',names[f.class_name]);
   text('scenario',f.primary_scenario);text('confidence',pct(f.score_mean));text('uncertainty','±'+pct(f.uncertainty_std));
-  text('area',num.format(f.area_m2)+' m²');text('meaning',f.score_meaning+'. Ensemble spread is the mean pixelwise standard deviation across fold models.');
+  text('area',num.format(f.area_m2)+' m²');text('meaning',f.score_meaning+'. Dropout SD is the mean pixelwise standard deviation across repeated draws of each pixel’s held-out model.');
   $('chip').src=f.image;text('coords',`${f.latitude.toFixed(5)}, ${f.longitude.toFixed(5)} · ${f.native_pixels} native pixels`);
   $('hazards').replaceChildren();for (const h of f.hazards) {const li=document.createElement('li');li.textContent=`${names[h.layer]} ${pct(h.zone_fraction)}`;li.title=`${h.source_file} / ${h.source_band}`;$('hazards').append(li);}
   if (focus) {const width=W/5;setView(f.x-width/2,f.y-width*H/W/2,width);}
@@ -100,6 +100,8 @@ map.addEventListener('pointerdown',e=>{if(e.target.classList.contains('find-dot'
 map.addEventListener('pointermove',e=>{if(!drag)return;const rect=map.getBoundingClientRect();setView(drag.left-(e.clientX-drag.x)*view[2]/rect.width,drag.top-(e.clientY-drag.y)*view[3]/rect.height,view[2]);});
 map.addEventListener('pointerup',()=>{drag=null;});map.addEventListener('pointercancel',()=>{drag=null;});
 category.onchange=filter;$('past').onclick=()=>setDate('2019');$('present').onclick=()=>setDate('2026');$('zoom-in').onclick=()=>zoom(.73);$('zoom-out').onclick=()=>zoom(1.37);$('reset').onclick=()=>setView(0,0,W);
-setDate('2026');setView(0,0,W);select(data.regions[0],false);
+setDate('2026');setView(0,0,W);
+if (data.regions.length) select(data.regions[0],false);
+else {const p=document.createElement('p');p.textContent='No finds met the submission gates.';document.querySelector('aside').replaceChildren(p);}
 </script>
 </body></html>
