@@ -20,3 +20,5 @@
 ## Next round
 
 Keep the official population housed. Add the utopia variant, compare like-for-like hazard exposure, and record the before-and-after tour.
+
+A separate Chromium smoke run also passed at the Pages subpath `/momenTUM-hackathon/` on a plain local static server, including building selection and hillside exposure. [GitHub deployment run](https://github.com/ValentinLeoRunge/momenTUM-hackathon/actions/runs/47597670015).
