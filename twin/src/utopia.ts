@@ -162,7 +162,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     for(const h of city.history){
       const rec=h.round,req=rec.request
       const round=el('section',undefined,'chat-round');round.dataset.round=String(rec.round)
-      round.append(el('small','You · Round '+rec.round+' · '+(req.goal==='safety'?'Safety':'Quality of living')),el('h3',req.text||plain(req.issue||'City request')))
+      round.append(el('small','You · Round '+rec.round+' · '+(req.goal==='safety'?'Safety':'Quality of living')),el('blockquote',req.text||plain(req.issue||'City request'),'chat-request'))
       round.append(el('small',h.reason.author??'Planner · AI-written'))
       const headline=el('h4');headline.append(richText(h.reason.reply.headline,numbers,rec.ledger,h.findings));round.append(headline)
       const effects=impact(rec.ledger)

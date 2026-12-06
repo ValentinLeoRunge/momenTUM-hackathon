@@ -61,6 +61,12 @@ async function start(){
   }
   overview.disabled=false;overview.onclick=()=>goTo('overview');viewButtons.set('overview',overview)
   views.forEach((v,i)=>{const b=document.createElement('button');b.textContent=v.label;b.title='Fly to '+v.label+' · '+(i+1);b.onclick=()=>goTo(v.id);viewButtons.set(v.id,b);document.querySelector('#views')!.append(b)})
+  // Fade the bar's right edge only while more hotspots sit past it; wheel scrolls it sideways.
+  const bar=document.querySelector<HTMLElement>('#views')!
+  const edge=()=>bar.classList.toggle('at-end',bar.scrollLeft+bar.clientWidth>=bar.scrollWidth-2)
+  bar.addEventListener('scroll',edge,{passive:true});new ResizeObserver(edge).observe(bar);edge()
+  bar.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&bar.scrollWidth>bar.clientWidth){bar.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})
+  for(const b of viewButtons.values())b.addEventListener('click',()=>b.scrollIntoView({block:'nearest',inline:'nearest'}))
   document.addEventListener('keydown',e=>{if((e.target as HTMLElement)?.closest('input,textarea,select,[contenteditable]'))return;const i=Number(e.key)-1;if(views[i]&&!e.ctrlKey&&!e.metaKey&&!e.altKey)goTo(views[i].id)})
   goTo('overview')
   map.on('click','buildings',e=>{
