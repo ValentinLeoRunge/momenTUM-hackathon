@@ -50,7 +50,7 @@ async function start(){
   await loaded
   map.setTerrain({source:'dem',exaggeration:1.3})
   map.addSource('footprints',{type:'geojson',data:buildings,maxzoom:16,buffer:16,tolerance:.2})
-  map.addLayer({id:'buildings',type:'fill-extrusion',source:'footprints',minzoom:11,paint:{'fill-extrusion-height':['get','h'],'fill-extrusion-color':'#D9D9D9','fill-extrusion-opacity':.91,'fill-extrusion-vertical-gradient':true}})
+  map.addLayer({id:'buildings',type:'fill-extrusion',source:'footprints',minzoom:11,paint:{'fill-extrusion-height':['get','h'],'fill-extrusion-color':['case',['==',['get','h_src'],'design_input'],'#3DDC97','#D9D9D9'],'fill-extrusion-opacity':.91,'fill-extrusion-vertical-gradient':true}})
   const controller=controls(map,hazards,index,n,base)
   const viewButtons=new Map<string,HTMLButtonElement>()
   const overview=document.querySelector<HTMLButtonElement>('#overview')!

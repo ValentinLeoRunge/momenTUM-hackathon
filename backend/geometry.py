@@ -39,7 +39,7 @@ def resolve_geometry(spec,candidates,blocks,boundary):
     if g.geom_type not in ('Polygon','MultiPolygon'):raise ValueError('Areal geometry required')
     city=as_geometry(boundary)
     if not g.is_valid:g=make_valid(g)
-    if not g.intersects(city):raise ValueError('Geometry outside city')
+    if not g.intersects(city):raise ValueError('Geometry outside city: keep changes inside the rendered city area')
     # Intersect first, to avoid projecting the entire transoceanic municipality.
     m=metric(make_valid(g.intersection(city)))
     m=union_all([p for p in parts(m) if p.area>=100])

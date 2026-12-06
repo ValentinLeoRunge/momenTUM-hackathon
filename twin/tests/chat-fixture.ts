@@ -107,6 +107,7 @@ export async function routeCity(page:Page,mode:Mode){
     if(path==='buildings.geojson'||path==='buildings.geojson.gz')return source.head===1?oneBuildings:twoBuildings
     if(path==='interventions.geojson')return select(interventions)
     if(path==='markers.geojson')return select(pins)
+    if(path==='removed.geojson')return {type:'FeatureCollection',features:[]}
     const roundFile=path.match(/^rounds\/([12])\/(request|feedback|reasoning)\.json$/)
     if(!roundFile)return
     const index=Number(roundFile[1])-1

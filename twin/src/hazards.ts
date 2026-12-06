@@ -78,7 +78,8 @@ export function controls(map:CityMap,layers:Hazard[],index:Record<string,Overlay
       }
       if(on){fr.append(card(id,items));const s=document.createElement('span'),dot=document.createElement('i');dot.className='swatch';dot.style.setProperty('--color',index[items[0].name].color);s.append(dot,short[id]||id);swatches.append(s)}
     }
-    const neutral:ExpressionSpecification=['case',['==',['get','h_src'],'design_input'],'#F7F7F7','#D9D9D9']
+    // New homes from accepted rounds stand out from today's city.
+    const neutral:ExpressionSpecification=['case',['==',['get','h_src'],'design_input'],'#3DDC97','#D9D9D9']
     map.setPaintProperty('buildings','fill-extrusion-color',tests.length?['case',['any',...tests],'#D7191C',neutral]:neutral)
     cards.replaceChildren(fr);legend.replaceChildren(swatches);all.textContent=active.size===groups.size?'Clear all hazards':'All worst cases'
   }

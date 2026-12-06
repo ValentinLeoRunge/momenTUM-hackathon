@@ -19,7 +19,7 @@ export type Attempt={violations?:string[];locks?:Lock[]}
 export type Reasoning={interventions:Change[];findings?:Finding[];reply:{headline:string;explanation:string;limits:string};attempts?:Attempt[];locks?:Lock[];accepted_risks?:{intervention_id:string;hazard:string;reason:string}[]}
 export type History={round:Round;reason:Reasoning;findings:Finding[];analystStatus?:string}
 export type State={head:number;rounds:Round[]}
-export type City={slug:string;state:State;ledger:Ledger;numbers:Numbers;interventions:Shapes;markers:Pins;buildings:Shapes;history:History[];issues:Issue[]}
+export type City={slug:string;state:State;ledger:Ledger;numbers:Numbers;interventions:Shapes;markers:Pins;buildings:Shapes;removed:Shapes;history:History[];issues:Issue[]}
 export type Saved={slug:string;name:string}
 export type Job={stage:string;stages_done:string[];messages:unknown[];error?:unknown;elapsed_s?:number;stage_times?:Record<string,number>;relay_status?:string;analyst_status?:string}
 
@@ -67,12 +67,16 @@ export async function readCity(slug:string,live:boolean,signal:AbortSignal):Prom
     get<State>('state.json'),get<Ledger>('ledger.json'),get<Numbers>('numbers.json'),get<Shapes>('interventions.geojson'),
     get<Pins>('markers.geojson'),readBuildings(root+'buildings.geojson.gz',signal),get<Issue[]>('issues.json')
   ])
+  // Only a round that cleared housing removes buildings; older utopias may lack the file.
+  const none:Shapes={type:'FeatureCollection',features:[]}
+  const clears=interventions.features.some(f=>f.properties?.effect_class==='relocate_out')
+  const removed=clears?await get<Shapes>('removed.geojson').catch(()=>none):none
   const history=await Promise.all(state.rounds.slice(0,state.head).map(async round=>{
     const dir='rounds/'+round.round+'/'
     const [reason,feedback]=await Promise.all([get<Reasoning>(dir+'reasoning.json'),readFeedback(root,round.round,signal)])
     return {round,reason,findings:feedback.findings??reason.findings??[],analystStatus:feedback.analyst_status}
   }))
-  return {slug,state,ledger,numbers,interventions,markers,buildings,issues,history}
+  return {slug,state,ledger,numbers,interventions,markers,buildings,removed,issues,history}
 }
 export function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,cls?:string){
   const node=document.createElement(tag)

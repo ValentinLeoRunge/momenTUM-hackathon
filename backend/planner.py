@@ -15,11 +15,37 @@ PROMPT=read(ROOT/"backend/prompts/planner.md")
 def sha(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
 
+DEFAULT_CLAUDE_MODEL="claude-opus-5-5"
+
+async def claude_plan(cfg,model,data,log):
+    """Ask Claude for a proposal that matches the schema through structured outputs."""
+    import anthropic
+    # Zero-arg resolution also picks up an `ant auth login` profile when no key is set.
+    client=anthropic.AsyncAnthropic(api_key=cfg.get("ANTHROPIC_API_KEY") or None)
+    schema={k:v for k,v in SCHEMA.items() if k!="$schema"}
+    log["model"]=model=model or DEFAULT_CLAUDE_MODEL
+    try:
+        res=await client.beta.messages.create(
+            model=model,max_tokens=16000,system=PROMPT,
+            messages=[{"role":"user","content":data}],
+            output_config={"effort":"high","format":{"type":"json_schema","schema":schema}},
+            # On a policy decline the API retries on a suitable fallback model in the same call.
+            betas=["server-side-fallback-2026-07-01"],fallbacks="default")
+    except anthropic.AuthenticationError as exc:
+        raise RuntimeError("Claude rejected the credentials: set ANTHROPIC_API_KEY or run `ant auth login`") from exc
+    except anthropic.APIStatusError as exc:
+        raise RuntimeError(f"Claude API {exc.status_code}: {exc.message}") from exc
+    if res.stop_reason=="refusal":raise ValueError("Planner declined the proposal")
+    if res.stop_reason=="max_tokens":raise ValueError("Planner response was cut off")
+    raw="".join(b.text for b in res.content if b.type=="text")
+    log["raw_output"]=raw
+    return json.loads(raw)
+
 async def propose(context, round_no, attempt, *, mode=None, fixture=None, audit=None):
     cfg={**dotenv_values(ROOT/".env"),**os.environ}
     mode=mode or cfg.get("PLANNER_MODE","live")
     started=time.monotonic()
-    provider=cfg.get("LLM_PROVIDER","openai")
+    provider=cfg.get("LLM_PROVIDER","anthropic")
     model=cfg.get("LLM_MODEL","")
     log=dict(time=datetime.now(timezone.utc).isoformat(),round=round_no,attempt=attempt,provider=provider,model=model,
              prompt_sha1=hashlib.sha1(PROMPT.encode()).hexdigest(),input_sha256s={k:sha(v) for k,v in context.items()},
@@ -50,11 +76,7 @@ async def propose(context, round_no, attempt, *, mode=None, fixture=None, audit=
                     log["raw_output"]=raw
                     plan=json.loads(raw)
                 elif provider=="anthropic":
-                    res=await client.post("https://api.anthropic.com/v1/messages",headers={"x-api-key":cfg["ANTHROPIC_API_KEY"],"anthropic-version":"2023-06-01"},
-                        json=dict(model=model,max_tokens=4096,system=PROMPT,messages=[{"role":"user","content":data}],
-                                  tools=[dict(name="propose_city",description="Submit a city change",input_schema=SCHEMA)],tool_choice={"type":"tool","name":"propose_city"}))
-                    res.raise_for_status()
-                    plan=next(v["input"] for v in res.json()["content"] if v["type"]=="tool_use")
+                    plan=await claude_plan(cfg,model,data,log)
                 else:raise ValueError("Unsupported planner provider")
         log["raw_output"]=plan
         jsonschema.validate(plan,SCHEMA)
