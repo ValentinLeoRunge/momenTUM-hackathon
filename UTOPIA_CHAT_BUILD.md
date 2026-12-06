@@ -1,6 +1,6 @@
 # Valparaíso Utopia Chat — Build Plan (autonomous, phase 2)
 
-> **For the user:** put this file in the root of the repo, next to `BUILD.md`. Open **Codex** there. It needs the PangeAI MCP server configured, plus permission to run shell commands, use the network and push. Copy `.env.example` to `.env` and fill it in (Phase C2 creates the example). Then say: **"Read UTOPIA_CHAT_BUILD.md and execute it."**
+> **For the user:** put this file in the root of the repo, next to `BUILD.md`. Open a coding agent there. It needs the PangeAI MCP server configured, plus permission to run shell commands, use the network and push. Copy `.env.example` to `.env` and fill it in (Phase C2 creates the example). Then say: **"Read UTOPIA_CHAT_BUILD.md and execute it."**
 >
 > This plan **replaces `UTOPIA_BUILD.md`**. If `docs/PROGRESS.md` already has `U<n> — DONE` lines from that plan, reuse what they built instead of rebuilding it, and write the mapping in `docs/decisions.md`.
 

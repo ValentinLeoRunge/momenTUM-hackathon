@@ -244,7 +244,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     world=w==='utopia'&&city?.state.head?'utopia':'original'
     selected('original',world==='original');selected('utopia',world==='utopia')
     $('city-summary').textContent=world==='original'?'Explore today’s city under each worst-case hazard.':'Explore the redesigned city under the same worst-case hazards.'
-    maps.refresh(city,world==='utopia');setLedger(world==='utopia'?city!.ledger:null)
+    maps.refresh(city,world==='utopia');setLedger(city?.state.head?city.ledger:null)
     qualityView.replaceChildren()
     if(world==='utopia'&&city){
       for(const [k,v] of Object.entries(city.ledger)){

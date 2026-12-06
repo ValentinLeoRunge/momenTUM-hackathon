@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyone deserves Utopia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Apple keynote. Calm, confident, one idea per slide, lots of black air.
+   IDEA: a keynote stage. Everything sits on a fixed 1920×1080 canvas that scales to the screen.
+   PICTURE: our own hazard atlas screenshots and the Sentinel-2 view of Valparaíso, framed like product shots.
+   COLOUR and TYPE: black, #f5f5f7 ink, Apple grey. Utopia gets the PangeAI cyan-to-sage gradient. Hazards keep the atlas colours. SF Pro, or Inter as fallback.
+   LAYOUT: centred heroes, big number slides split with a screenshot, a timeline, then cards. */
+:root{--ink:#f5f5f7;--mute:#86868b;--dim:#6e6e73;--card:#111113;--line:rgba(255,255,255,.1);
+  --c1:#37E1FB;--c2:#ACC893;--fire:#F5A623;--slide:#D9A05B;--quake:#E08BC0;--sea:#56B4E9;--red:#FF6961;--green:#30D158;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none}
+body.idle{cursor:none}
+h1,h2,h3,p,ul{margin:0;padding:0}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:120px 150px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s linear .8s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transition:opacity .8s ease}
+.slide>*{position:relative;z-index:1}
+.r{opacity:0;transform:translateY(40px);filter:blur(10px);transition:opacity 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1),filter 1.1s ease;transition-delay:calc(var(--d,0) * 1s + .2s)}
+.on .r{opacity:1;transform:none;filter:none}
+.center{align-items:center;text-align:center}
+.xl{font-size:250px;font-weight:700;letter-spacing:-.05em;line-height:.95}
+.h{font-size:120px;font-weight:700;letter-spacing:-.04em;line-height:1.02}
+.m{font-size:72px;font-weight:600;letter-spacing:-.03em;line-height:1.08}
+.s{font-size:40px;font-weight:500;letter-spacing:-.01em;line-height:1.3;color:var(--mute)}
+.t{font-size:28px;line-height:1.45;color:var(--mute)}
+.fine{font-size:20px;color:var(--dim);line-height:1.5}
+.u{background:linear-gradient(100deg,var(--c1),var(--c2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.glow::before{content:"";position:absolute;z-index:0;width:1500px;height:1000px;left:50%;top:55%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(55,225,251,.16),rgba(172,200,147,.08) 55%,transparent);pointer-events:none}
+.shot{border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 50px 140px rgba(0,0,0,.8);background:#0b1418}
+.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.split{display:grid;grid-template-columns:1fr 1.15fr;gap:110px;align-items:center}
+.logo{height:54px;display:block}
+.by{display:flex;align-items:center;gap:22px;font-size:26px;color:var(--mute)}
+.ico{width:64px;height:64px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* title */
+.title .pre{font-size:120px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.title .xl{font-size:300px;margin-top:6px}
+.title .foot{position:absolute;bottom:90px;left:0;right:0;display:flex;justify-content:center}
+
+/* tool intro */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:100px;width:100%}
+.three div{border-top:1px solid var(--line);padding-top:34px}
+.three b{display:block;font-size:40px;font-weight:600;letter-spacing:-.02em;color:var(--ink);margin:22px 0 10px}
+.three .ico{color:var(--c1)}
+
+/* Valparaíso hero */
+.bgimg{position:absolute!important;inset:0;z-index:0!important;background:url(assets/satellite.jpg) 40% 30%/cover;transform:scale(1.18);transition:transform 16s linear;filter:brightness(1.5) saturate(1.15)}
+.on .bgimg{transform:scale(1.02)}
+.shade{position:absolute!important;inset:0;z-index:0!important;background:linear-gradient(to top,#000 8%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.55))}
+.city{justify-content:flex-end;padding-bottom:130px}
+.city .xl{font-size:230px}
+
+/* people */
+.facts{display:grid;gap:0}
+.facts div{border-top:1px solid var(--line);padding:30px 0;font-size:42px;font-weight:600;letter-spacing:-.02em}
+.facts div span{display:block;font-size:26px;font-weight:400;color:var(--mute);letter-spacing:0;margin-top:6px}
+.count{font-variant-numeric:tabular-nums}
+
+/* timeline */
+.tl{position:relative;margin-top:120px;display:grid;grid-template-columns:repeat(5,1fr);gap:44px}
+.tl::before{content:"";position:absolute;top:14px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--quake),var(--quake) 55%,var(--fire));transform:scaleX(0);transform-origin:left;transition:transform 2.2s cubic-bezier(.65,0,.35,1) .3s}
+.on .tl::before{transform:scaleX(1)}
+.ev .dot{width:30px;height:30px;border-radius:50%;background:var(--k);box-shadow:0 0 0 8px #000,0 0 40px var(--k)}
+.ev .yr{font-size:84px;font-weight:700;letter-spacing:-.04em;margin-top:40px;line-height:1}
+.ev .what{font-size:32px;font-weight:600;color:var(--k);margin-top:12px}
+.ev .det{font-size:25px;color:var(--mute);margin-top:16px;line-height:1.42}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:90px}
+.card{background:var(--card);border-radius:34px;padding:56px 50px 60px}
+.card .ico{color:var(--k)}
+.card h3{font-size:46px;font-weight:600;letter-spacing:-.025em;margin:34px 0 16px}
+.card p{font-size:27px;line-height:1.45;color:var(--mute)}
+.card p b{color:var(--ink);font-weight:600}
+
+/* problems */
+.list{list-style:none;margin-top:70px}
+.list li{border-top:1px solid var(--line);padding:30px 0;font-size:50px;font-weight:600;letter-spacing:-.025em;line-height:1.15;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:baseline}
+.list li span{font-size:28px;font-weight:400;color:var(--mute);letter-spacing:0;line-height:1.4}
+
+/* big number */
+.big{font-size:330px;font-weight:700;letter-spacing:-.06em;line-height:.85;background:linear-gradient(160deg,#fff 0%,var(--k) 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.lbl{font-size:58px;font-weight:600;letter-spacing:-.03em;line-height:1.12;margin-top:34px}
+.split .shot{height:780px}
+.split .shot img{object-position:70% center}
+.demo .shot img{object-position:right center}
+
+/* all hazards */
+.all{padding:80px 150px;align-items:center;text-align:center}
+.all .shot{width:1180px;height:664px;margin-top:56px}
+.legend{display:flex;gap:30px;justify-content:center;margin-top:30px;font-size:22px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:10px;vertical-align:-1px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:60px;margin-top:110px;text-align:left}
+.step{position:relative}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-48px;top:40px;font-size:40px;color:var(--dim)}
+.step .ring{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#000,#000) padding-box,linear-gradient(135deg,var(--c1),var(--c2)) border-box;border:2px solid transparent;color:var(--ink)}
+.step h3{font-size:44px;font-weight:600;letter-spacing:-.025em;margin:40px 0 14px}
+.step p{font-size:27px;line-height:1.45;color:var(--mute)}
+
+/* prompt demo */
+.demo{grid-template-columns:.95fr 1.05fr;gap:90px}
+.you{font-size:24px;color:var(--mute);margin-bottom:18px}
+.input{background:#1c1c1e;border-radius:30px;padding:44px 48px;font-size:48px;font-weight:500;letter-spacing:-.02em;line-height:1.25;min-height:300px}
+.input .caret{display:inline-block;width:4px;height:52px;background:var(--c1);vertical-align:-8px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.chip{font-size:24px;padding:12px 26px;border-radius:999px;background:#1c1c1e;color:var(--dim);transition:background .4s,color .4s}
+.chip.lit{background:var(--c2);color:#0b1a0f}
+.ok{margin-top:36px;display:inline-flex;align-items:center;gap:16px;font-size:30px;font-weight:600;color:var(--green);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.ok.show{opacity:1;transform:none}
+.ok i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--green);color:#000;display:grid;place-items:center;font-size:26px}
+.demo .shot{height:720px}
+
+/* veto */
+.veto{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:80px}
+.veto .card{padding:50px}
+.no{display:inline-block;font-size:22px;font-weight:600;color:var(--red);background:rgba(255,105,97,.12);padding:8px 20px;border-radius:999px}
+.veto q{display:block;font-size:40px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:28px 0 20px;quotes:"“" "”"}
+
+/* results */
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:80px}
+.res .card{padding:46px 42px 50px}
+.res .n{font-size:96px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--k)}
+.res .n small{font-size:44px;letter-spacing:-.02em;margin-left:6px}
+.res p{margin-top:20px}
+.stay{margin-top:28px;background:linear-gradient(100deg,rgba(55,225,251,.14),rgba(172,200,147,.14));border-radius:34px;padding:40px 50px;display:flex;justify-content:space-between;align-items:center;font-size:44px;font-weight:600;letter-spacing:-.02em}
+.stay span{font-size:28px;font-weight:400;color:var(--mute)}
+.honest{margin-top:30px}
+
+/* utopia */
+.uto{padding:90px 150px;align-items:center;text-align:center}
+.uto .shot{width:1400px;height:788px;margin-top:44px}
+
+/* chrome */
+#bar{position:fixed;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .6s cubic-bezier(.16,1,.3,1);z-index:5}
+#fs{position:fixed;right:20px;bottom:18px;z-index:6;background:rgba(255,255,255,.08);color:var(--mute);border:0;border-radius:999px;font:14px/1 inherit;font-family:inherit;padding:10px 16px;cursor:pointer;opacity:.0;transition:opacity .4s}
+body:not(.idle) #fs{opacity:.8}
+#fs:focus-visible{outline:2px solid var(--c1);opacity:1}
+@media (prefers-reduced-motion:reduce){*,*::before{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Title -->
+<section class="slide center title glow">
+  <p class="pre r">Everyone deserves</p>
+  <h1 class="xl u r" style="--d:.5">Utopia.</h1>
+  <p class="s r" style="--d:1.1;margin-top:40px">Quebradas Verdes · Urban Planning 2.0</p>
+  <div class="foot r" style="--d:1.5"><div class="by">Powered by <img class="logo" src="assets/pangeai-logo.svg" alt="PangeAI"></div></div>
+</section>
+
+<!-- 2 · The tool -->
+<section class="slide">
+  <p class="s r">Introducing Quebradas Verdes</p>
+  <h2 class="h r" style="--d:.2;margin-top:20px">From problem city<br>to <span class="u">dream city.</span></h2>
+  <p class="s r" style="--d:.4;margin-top:36px;color:var(--ink)">A few clicks. One conversation. Checked against the real Earth.</p>
+  <div class="three">
+    <div class="r" style="--d:.7"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>Pick a city</b><p class="t">Any city in PangeAI's data, with its real hazards loaded.</p></div>
+    <div class="r" style="--d:.9"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><b>Say what you want</b><p class="t">“Keep families safe from fire.” Plain words, no GIS degree.</p></div>
+    <div class="r" style="--d:1.1"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l5-3v14M10 21V4l9 4v13M13 10h3M13 14h3M13 18h3"/></svg><b>Watch it change</b><p class="t">New homes, parks and routes appear, each with its proof.</p></div>
+  </div>
+</section>
+
+<!-- 3 · Valparaíso -->
+<section class="slide city">
+  <div class="bgimg"></div><div class="shade"></div>
+  <p class="s r" style="color:var(--ink)">Let us show you.</p>
+  <h2 class="xl r" style="--d:.4;margin-top:16px">Valparaíso.</h2>
+  <p class="s r" style="--d:.8;margin-top:24px">Chile · The jewel of the Pacific</p>
+</section>
+
+<!-- 4 · People -->
+<section class="slide">
+  <div class="split" style="grid-template-columns:1.1fr 1fr">
+    <div>
+      <p class="s r">Home to</p>
+      <p class="xl count r" style="--d:.2;font-size:230px" data-count="264393">264,393</p>
+      <p class="m r" style="--d:.4;margin-top:18px">people, living on the hills above the Pacific.</p>
+      <p class="fine r" style="--d:.6;margin-top:40px">Residents 2025: PangeAI check_city · receipt 636d7db8eb25ea4e</p>
+    </div>
+    <div class="facts">
+      <div class="r" style="--d:.6">40+ hills<span>The city climbs from a narrow strip of flat land straight up the cerros.</span></div>
+      <div class="r" style="--d:.8">Funiculars since 1883<span>The ascensores still carry people up the slopes every day.</span></div>
+      <div class="r" style="--d:1">UNESCO World Heritage<span>The historic port quarter, inscribed in 2003.</span></div>
+      <div class="r" style="--d:1.2">Colour, poets and the port<span>Painted houses, street art, Neruda's La Sebastiana.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Timeline -->
+<section class="slide">
+  <h2 class="h r">A city that keeps<br>rebuilding itself.</h2>
+  <div class="tl">
+    <div class="ev r" style="--k:var(--quake);--d:.5"><div class="dot"></div><p class="yr">1730</p><p class="what">Quake + tsunami</p><p class="det">Magnitude 9.1–9.3. The waves reached Japan.</p></div>
+    <div class="ev r" style="--k:var(--quake);--d:.8"><div class="dot"></div><p class="yr">1906</p><p class="what">Earthquake</p><p class="det">Magnitude 8.2. Up to 3,800 dead, 20,000 injured.</p></div>
+    <div class="ev r" style="--k:var(--quake);--d:1.1"><div class="dot"></div><p class="yr">1985</p><p class="what">Earthquake</p><p class="det">Magnitude 8.0, just offshore. 177 dead.</p></div>
+    <div class="ev r" style="--k:var(--fire);--d:1.4"><div class="dot"></div><p class="yr">2014</p><p class="what">The Great Fire</p><p class="det">15 dead. About 2,900 homes burned. 12,500 left homeless.</p></div>
+    <div class="ev r" style="--k:var(--fire);--d:1.7"><div class="dot"></div><p class="yr">2024</p><p class="what">Megafire</p><p class="det">131 dead in the region. Whole hillside neighbourhoods gone.</p></div>
+  </div>
+</section>
+
+<!-- 6 · What's coming -->
+<section class="slide">
+  <h2 class="h r">The next one<br>is already coming.</h2>
+  <div class="cards">
+    <div class="card r" style="--k:var(--quake);--d:.4"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12h4l2-6 3 12 3-14 3 10 2-2h3"/></svg><h3>The ground</h3><p>Valparaíso sits on one of Earth's most active plate boundaries. The next megaquake is a question of <b>when</b>.</p></div>
+    <div class="card r" style="--k:var(--fire);--d:.6"><svg class="ico" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-5-5-7-5-12-3 2-4 5-4 7-1-1-2-2-2-4-2 2-3 5-3 9 0 4 3 7 7 7z"/></svg><h3>The hills</h3><p>A megadrought since 2010 turns the slopes into fuel. <b>Every summer</b> is fire season.</p></div>
+    <div class="card r" style="--k:var(--sea);--d:.8"><svg class="ico" viewBox="0 0 24 24"><path d="M2 9c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M2 15c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/></svg><h3>The sea</h3><p>A 1-in-1000-year storm tide on 2100 sea level: <b>2.08 m</b> of water at the coast.</p></div>
+  </div>
+</section>
+
+<!-- 7 · What goes wrong -->
+<section class="slide">
+  <h2 class="h r">The city grew<br>where it shouldn't.</h2>
+  <ul class="list">
+    <li class="r" style="--d:.4">Homes in the quebradas<span>The ravines act like chimneys. Fire races uphill through them.</span></li>
+    <li class="r" style="--d:.6">One road out<span>Whole hillside neighbourhoods have a single exit when fire comes.</span></li>
+    <li class="r" style="--d:.8">Building on the edge<span>Informal settlements grow right where wildland meets the city.</span></li>
+    <li class="r" style="--d:1">Fuel in the gullies<span>Dry brush and dumped waste pile up below the houses.</span></li>
+  </ul>
+</section>
+
+<!-- 8 · Wildfire -->
+<section class="slide" style="--k:var(--fire)">
+  <div class="split">
+    <div>
+      <p class="big r"><span class="count" data-count="73">73</span>%</p>
+      <p class="lbl r" style="--d:.3">of residents live where wildland meets homes.</p>
+      <p class="t r" style="--d:.5;margin-top:26px">193,467 people inside PangeAI's worst-case wildfire zone. Every red building is exposed.</p>
+      <p class="fine r" style="--d:.7;margin-top:30px">WUI 2020 + burns 2017–2024 · check_city 636d7db8eb25ea4e</p>
+    </div>
+    <div class="shot r" style="--d:.3"><img src="assets/wildfire_buildings.jpg" alt="Hazard atlas: wildfire zone with exposed buildings in red"></div>
+  </div>
+</section>
+
+<!-- 9 · Landslide -->
+<section class="slide" style="--k:var(--slide)">
+  <div class="split">
+    <div>
+      <p class="big r"><span class="count" data-count="53">53</span>%</p>
+      <p class="lbl r" style="--d:.3">live on ground that can slide.</p>
+      <p class="t r" style="--d:.5;margin-top:26px">140,655 people in the landslide zone, on the same slopes that burn.</p>
+      <p class="fine r" style="--d:.7;margin-top:30px">NASA landslide susceptibility · check_city 636d7db8eb25ea4e</p>
+    </div>
+    <div class="shot r" style="--d:.3"><img src="assets/hazard_landslide.jpg" alt="Hazard atlas: landslide zone over Valparaíso"></div>
+  </div>
+</section>
+
+<!-- 10 · All worst cases -->
+<section class="slide all">
+  <h2 class="m r">Switch on every worst case.</h2>
+  <p class="s r" style="--d:.2;margin-top:14px">99.99% of residents also live in the earthquake shaking zone.</p>
+  <div class="shot r" style="--d:.4"><img src="assets/hazard_all.jpg" alt="Hazard atlas with all six worst cases on"></div>
+  <div class="legend r" style="--d:.7"><span><i style="background:#0072B2"></i>River flood</span><span><i style="background:#56B4E9"></i>Coastal flood</span><span><i style="background:#CC79A7"></i>Quake</span><span><i style="background:#8C510A"></i>Landslide</span><span><i style="background:#E69F00"></i>Wildfire</span><span><i style="background:#F0E442"></i>Heat</span></div>
+</section>
+
+<!-- 11 · Turn -->
+<section class="slide center glow">
+  <p class="m r" style="color:var(--mute)">Now imagine fixing it</p>
+  <h2 class="h r" style="--d:.6;margin-top:16px">with one <span class="u">conversation.</span></h2>
+</section>
+
+<!-- 12 · Reveal -->
+<section class="slide center glow">
+  <h2 class="xl r" style="font-size:210px">Quebradas Verdes</h2>
+  <p class="m u r" style="--d:.5;margin-top:20px">Urban Planning 2.0</p>
+  <div class="by r" style="--d:1;margin-top:80px">Planned by Claude. Verified by <img class="logo" src="assets/pangeai-logo.svg" alt="PangeAI"></div>
+</section>
+
+<!-- 13 · How it works -->
+<section class="slide">
+  <h2 class="h r">How it works.</h2>
+  <div class="steps">
+    <div class="step r" style="--d:.3"><div class="ring"><svg class="ico" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></div><h3>You ask</h3><p>Choose safety or quality of life. Say it in plain words.</p></div>
+    <div class="step r" style="--d:.6"><div class="ring"><svg class="ico" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg></div><h3>Claude plans</h3><p>Homes, parks, escape roads, solar, placed where the numbers allow.</p></div>
+    <div class="step r" style="--d:.9"><div class="ring"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>PangeAI checks</h3><p>Every site against flood, quake, landslide, fire and heat data.</p></div>
+    <div class="step r" style="--d:1.2"><div class="ring"><svg class="ico" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l5-3v14M10 21V4l9 4v13M13 10h3M13 14h3M13 18h3"/></svg></div><h3>The city changes</h3><p>Or the planet says no. Every number keeps its receipt.</p></div>
+  </div>
+</section>
+
+<!-- 14 · Prompt -->
+<section class="slide" id="prompt">
+  <div class="split demo">
+    <div>
+      <p class="you r">You · Safety · Wildfire</p>
+      <div class="input r" style="--d:.2"><span id="typed"></span><span class="caret"></span></div>
+      <div class="chips" id="chips"><span class="chip">Feedback</span><span class="chip">Planner</span><span class="chip">Local checks</span><span class="chip">Grading</span><span class="chip">Locks</span><span class="chip">Build</span></div>
+      <div class="ok" id="ok"><i>✓</i>Round accepted · 5,357 people moved to safe ground</div>
+      <p class="fine r" style="--d:.4;margin-top:30px">A real request from our demo run. 59 seconds, 5 PangeAI receipts.</p>
+    </div>
+    <div class="shot r" style="--d:.3"><img src="assets/chat_thread.jpg" alt="City chat in the twin showing an accepted round"></div>
+  </div>
+</section>
+
+<!-- 15 · Veto -->
+<section class="slide">
+  <h2 class="h r">The planet has a veto.</h2>
+  <p class="s r" style="--d:.2;margin-top:24px">The data rejected 2 of our 6 requests. We don't overrule the Earth. We rewrite the request.</p>
+  <div class="veto">
+    <div class="card r" style="--d:.5"><span class="no">Rejected</span><q>Move the most exposed homes to safe ground nearby.</q><p class="t">Earthquake: no measurable improvement. Nearly the whole city shakes, so moving people doesn't help. Seismic design does.</p></div>
+    <div class="card r" style="--d:.7"><span class="no">Rejected</span><q>Put solar where it works best.</q><p class="t">The best site lay outside the city boundary. Rewritten with a setback, it passed in round 4.</p></div>
+  </div>
+</section>
+
+<!-- 16 · Results -->
+<section class="slide">
+  <h2 class="h r">Six requests.<br>Under five minutes.</h2>
+  <div class="res">
+    <div class="card r" style="--k:var(--fire);--d:.3"><p class="n">−<span class="count" data-count="5357">5,357</span></p><p class="t">fewer people in the wildfire zone</p></div>
+    <div class="card r" style="--k:var(--slide);--d:.45"><p class="n">−<span class="count" data-count="5357">5,357</span></p><p class="t">fewer people on ground that can slide</p></div>
+    <div class="card r" style="--k:var(--green);--d:.6"><p class="n"><span class="count" data-count="28">28</span><small>ha</small></p><p class="t">of new parks on cleared slopes, slowing fire and runoff</p></div>
+    <div class="card r" style="--k:var(--c1);--d:.75"><p class="n">4.70</p><p class="t">kWh/kWp a day at the new solar site. City mean: 4.59</p></div>
+  </div>
+  <div class="stay r" style="--d:1">Everyone stays.<span>264,393 residents before · 264,393 after</span></div>
+  <p class="fine honest r" style="--d:1.2">Honest trade-offs: river-flood exposure rose by 878, still below the counting threshold. Earthquake shaking is unchanged and needs seismic design. All numbers: PangeAI receipts in our ledger.</p>
+</section>
+
+<!-- 17 · Utopia view -->
+<section class="slide uto">
+  <h2 class="m r">Same worst cases. <span class="u">A safer city.</span></h2>
+  <div class="shot r" style="--d:.3"><img src="assets/utopia_markers.jpg" alt="Utopia view: terraced homes, a new park and an escape path"></div>
+  <p class="t r" style="--d:.6;margin-top:30px">Terraced homes on safe ground · parks on cleared slopes · escape paths · every marker opens to its receipt</p>
+</section>
+
+<!-- 18 · Vision -->
+<section class="slide center glow">
+  <p class="m r" style="color:var(--mute)">City planning used to take decades.</p>
+  <h2 class="h r" style="--d:.6;margin-top:20px">Now it starts<br>with a sentence.</h2>
+  <p class="s r" style="--d:1.1;margin-top:50px">Any city. Any planner. Any resident.</p>
+</section>
+
+<!-- 19 · Close -->
+<section class="slide center title glow">
+  <p class="pre r">Everyone deserves</p>
+  <h1 class="xl u r" style="--d:.5">Utopia.</h1>
+  <p class="s r" style="--d:1.1;margin-top:40px">Quebradas Verdes · Urban Planning 2.0</p>
+  <div class="foot r" style="--d:1.5"><div class="by">Powered by <img class="logo" src="assets/pangeai-logo.svg" alt="PangeAI"></div></div>
+</section>
+
+</div>
+<div id="bar"></div>
+<button id="fs" type="button">Fullscreen · F</button>
+
+<script>
+{
+  const stage = document.getElementById('stage');
+  const slides = [...document.querySelectorAll('.slide')];
+  const bar = document.getElementById('bar');
+  let cur = -1, timers = [];
+
+  const fit = () => {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+  };
+  addEventListener('resize', fit); fit();
+
+  const clear = () => { timers.forEach(clearTimeout); timers = []; };
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const countUp = el => {
+    const end = +el.dataset.count, t0 = performance.now(), dur = reduced ? 1 : 1600;
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.round(end * e).toLocaleString('en-US');
+      if (p < 1 && el.closest('.slide').classList.contains('on')) requestAnimationFrame(tick);
+      else el.textContent = end.toLocaleString('en-US');
+    };
+    requestAnimationFrame(tick);
+  };
+
+  const prompt = () => {
+    const text = 'Protect exposed families and give them safer routes to shelter.';
+    const out = document.getElementById('typed');
+    const chips = [...document.querySelectorAll('#chips .chip')];
+    const ok = document.getElementById('ok');
+    out.textContent = ''; chips.forEach(c => c.classList.remove('lit')); ok.classList.remove('show');
+    if (reduced) { out.textContent = text; chips.forEach(c => c.classList.add('lit')); ok.classList.add('show'); return; }
+    let i = 0;
+    const type = () => { out.textContent = text.slice(0, ++i); if (i < text.length) later(type, 38 + Math.random() * 40); else run(); };
+    const run = () => {
+      chips.forEach((c, k) => later(() => c.classList.add('lit'), 500 + k * 450));
+      later(() => ok.classList.add('show'), 500 + chips.length * 450 + 300);
+    };
+    later(type, 1000);
+  };
+
+  const go = n => {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === cur) return;
+    clear();
+    slides.forEach((s, i) => s.classList.toggle('on', i === n));
+    cur = n;
+    bar.style.width = ((n + 1) / slides.length * 100) + '%';
+    const s = slides[n];
+    s.querySelectorAll('[data-count]').forEach(el => { el.textContent = '0'; later(() => countUp(el), 450); });
+    if (s.id === 'prompt') prompt();
+    const h = '#s' + (n + 1);
+    if (location.hash !== h) history.replaceState(null, '', h);
+  };
+
+  const fromHash = () => { const m = location.hash.match(/^#s(\d+)$/); return m ? +m[1] - 1 : 0; };
+  addEventListener('hashchange', () => go(fromHash()));
+
+  const full = () => {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen().catch(() => {});
+    } catch (e) {}
+  };
+  document.getElementById('fs').addEventListener('click', e => { e.stopPropagation(); full(); });
+
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+    else if (e.key === 'f' || e.key === 'F') full();
+  });
+  addEventListener('click', e => {
+    if (e.target.closest('button,a')) return;
+    go(e.clientX < innerWidth * 0.25 ? cur - 1 : cur + 1);
+  });
+  let tx = null;
+  addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 40) go(dx < 0 ? cur + 1 : cur - 1);
+  });
+
+  let idle;
+  const wake = () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2500); };
+  addEventListener('mousemove', wake); wake();
+
+  go(fromHash());
+}
+</script>
+</body>
+</html>

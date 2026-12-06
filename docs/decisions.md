@@ -1,5 +1,11 @@
 # Boundary decision
 
+## Hazard card comparison
+
+Max requested that the hazard cards lead with “People Originally Vulnerable” and “People Saved in Utopia” so the effect of the redesign is visible immediately. The cards show the official baseline exposure and the reduction in modeled exposure for the selected utopia in either map view. An increase is shown separately, and a missing comparison is shown with a dash. Shaking and liquefaction keep separate counts because their populations can overlap. The scenario, residual exposure, and receipt sources are available under “Hazard details and sources.”
+
+Max also requested removing the civic commons dropdown from the map toolbar. The four commons remain accessible through their map markers and their entries in Round 6 of the city chat.
+
 ## Judging evidence scope · 2026-12-06
 
 Max approved steps 2, 3 and 5 of the submission recommendation. The repo now has a separate, reproducible comparison of resident and building footprint exposure because the active ledger lacks the building footprint series. The report uses the official baseline and the accepted clearance and housing receipts, including the saved housing footprint assumptions. A live PangeAI readback verifies the current intervention head. The README identifies that head and explains the remaining submission gaps. The sustainability record reports the land tradeoffs and current evidence gaps so further design choices can be discussed before changing the city. [Judging evidence and methodology](qa/current-best-judging-evidence.md).

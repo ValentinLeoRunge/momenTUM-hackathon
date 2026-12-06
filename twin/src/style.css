@@ -102,6 +102,14 @@ h2{margin:22px 0 10px}
 #cards section{padding:16px;border-radius:0}
 .card-head{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .card-head small{font-size:10.5px}
+.hazard-comparison h4{margin:0 0 6px;font-size:12px;font-weight:650}
+.hazard-comparison+.hazard-comparison{margin-top:10px}
+.hazard-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.hazard-counts .row{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:4px;padding:8px;border:0;background:var(--panel-2)}
+.hazard-counts .row:last-child{background:var(--accent-soft);color:var(--accent-ink)}
+.hazard-counts .row>:first-child{font-size:11px;line-height:1.2}
+.hazard-counts .row>:last-child{font-size:clamp(16px,1.7vw,23px);font-weight:700;font-variant-numeric:tabular-nums}
+.hazard-increase{margin:6px 0 0;font-size:12px;font-weight:600}
 h3{font-size:16px;line-height:1.25;font-weight:650;letter-spacing:-.01em}
 .scenario{font-size:12px;color:var(--muted);margin:4px 0 8px;padding:8px 10px;border-radius:0;background:var(--panel-2)}
 #cards details{margin-top:6px;font-size:12.5px}
