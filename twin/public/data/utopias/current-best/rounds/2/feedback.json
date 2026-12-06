@@ -1,0 +1,385 @@
+{
+  "based_on_round": 1,
+  "findings": [
+    {
+      "block_ids": [
+        "b_38_8"
+      ],
+      "hexes": [],
+      "id": "r2-north-cistern",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.0.area_m2",
+          "unit": "m²",
+          "value": 431.7260647856165
+        },
+        "mapped_landslide_share": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.0.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 0
+        },
+        "mapped_wildfire_share": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 0
+        },
+        "mean_slope": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.0.values.slope.mean",
+          "unit": "°",
+          "value": 5.800146818161011
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    },
+    {
+      "block_ids": [
+        "b_38_8"
+      ],
+      "hexes": [],
+      "id": "r2-north-sprinkler",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.1.area_m2",
+          "unit": "m²",
+          "value": 1141.6345017179813
+        },
+        "mapped_landslide_share": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.1.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mapped_wildfire_share": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.1.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 0
+        },
+        "mean_slope": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.1.values.slope.mean",
+          "unit": "°",
+          "value": 13.927898389601772
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    },
+    {
+      "block_ids": [
+        "b_38_8"
+      ],
+      "hexes": [],
+      "id": "r2-north-water_link",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.2.area_m2",
+          "unit": "m²",
+          "value": 2280.6854402248937
+        },
+        "mapped_landslide_share": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.2.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 0.8518518518518519
+        },
+        "mapped_wildfire_share": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.2.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 0
+        },
+        "mean_slope": {
+          "call_id": "34a22e53351a7686",
+          "source_path": "payload.sites.2.values.slope.mean",
+          "unit": "°",
+          "value": 17.081075795504958
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    },
+    {
+      "block_ids": [
+        "b_38_8"
+      ],
+      "hexes": [],
+      "id": "r2-north-slope_planting",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.0.area_m2",
+          "unit": "m²",
+          "value": 4264.662522822652
+        },
+        "mapped_landslide_share": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.0.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mapped_wildfire_share": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 0
+        },
+        "mean_slope": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.0.values.slope.mean",
+          "unit": "°",
+          "value": 30.553987622261047
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    },
+    {
+      "block_ids": [
+        "b_38_8"
+      ],
+      "hexes": [],
+      "id": "r2-north-rockfall_barrier",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.1.area_m2",
+          "unit": "m²",
+          "value": 322.5967099827485
+        },
+        "mapped_landslide_share": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.1.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mapped_wildfire_share": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.1.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 0
+        },
+        "mean_slope": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.1.values.slope.mean",
+          "unit": "°",
+          "value": 21.906287670135498
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    },
+    {
+      "block_ids": [
+        "b_38_12"
+      ],
+      "hexes": [],
+      "id": "r2-south-cistern",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.2.area_m2",
+          "unit": "m²",
+          "value": 431.7322339382954
+        },
+        "mapped_landslide_share": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.2.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 0
+        },
+        "mapped_wildfire_share": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.2.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mean_slope": {
+          "call_id": "0c6184ee3d788cbc",
+          "source_path": "payload.sites.2.values.slope.mean",
+          "unit": "°",
+          "value": 10.165001630783081
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    },
+    {
+      "block_ids": [
+        "b_38_12"
+      ],
+      "hexes": [],
+      "id": "r2-south-sprinkler",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.0.area_m2",
+          "unit": "m²",
+          "value": 1324.631873084306
+        },
+        "mapped_landslide_share": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.0.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mapped_wildfire_share": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mean_slope": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.0.values.slope.mean",
+          "unit": "°",
+          "value": 21.9883052630732
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    },
+    {
+      "block_ids": [
+        "b_38_12"
+      ],
+      "hexes": [],
+      "id": "r2-south-water_link",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.1.area_m2",
+          "unit": "m²",
+          "value": 8752.561438161923
+        },
+        "mapped_landslide_share": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.1.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 0.9223300970873787
+        },
+        "mapped_wildfire_share": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.1.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mean_slope": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.1.values.slope.mean",
+          "unit": "°",
+          "value": 16.62754102182591
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    },
+    {
+      "block_ids": [
+        "b_38_12"
+      ],
+      "hexes": [],
+      "id": "r2-south-slope_planting",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.2.area_m2",
+          "unit": "m²",
+          "value": 4262.977624791565
+        },
+        "mapped_landslide_share": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.2.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mapped_wildfire_share": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.2.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mean_slope": {
+          "call_id": "8c36ed58c5d274f8",
+          "source_path": "payload.sites.2.values.slope.mean",
+          "unit": "°",
+          "value": 22.159166157245636
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    },
+    {
+      "block_ids": [
+        "b_38_12"
+      ],
+      "hexes": [],
+      "id": "r2-south-rockfall_barrier",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {
+        "mapped_concept_area": {
+          "call_id": "97f8eeca38037ff3",
+          "source_path": "payload.sites.0.area_m2",
+          "unit": "m²",
+          "value": 171.89456835930832
+        },
+        "mapped_landslide_share": {
+          "call_id": "97f8eeca38037ff3",
+          "source_path": "payload.sites.0.exposure.landslide.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mapped_wildfire_share": {
+          "call_id": "97f8eeca38037ff3",
+          "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+          "unit": "fraction",
+          "value": 1
+        },
+        "mean_slope": {
+          "call_id": "97f8eeca38037ff3",
+          "source_path": "payload.sites.0.values.slope.mean",
+          "unit": "°",
+          "value": 8.156525373458862
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Toolkit screening at the proposed location. These site readings describe terrain and exposure."
+    }
+  ]
+}

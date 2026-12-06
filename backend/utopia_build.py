@@ -47,7 +47,7 @@ def build_variant(folder,features,baseline_dir=None,terrain_path=None):
             angle=number*2.399963
             m=translate(original,11*math.sqrt(number)*math.cos(angle),11*math.sqrt(number)*math.sin(angle))
         seen.append(m)
-        markers.append(feature(ident,lonlat(m),{'intervention_id':ident,'round':props['round'],'effect_class':kind,'scored':props['scored'],'title':props.get('type',kind),'icon':kind}))
+        markers.append(feature(ident,lonlat(m),{'intervention_id':ident,'round':props['round'],'effect_class':kind,'scored':props['scored'],'title':props.get('type',kind),'icon':props.get('design_kind',kind)}))
         if kind=='house':
             tags=props.get('zone_shares') or {}
             for i,slab in enumerate(slabs(g,props['built_m2'])):

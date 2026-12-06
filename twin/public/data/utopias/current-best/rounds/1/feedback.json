@@ -1,0 +1,27 @@
+{
+  "based_on_round": 0,
+  "findings": [
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "clearance_areas",
+      "issue": "wildfire",
+      "kind": "hotspot",
+      "metrics": {},
+      "place_names": [],
+      "source": "toolkit",
+      "text": "The mapped source areas were measured for all seven worst-case layers. The design first clears the screened flood pockets and then selects co-exposed wildfire and landslide sites."
+    },
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "screened_housing",
+      "issue": "wildfire",
+      "kind": "safe_land",
+      "metrics": {},
+      "place_names": [],
+      "source": "toolkit",
+      "text": "The receiving polygons lie inside the editable mainland. Each has a zero zone share for the locally avoidable hazards."
+    }
+  ]
+}

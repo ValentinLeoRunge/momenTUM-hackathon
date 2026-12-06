@@ -1,0 +1,27 @@
+{
+  "based_on_round": 2,
+  "findings": [
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "paired_relocation",
+      "issue": "wildfire",
+      "kind": "hotspot",
+      "metrics": {},
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Exact source and receiving geometries were measured with all seven fixed hazard layers."
+    },
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "resilience_network",
+      "issue": null,
+      "kind": "siting",
+      "metrics": {},
+      "place_names": [],
+      "source": "toolkit",
+      "text": "The design layers depict the proposed city in operation. Engineering, capacity and failure scenarios are design inputs."
+    }
+  ]
+}

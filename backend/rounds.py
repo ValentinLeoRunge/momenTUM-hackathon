@@ -67,7 +67,7 @@ def site_factor_paths(measurement):
 
 def score_feature(f):
     p=properties(f)
-    keys=["type","effect_class","scored","round","intervention_id"]
+    keys=["type","effect_class","scored","round","intervention_id","design_kind"]
     if p["effect_class"]=="house":keys+=["residents","built_m2"]
     return dict(f,properties={k:p[k] for k in keys if k in p})
 

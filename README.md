@@ -49,6 +49,8 @@ A failed lock goes back to the planner for repair. A rejected round is never ren
 
 **An honest result.** The saved demo is four accepted rounds: two for safety, two for quality of living. It moves 5,357 residents out of the wildfire and landslide zones into screened housing, which cuts both exposures by exactly that number. It then turns the cleared slopes into about 28 ha of parks and sites a 6.7 ha solar field on above-average sun. River-flood exposure rises by about 878 residents and stays below the counting threshold. Shaking is regional, so moving people within the city cannot change it, and the demo says so. → [Demo run](docs/qa/demo_run.md) · [Independent receipt re-runs](docs/qa/rerun_utopia.md) · [Site rules](docs/qa/site_rules.md) · [Decisions](docs/decisions.md)
 
+**Valparaíso 2100 — Current best.** The latest saved design rehouses about 44,037 residents and combines terraced housing with landscaped refuges, cableway stations, and convertible clean-air bays. Use **Show clean-air mode** in the atlas to see the inland bays enclosed. The exposure ledger measures the relocation. Refuge access and performance are shown as design targets. [Current design and evidence](docs/current-best.md)
+
 ### Where things live
 
 | Part | Location |
@@ -58,6 +60,7 @@ A failed lock goes back to the planner for repair. A rejected round is never ren
 | City boundary | [official](twin/public/data/baseline/boundary.geojson) · [rendered mainland extent](twin/public/data/baseline/extent.geojson) |
 | Tool-call log and receipts | [`log/calls.jsonl`](log/calls.jsonl) · [raw PangeAI responses](data/README.md) · [baseline numbers](twin/public/data/baseline/numbers.json) |
 | Saved demo utopia | [`twin/public/data/utopias/demo/`](twin/public/data/utopias/demo/) · [the requests that built it](demo/requests.yaml) |
+| Latest saved city | [`twin/public/data/utopias/current-best/`](twin/public/data/utopias/current-best/) · [Round 4 design and evidence](docs/current-best.md) |
 | Data layers, terms and caveats | [`docs/layers.md`](docs/layers.md) |
 | Build plans and progress | [`BUILD.md`](BUILD.md) · [`UTOPIA_CHAT_BUILD.md`](UTOPIA_CHAT_BUILD.md) · [`docs/PROGRESS.md`](docs/PROGRESS.md) |
 | Film storyboard | [`presentation/STORYBOARD.md`](presentation/STORYBOARD.md) |
@@ -74,7 +77,7 @@ All web data are committed, so the twin runs on its own:
 cd twin && npm ci && npm run dev     # open the printed URL, usually http://localhost:5173
 ```
 
-Without a backend, the twin replays the saved `demo` utopia. Drag to pan, right-drag to tilt, scroll to zoom, and press 1–4 (or use the bar above the map) to fly to the bookmarked hotspots. Hazard switches are in the left panel. Flip **Original / Utopia** in the header, click a change marker for its reasoning and evidence, or a building for its height and hazard zones. The ⓘ next to every number names its receipt.
+Without a backend, the twin opens **Valparaíso 2100 — Current best**. The original demo is available in the city picker. Drag to pan, right-drag to tilt, scroll to zoom, and press 1–4 (or use the bar above the map) to fly to the bookmarked hotspots. Hazard switches are in the left panel. Flip **Original / Utopia** in the header, click a change marker for its reasoning and evidence, or a building for its height and hazard zones. The ⓘ next to sourced numbers shows their evidence.
 
 ### Redesign the city by chat
 

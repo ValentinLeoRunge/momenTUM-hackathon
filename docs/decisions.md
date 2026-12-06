@@ -77,3 +77,11 @@ The saved `demo` is the default in static replay. The repository published workf
 - **Height-scaled capacity.** Screened density reflects today's fabric at a 12 m reference height. A house holds `capacity × height_m / 12`, at most five times. Its footprint per resident shrinks by the same factor. This is a design input, not a toolkit measurement.
 - **Plain replies.** Word limits are enforced locally: headline 12, explanation 75, limits 40, name 8, rationale 40. A longer reply goes back to the planner for repair.
 - **Removed buildings.** `removed.geojson` lists baseline footprints whose centroids fall inside a clearance. The map draws them as red ghosts.
+
+## Current best · Round 3
+
+Scored clearances and housing use the detailed mainland envelope. Unscored public infrastructure can extend into the rest of the official commune for the waterfront design. Replay reveals regional satellite context outside the terrain crop for this design. The Original view restores its original crop.
+
+The proposed terrace connections tie into distinct segments from the atlas road export. The map stores design corridors, their tie-in road identifiers, and their proposed centerline lengths. Travel time, grades, and end-to-end route independence are still open. The receiving allocations follow the fixed hazard observations and pair source and housing polygons by distance. Their reported distance is straight-line.
+
+The coastal routes use the 2025 SENAPRED Puerto and Almendral maps as references for the evacuation system. The route lines in the twin are new design alignments. Beach anchors come from the Chilean Subsecretaría para las Fuerzas Armadas coast study. The harbor wave installation stays at the Molo de Abrigo. [SENAPRED evacuation map](https://bibliogrd.senapred.gob.cl/handle/1671/9094) · [Coastal study and beach locations](https://www.ssffaa.gob.cl/media/Informe-V04-CCCostas-Playas.pdf#page=24)

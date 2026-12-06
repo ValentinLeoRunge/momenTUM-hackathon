@@ -1,0 +1,1 @@
+{"call_id": "5392ffe86769ca29", "caveats": [], "data_version": "2026-12-02b", "files": [], "ok": true, "payload": {"area_km2": 10.181500126115116, "feature_count": 217, "ref": "908a9e523c0fc632"}, "pending": [], "retry_after_s": null, "sources": [], "summary": "Saved 217 features (10.2 km2 of polygon), centred 33.11 S, 71.62 W"}

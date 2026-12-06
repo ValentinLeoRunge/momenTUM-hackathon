@@ -1,0 +1,17 @@
+{
+  "based_on_round": 3,
+  "findings": [
+    {
+      "analysis_id": "e8d8b3e3-ced7-4d0d-8775-22a9feddca74",
+      "block_ids": [],
+      "hexes": [],
+      "id": "transit_refuge",
+      "issue": null,
+      "kind": "design_review",
+      "metrics": {},
+      "place_names": [],
+      "source": "analyst",
+      "text": "PangeAI review of station conversion, universal access and shared refuge design."
+    }
+  ]
+}

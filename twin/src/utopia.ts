@@ -63,8 +63,22 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
       button.onclick=()=>{setWorld('utopia');maps.select(id,round,true)}
       card.append(button)
     }
-    card.append(el('div',changeIcon(meta.effect_class)+' '+(labels[meta.effect_class]||meta.effect_class)+' · '+(labels[meta.idea_source]||plain(meta.idea_source??'planner')),'change-kind'))
+    card.append(el('div',changeIcon(meta.design_kind??meta.effect_class)+' '+(meta.design_kind?'Utopia design':(labels[meta.effect_class]||meta.effect_class)+' · '+(labels[meta.idea_source]||plain(meta.idea_source??'planner'))),'change-kind'))
     const why=el('p');why.append(richText(meta.rationale,num,h.round.ledger,h.findings));card.append(why)
+    if(meta.design_steps?.length){
+      const sequence=el('details',undefined,'protection-steps')
+      sequence.open=inPopup
+      const list=el('ol')
+      for(const step of meta.design_steps)list.append(el('li',step))
+      sequence.append(el('summary','How it works'),list)
+      card.append(sequence)
+    }
+    const refuge=meta.design_inputs?.primary_refuge
+    if(refuge){
+      const link=el('button','Show shared refuge','text-button')
+      link.type='button';link.onclick=()=>{setWorld('utopia');maps.select(refuge,round,true)}
+      card.append(link)
+    }
     const people=(v:unknown)=>typeof v==='number'?whole.format(v):null
     const moved=people((meta as Record<string,unknown>).grid_residents)
     if(meta.effect_class==='house'&&people(meta.residents))card.append(el('p','Homes for '+people(meta.residents)+' people'+(meta.height_m?' · '+meta.height_m+' m tall':''),'change-fact'))
@@ -83,6 +97,9 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
       answer.append(d)
     }
     more.append(answer)
+    const refugeTime=meta.design_inputs?.accessible_refuge_minutes_target
+    if(typeof refugeTime==='number')more.append(row('Step-free refuge access · design target',
+      sourceValue(id+'.refuge_access',refugeTime,'min','design_input','Design input · time to protected space including ascent and queues')))
     if(meta.effect_class==='none'){
       more.append(el('p','Design measure: not modelled by PangeAI, no effect on counts','unscored-badge'))
     }else{
@@ -146,7 +163,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
       const rec=h.round,req=rec.request
       const round=el('section',undefined,'chat-round');round.dataset.round=String(rec.round)
       round.append(el('small','You · Round '+rec.round+' · '+(req.goal==='safety'?'Safety':'Quality of living')),el('h3',req.text||plain(req.issue||'City request')))
-      round.append(el('small','Planner · AI-written'))
+      round.append(el('small',h.reason.author??'Planner · AI-written'))
       const headline=el('h4');headline.append(richText(h.reason.reply.headline,numbers,rec.ledger,h.findings));round.append(headline)
       const effects=impact(rec.ledger)
       const list=el('ul',undefined,'impact')
@@ -374,7 +391,10 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
   try{
     await catalogue()
     if(live)await refresh()
-    else if(saved.length)await loadUtopia((saved.find(v=>v.slug==='demo')||saved[0]).slug)
+    else if(saved.length){
+      const preferred=saved.find(v=>v.slug==='current-best')??saved.find(v=>v.slug==='demo')??saved[0]
+      await loadUtopia(preferred.slug)
+    }
   }catch(e){status('City data unavailable · '+reason(e),true)}
   buttons()
   return {get world(){return world},get utopia(){return city},get plannerLive(){return live},setWorld,loadUtopia,openMarker:maps.select,toggleChat,...(live?{send,undo,saveUtopia}:{})}

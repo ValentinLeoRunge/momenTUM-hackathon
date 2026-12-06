@@ -2,17 +2,19 @@ import {expect,test} from '@playwright/test'
 import {existsSync,readFileSync} from 'node:fs'
 import {load} from './common'
 
-const demo=new URL('../public/data/utopias/demo/',import.meta.url)
+const preferred=new URL('../public/data/utopias/current-best/',import.meta.url)
+const published=existsSync(new URL('meta.json',preferred))?preferred:
+  new URL('../public/data/utopias/demo/',import.meta.url)
 
-test('the real static demo opens by default with its saved state and audited counts',async({page})=>{
-  test.skip(!existsSync(new URL('meta.json',demo)),'The real demo has not been published')
-  const read=(file:string)=>JSON.parse(readFileSync(new URL(file,demo),'utf8'))
+test('the preferred published utopia opens with its saved state and audited counts',async({page})=>{
+  test.skip(!existsSync(new URL('meta.json',published)),'No real utopia has been published')
+  const read=(file:string)=>JSON.parse(readFileSync(new URL(file,published),'utf8'))
   const meta=read('meta.json')
   const ledger=read('ledger.json')
   const state=read('state.json')
   const errors=await load(page,'default')
   await expect(page.locator('#chat-mode')).toHaveText('Replay')
-  await expect(page.locator('#city-picker')).toHaveValue('demo')
+  await expect(page.locator('#city-picker')).toHaveValue(meta.slug)
   await expect(page.locator('#utopia')).toHaveAttribute('aria-pressed','true')
   await expect(page.locator('.change-pin')).toHaveCount(state.rounds[state.head-1].feature_count)
   await page.getByRole('switch',{name:'Wildfire',exact:true}).click()
@@ -21,6 +23,51 @@ test('the real static demo opens by default with its saved state and audited cou
   await page.locator('#chat-open').click()
   await expect(page.locator('.chat-round')).toHaveCount(meta.rounds)
   await expect(page.locator('.chat-round').last()).toContainText(meta.head_state_ref)
+  const markers=read('markers.geojson')
+  const cistern=markers.features.find((f:{properties:{icon:string}})=>f.properties.icon==='cistern')
+  if(cistern){
+    await expect(page.locator('.change-pin[data-protection="cistern"]')).toHaveCount(2)
+    await page.evaluate(id=>(window as any).__twin.openMarker(id),cistern.properties.intervention_id)
+    const popup=page.locator('.change-popup')
+    await expect(popup.getByRole('heading',{name:'Buried fire-water cistern'})).toBeVisible()
+    await expect(popup.locator('.protection-steps')).toContainText('Backup-powered district pump')
+    await expect(popup.locator('.unscored-badge')).toContainText('no effect on counts')
+  }
+  const promenade=markers.features.find((f:{properties:{icon:string}})=>f.properties.icon==='living_coast')
+  if(promenade){
+    await expect(page.locator('.change-pin[data-protection="access"]')).toHaveCount(38)
+    await expect(page.locator('.change-pin[data-protection="tsunami"]')).toHaveCount(9)
+    await page.evaluate(id=>(window as any).__twin.openMarker(id),promenade.properties.intervention_id)
+    const popup=page.locator('.change-popup')
+    await expect(popup.getByRole('heading',{name:promenade.properties.title})).toBeVisible()
+    await expect(popup.locator('.protection-steps')).toContainText('Keep dunes landward of beach access')
+    const cropOpacity=()=>page.evaluate(()=>(window as any).__twin.map.getPaintProperty('crop-mask','fill-opacity'))
+    await expect.poll(cropOpacity).toBeLessThan(1)
+    await page.locator('#original').click()
+    await expect.poll(cropOpacity).toBe(1)
+  }
+  const interchange=markers.features.find((f:{properties:{icon:string}})=>f.properties.icon==='convertible_interchange')
+  if(interchange){
+    await page.locator('#utopia').click()
+    await expect(page.locator('.change-pin[data-protection="feeder_stop"]')).toHaveCount(19)
+    await expect(page.locator('.change-pin[data-protection="convertible_interchange"]')).toHaveCount(4)
+    await expect(page.locator('.change-pin[data-protection="waterfront_interchange"]')).toHaveCount(4)
+    const mode=page.getByRole('button',{name:'Show clean-air mode'})
+    await expect(mode).toBeVisible()
+    const glazingFilter=()=>page.evaluate(()=>(window as any).__twin.map.getFilter('civic-glazing'))
+    await expect.poll(glazingFilter).toContainEqual(['in',['get','mode'],['literal',['always','daily']]])
+    await mode.click()
+    await expect(page.getByRole('button',{name:'Show everyday mode'})).toHaveAttribute('aria-pressed','true')
+    await expect.poll(glazingFilter).toContainEqual(['in',['get','mode'],['literal',['always','shelter']]])
+    const stop=markers.features.find((f:{properties:{icon:string}})=>f.properties.icon==='feeder_stop')
+    await page.evaluate(id=>(window as any).__twin.openMarker(id),stop.properties.intervention_id)
+    const popup=page.locator('.change-popup')
+    await expect(popup.locator('.protection-steps')).toContainText('recycling bin in each direction')
+    await popup.getByRole('button',{name:'Show shared refuge'}).click()
+    await expect(popup.getByRole('heading')).toContainText('interchange and clean-air bay')
+    await page.locator('#original').click()
+    await expect(page.locator('.refuge-toggle')).toBeHidden()
+  }
   // A hosted replay hides the composer; a local page keeps it visible but disabled until a backend starts.
   const local=await page.evaluate(()=>['localhost','127.0.0.1','[::1]'].includes(location.hostname))
   if(local)await expect(page.locator('#send')).toBeDisabled()

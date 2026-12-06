@@ -9,7 +9,7 @@ export const BACKDROP='#1b2b32'
 export const HAZARD_BUILDING='#D7191C'
 /** Today's buildings in soft, height-graded warm white; new homes from accepted rounds in green. */
 export function neutralBuildings():ExpressionSpecification{
-  return ['case',['==',['get','h_src'],'design_input'],'#3DDC97',
+  return ['case',['==',['get','garden_terrace'],true],'#D9CBB0',['==',['get','h_src'],'design_input'],'#3DDC97',
     ['interpolate',['linear'],['to-number',['get','h'],6],3,'#efece6',12,'#e4e2dd',30,'#d6d8d9',60,'#c4cacd']]
 }
 

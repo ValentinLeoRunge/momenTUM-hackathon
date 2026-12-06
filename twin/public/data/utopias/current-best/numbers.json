@@ -1,0 +1,1706 @@
+{
+  "site.r1-housing_0921d4250db6ff73.area": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 116860.77945649624
+  },
+  "site.r1-housing_0921d4250db6ff73.built_surface": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_0921d4250db6ff73.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.5.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.5425257336363806
+  },
+  "site.r1-housing_0921d4250db6ff73.population": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_0a7dd4d30468a544.area": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 116858.00875091553
+  },
+  "site.r1-housing_0a7dd4d30468a544.built_surface": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_0a7dd4d30468a544.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.6.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.49248208280536937
+  },
+  "site.r1-housing_0a7dd4d30468a544.population": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_0ba8e071c0141bf1.area": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.4.area_m2",
+    "unit": "m²",
+    "value": 116940.4735211134
+  },
+  "site.r1-housing_0ba8e071c0141bf1.built_surface": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.4.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_0ba8e071c0141bf1.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.4.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.741937429991803
+  },
+  "site.r1-housing_0ba8e071c0141bf1.population": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.4.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_0f4c35077cb80833.area": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 50126.04909944534
+  },
+  "site.r1-housing_0f4c35077cb80833.built_surface": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_0f4c35077cb80833.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.8.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.7006667069646864
+  },
+  "site.r1-housing_0f4c35077cb80833.population": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_36534859c5c59fab.area": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 116954.88813513517
+  },
+  "site.r1-housing_36534859c5c59fab.built_surface": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_36534859c5c59fab.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.1.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.575733952731275
+  },
+  "site.r1-housing_36534859c5c59fab.population": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_5d780adeb350846f.area": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 116855.1539106965
+  },
+  "site.r1-housing_5d780adeb350846f.built_surface": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_5d780adeb350846f.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.7.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.4831535351249798
+  },
+  "site.r1-housing_5d780adeb350846f.population": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_66265cc29f04018d.area": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 116959.245175004
+  },
+  "site.r1-housing_66265cc29f04018d.built_surface": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_66265cc29f04018d.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.3.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6367210805338516
+  },
+  "site.r1-housing_66265cc29f04018d.population": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_820286820abb1a1f.area": {
+    "call_id": "7f64ff233b29dceb",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 25062.773198127747
+  },
+  "site.r1-housing_820286820abb1a1f.built_surface": {
+    "call_id": "7f64ff233b29dceb",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_820286820abb1a1f.greenness": {
+    "call_id": "a8adab0f88b03715",
+    "source": "read_sites: payload.sites.0.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6559665922707293
+  },
+  "site.r1-housing_820286820abb1a1f.population": {
+    "call_id": "7f64ff233b29dceb",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_98e320f038b68d69.area": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 116955.89360630512
+  },
+  "site.r1-housing_98e320f038b68d69.built_surface": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_98e320f038b68d69.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.0.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.625136521306384
+  },
+  "site.r1-housing_98e320f038b68d69.population": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_e5f5aaab6d72ba05.area": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.4.area_m2",
+    "unit": "m²",
+    "value": 50122.36232429743
+  },
+  "site.r1-housing_e5f5aaab6d72ba05.built_surface": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.4.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_e5f5aaab6d72ba05.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.9.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6132414593475455
+  },
+  "site.r1-housing_e5f5aaab6d72ba05.population": {
+    "call_id": "ba2d6266903eeb56",
+    "source": "read_sites: payload.sites.4.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_fb437199361ba03f.area": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 116958.57488465309
+  },
+  "site.r1-housing_fb437199361ba03f.built_surface": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_fb437199361ba03f.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.9.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6393394360977103
+  },
+  "site.r1-housing_fb437199361ba03f.population": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-housing_fc0c0323650f3e49.area": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 116960.16681587696
+  },
+  "site.r1-housing_fc0c0323650f3e49.built_surface": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r1-housing_fc0c0323650f3e49.greenness": {
+    "call_id": "e1698e9a84dfdfb5",
+    "source": "read_sites: payload.sites.2.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6181428645428877
+  },
+  "site.r1-housing_fc0c0323650f3e49.population": {
+    "call_id": "fe802703c2129573",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r1-twin_flood_b_0_16.area": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 34235.71597269422
+  },
+  "site.r1-twin_flood_b_0_16.built_surface": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 152.16488754050658
+  },
+  "site.r1-twin_flood_b_0_16.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.5.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.39247562122956464
+  },
+  "site.r1-twin_flood_b_0_16.population": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 0.8192571574859437
+  },
+  "site.r1-twin_flood_b_16_16.area": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 271612.31241898023
+  },
+  "site.r1-twin_flood_b_16_16.built_surface": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 18260.630378406462
+  },
+  "site.r1-twin_flood_b_16_16.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.4.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.3416989864508053
+  },
+  "site.r1-twin_flood_b_16_16.population": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 176.83189596448153
+  },
+  "site.r1-twin_flood_b_24_12.area": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 16713.038347125053
+  },
+  "site.r1-twin_flood_b_24_12.built_surface": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 932.6214949619642
+  },
+  "site.r1-twin_flood_b_24_12.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.3.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.656550019979477
+  },
+  "site.r1-twin_flood_b_24_12.population": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 5.008688445207955
+  },
+  "site.r1-twin_flood_b_32_24.area": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 50105.14043744555
+  },
+  "site.r1-twin_flood_b_32_24.built_surface": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 501.5838735053053
+  },
+  "site.r1-twin_flood_b_32_24.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.6.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6995998744453346
+  },
+  "site.r1-twin_flood_b_32_24.population": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 2.6959940950358026
+  },
+  "site.r1-twin_flood_b_32_32.area": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 16697.11137533188
+  },
+  "site.r1-twin_flood_b_32_32.built_surface": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 73.6666499665008
+  },
+  "site.r1-twin_flood_b_32_32.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.7.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.34197499603033066
+  },
+  "site.r1-twin_flood_b_32_32.population": {
+    "call_id": "bc3650109d75a2c3",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 0.3955591895187483
+  },
+  "site.r1-twin_flood_b_36_4.area": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 62307.929232483264
+  },
+  "site.r1-twin_flood_b_36_4.built_surface": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 11584.278597972552
+  },
+  "site.r1-twin_flood_b_36_4.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.0.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.22179733042432112
+  },
+  "site.r1-twin_flood_b_36_4.population": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 197.0972856563548
+  },
+  "site.r1-twin_flood_b_38_4.area": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 38654.92877209325
+  },
+  "site.r1-twin_flood_b_38_4.built_surface": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 2693.36045262045
+  },
+  "site.r1-twin_flood_b_38_4.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.2.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.18016050672138245
+  },
+  "site.r1-twin_flood_b_38_4.population": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 38.566354296332236
+  },
+  "site.r1-twin_flood_b_40_28.area": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 50103.61348348183
+  },
+  "site.r1-twin_flood_b_40_28.built_surface": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 3626.4911520728037
+  },
+  "site.r1-twin_flood_b_40_28.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.1.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.49998231434298585
+  },
+  "site.r1-twin_flood_b_40_28.population": {
+    "call_id": "9fadad87995531ec",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 35.098791387476446
+  },
+  "site.r1-twin_flood_b_44_16.area": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 16709.353309750557
+  },
+  "site.r1-twin_flood_b_44_16.built_surface": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 739.7302078569955
+  },
+  "site.r1-twin_flood_b_44_16.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.8.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.5516999959945679
+  },
+  "site.r1-twin_flood_b_44_16.population": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 3.9729424109052345
+  },
+  "site.r1-twin_hotspot_b_28_10.area": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 31987.053512930874
+  },
+  "site.r1-twin_hotspot_b_28_10.built_surface": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 1299.2926714056093
+  },
+  "site.r1-twin_hotspot_b_28_10.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.0.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.46712792980906387
+  },
+  "site.r1-twin_hotspot_b_28_10.population": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 21.849772780615726
+  },
+  "site.r1-twin_hotspot_b_33_11.area": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 208951.16033029556
+  },
+  "site.r1-twin_hotspot_b_33_11.built_surface": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 76640.77515078381
+  },
+  "site.r1-twin_hotspot_b_33_11.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.5.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.26787461844307126
+  },
+  "site.r1-twin_hotspot_b_33_11.population": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 2417.036850903443
+  },
+  "site.r1-twin_hotspot_b_33_9.area": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 208972.08054614067
+  },
+  "site.r1-twin_hotspot_b_33_9.built_surface": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 83973.25030746715
+  },
+  "site.r1-twin_hotspot_b_33_9.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.6.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.20563549353149171
+  },
+  "site.r1-twin_hotspot_b_33_9.population": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 2416.360259828124
+  },
+  "site.r1-twin_hotspot_b_34_10.area": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 208961.62108278275
+  },
+  "site.r1-twin_hotspot_b_34_10.built_surface": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 60579.262199358614
+  },
+  "site.r1-twin_hotspot_b_34_10.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.2.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.2714487751841922
+  },
+  "site.r1-twin_hotspot_b_34_10.population": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 2758.5854215532686
+  },
+  "site.r1-twin_hotspot_b_34_9.area": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 208972.08054590225
+  },
+  "site.r1-twin_hotspot_b_34_9.built_surface": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 82855.17364503752
+  },
+  "site.r1-twin_hotspot_b_34_9.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.4.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.18405142504661148
+  },
+  "site.r1-twin_hotspot_b_34_9.population": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 2511.4985576140466
+  },
+  "site.r1-twin_hotspot_b_36_11.area": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 208951.16032981873
+  },
+  "site.r1-twin_hotspot_b_36_11.built_surface": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 68950.38017050113
+  },
+  "site.r1-twin_hotspot_b_36_11.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.8.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.3284527225633141
+  },
+  "site.r1-twin_hotspot_b_36_11.population": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 2089.871598574971
+  },
+  "site.r1-twin_hotspot_b_36_12.area": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 208940.69828629494
+  },
+  "site.r1-twin_hotspot_b_36_12.built_surface": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 66021.27652526379
+  },
+  "site.r1-twin_hotspot_b_36_12.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.7.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.3281970712501887
+  },
+  "site.r1-twin_hotspot_b_36_12.population": {
+    "call_id": "9fd29a4dff7fdbdb",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 2312.6656489731927
+  },
+  "site.r1-twin_hotspot_b_37_12.area": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 208940.69828629494
+  },
+  "site.r1-twin_hotspot_b_37_12.built_surface": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 76185.89780782683
+  },
+  "site.r1-twin_hotspot_b_37_12.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.3.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.3148839050449158
+  },
+  "site.r1-twin_hotspot_b_37_12.population": {
+    "call_id": "69260004b57ed323",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 2588.948861096364
+  },
+  "site.r1-twin_hotspot_b_38_10.area": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 835825.9351425171
+  },
+  "site.r1-twin_hotspot_b_38_10.built_surface": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 117053.5822382296
+  },
+  "site.r1-twin_hotspot_b_38_10.greenness": {
+    "call_id": "887388deaf5e5ae5",
+    "source": "read_sites: payload.sites.1.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.3971769504739043
+  },
+  "site.r1-twin_hotspot_b_38_10.population": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 3021.240420600712
+  },
+  "site.r1-twin_hotspot_b_40_10.area": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 835825.9351434708
+  },
+  "site.r1-twin_hotspot_b_40_10.built_surface": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 181571.3249946167
+  },
+  "site.r1-twin_hotspot_b_40_10.greenness": {
+    "call_id": "d91e131f9c1818f3",
+    "source": "read_sites: payload.sites.9.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.3285341285552766
+  },
+  "site.r1-twin_hotspot_b_40_10.population": {
+    "call_id": "36b52189f3d26b39",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 4797.242807315125
+  },
+  "site.r2-north-cistern.mapped_concept_area": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 431.7260647856165
+  },
+  "site.r2-north-cistern.mapped_landslide_share": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.0.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 0
+  },
+  "site.r2-north-cistern.mapped_wildfire_share": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.0.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 0
+  },
+  "site.r2-north-cistern.mean_slope": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.0.values.slope.mean",
+    "unit": "°",
+    "value": 5.800146818161011
+  },
+  "site.r2-north-rockfall_barrier.mapped_concept_area": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 322.5967099827485
+  },
+  "site.r2-north-rockfall_barrier.mapped_landslide_share": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.1.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-north-rockfall_barrier.mapped_wildfire_share": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.1.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 0
+  },
+  "site.r2-north-rockfall_barrier.mean_slope": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.1.values.slope.mean",
+    "unit": "°",
+    "value": 21.906287670135498
+  },
+  "site.r2-north-slope_planting.mapped_concept_area": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 4264.662522822652
+  },
+  "site.r2-north-slope_planting.mapped_landslide_share": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.0.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-north-slope_planting.mapped_wildfire_share": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.0.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 0
+  },
+  "site.r2-north-slope_planting.mean_slope": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.0.values.slope.mean",
+    "unit": "°",
+    "value": 30.553987622261047
+  },
+  "site.r2-north-sprinkler.mapped_concept_area": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 1141.6345017179813
+  },
+  "site.r2-north-sprinkler.mapped_landslide_share": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.1.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-north-sprinkler.mapped_wildfire_share": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.1.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 0
+  },
+  "site.r2-north-sprinkler.mean_slope": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.1.values.slope.mean",
+    "unit": "°",
+    "value": 13.927898389601772
+  },
+  "site.r2-north-water_link.mapped_concept_area": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 2280.6854402248937
+  },
+  "site.r2-north-water_link.mapped_landslide_share": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.2.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 0.8518518518518519
+  },
+  "site.r2-north-water_link.mapped_wildfire_share": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.2.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 0
+  },
+  "site.r2-north-water_link.mean_slope": {
+    "call_id": "34a22e53351a7686",
+    "source": "read_sites: payload.sites.2.values.slope.mean",
+    "unit": "°",
+    "value": 17.081075795504958
+  },
+  "site.r2-south-cistern.mapped_concept_area": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 431.7322339382954
+  },
+  "site.r2-south-cistern.mapped_landslide_share": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.2.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 0
+  },
+  "site.r2-south-cistern.mapped_wildfire_share": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.2.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-south-cistern.mean_slope": {
+    "call_id": "0c6184ee3d788cbc",
+    "source": "read_sites: payload.sites.2.values.slope.mean",
+    "unit": "°",
+    "value": 10.165001630783081
+  },
+  "site.r2-south-rockfall_barrier.mapped_concept_area": {
+    "call_id": "97f8eeca38037ff3",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 171.89456835930832
+  },
+  "site.r2-south-rockfall_barrier.mapped_landslide_share": {
+    "call_id": "97f8eeca38037ff3",
+    "source": "read_sites: payload.sites.0.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-south-rockfall_barrier.mapped_wildfire_share": {
+    "call_id": "97f8eeca38037ff3",
+    "source": "read_sites: payload.sites.0.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-south-rockfall_barrier.mean_slope": {
+    "call_id": "97f8eeca38037ff3",
+    "source": "read_sites: payload.sites.0.values.slope.mean",
+    "unit": "°",
+    "value": 8.156525373458862
+  },
+  "site.r2-south-slope_planting.mapped_concept_area": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 4262.977624791565
+  },
+  "site.r2-south-slope_planting.mapped_landslide_share": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.2.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-south-slope_planting.mapped_wildfire_share": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.2.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-south-slope_planting.mean_slope": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.2.values.slope.mean",
+    "unit": "°",
+    "value": 22.159166157245636
+  },
+  "site.r2-south-sprinkler.mapped_concept_area": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 1324.631873084306
+  },
+  "site.r2-south-sprinkler.mapped_landslide_share": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.0.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-south-sprinkler.mapped_wildfire_share": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.0.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-south-sprinkler.mean_slope": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.0.values.slope.mean",
+    "unit": "°",
+    "value": 21.9883052630732
+  },
+  "site.r2-south-water_link.mapped_concept_area": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 8752.561438161923
+  },
+  "site.r2-south-water_link.mapped_landslide_share": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.1.exposure.landslide.zone_share",
+    "unit": "fraction",
+    "value": 0.9223300970873787
+  },
+  "site.r2-south-water_link.mapped_wildfire_share": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.1.exposure.wildfire.zone_share",
+    "unit": "fraction",
+    "value": 1
+  },
+  "site.r2-south-water_link.mean_slope": {
+    "call_id": "8c36ed58c5d274f8",
+    "source": "read_sites: payload.sites.1.values.slope.mean",
+    "unit": "°",
+    "value": 16.62754102182591
+  },
+  "site.r3-extension-b_31_11.area": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 208951.16033029556
+  },
+  "site.r3-extension-b_31_11.built_surface": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 63347.04506972015
+  },
+  "site.r3-extension-b_31_11.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.4.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.3575267392514519
+  },
+  "site.r3-extension-b_31_11.population": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 1716.7318330560747
+  },
+  "site.r3-extension-b_32_10.area": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 208961.62108278275
+  },
+  "site.r3-extension-b_32_10.built_surface": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 53136.59854663199
+  },
+  "site.r3-extension-b_32_10.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.2.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.2934209491348357
+  },
+  "site.r3-extension-b_32_10.population": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 2053.6487236673456
+  },
+  "site.r3-extension-b_33_10.area": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 208961.62108397484
+  },
+  "site.r3-extension-b_33_10.built_surface": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 68768.72264192482
+  },
+  "site.r3-extension-b_33_10.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.0.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.2595261158966947
+  },
+  "site.r3-extension-b_33_10.population": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 2736.2147281032558
+  },
+  "site.r3-extension-b_35_10.area": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 208961.62108397484
+  },
+  "site.r3-extension-b_35_10.built_surface": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 51722.833815550606
+  },
+  "site.r3-extension-b_35_10.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.3.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.30850946445120614
+  },
+  "site.r3-extension-b_35_10.population": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 1917.4049847705894
+  },
+  "site.r3-extension-b_35_9.area": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 208972.08054614067
+  },
+  "site.r3-extension-b_35_9.built_surface": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 56445.24925658762
+  },
+  "site.r3-extension-b_35_9.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.7.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.1978293694383896
+  },
+  "site.r3-extension-b_35_9.population": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 1559.288302142584
+  },
+  "site.r3-extension-b_36_10.area": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 208961.62108278275
+  },
+  "site.r3-extension-b_36_10.built_surface": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 65675.29764463437
+  },
+  "site.r3-extension-b_36_10.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.1.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.2523377326775436
+  },
+  "site.r3-extension-b_36_10.population": {
+    "call_id": "75c74e171f3bccd8",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 2320.2967745044884
+  },
+  "site.r3-extension-b_36_9.area": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 208972.08054590225
+  },
+  "site.r3-extension-b_36_9.built_surface": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 34534.47499912974
+  },
+  "site.r3-extension-b_36_9.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.8.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.24192324532406556
+  },
+  "site.r3-extension-b_36_9.population": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 1143.422946417616
+  },
+  "site.r3-extension-b_37_10.area": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 208961.62108397484
+  },
+  "site.r3-extension-b_37_10.built_surface": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 31263.984113034126
+  },
+  "site.r3-extension-b_37_10.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.0.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.34421493686851407
+  },
+  "site.r3-extension-b_37_10.population": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 845.4428296755825
+  },
+  "site.r3-extension-b_37_11.area": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 208951.16033029556
+  },
+  "site.r3-extension-b_37_11.built_surface": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 58303.95250241049
+  },
+  "site.r3-extension-b_37_11.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.6.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.3170092298448163
+  },
+  "site.r3-extension-b_37_11.population": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 1600.3904079260442
+  },
+  "site.r3-extension-b_37_13.area": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 208930.23495268822
+  },
+  "site.r3-extension-b_37_13.built_surface": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 33397.16658255521
+  },
+  "site.r3-extension-b_37_13.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.9.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.3856162806539946
+  },
+  "site.r3-extension-b_37_13.population": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 1043.8856475868365
+  },
+  "site.r3-extension-b_38_14.area": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 835658.5217208862
+  },
+  "site.r3-extension-b_38_14.built_surface": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 130118.74124688297
+  },
+  "site.r3-extension-b_38_14.greenness": {
+    "call_id": "71f87a364a3f4673",
+    "source": "read_sites: payload.sites.5.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.4763207408580984
+  },
+  "site.r3-extension-b_38_14.population": {
+    "call_id": "ba58a5b9e9d7b30b",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 1704.5707141944192
+  },
+  "site.r3-housing_2de32a75b982e1c5.area": {
+    "call_id": "d1cf95eb0052b002",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 16693.809333205223
+  },
+  "site.r3-housing_2de32a75b982e1c5.built_surface": {
+    "call_id": "d1cf95eb0052b002",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_2de32a75b982e1c5.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.9.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.48189999908208847
+  },
+  "site.r3-housing_2de32a75b982e1c5.population": {
+    "call_id": "d1cf95eb0052b002",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_35036c89ab80052b.area": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 116918.50801628828
+  },
+  "site.r3-housing_35036c89ab80052b.built_surface": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_35036c89ab80052b.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.3.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.756013996575736
+  },
+  "site.r3-housing_35036c89ab80052b.population": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_5811733a9e92c06b.area": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 91819.64560979605
+  },
+  "site.r3-housing_5811733a9e92c06b.built_surface": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_5811733a9e92c06b.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.5.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.5982871415428469
+  },
+  "site.r3-housing_5811733a9e92c06b.population": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_59554b850ada97ce.area": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.4.area_m2",
+    "unit": "m²",
+    "value": 58460.46991056204
+  },
+  "site.r3-housing_59554b850ada97ce.built_surface": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.4.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_59554b850ada97ce.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.6.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.7362466354109566
+  },
+  "site.r3-housing_59554b850ada97ce.population": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.4.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_5a7dcdd9ffe5cb62.area": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 116823.73945188522
+  },
+  "site.r3-housing_5a7dcdd9ffe5cb62.built_surface": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_5a7dcdd9ffe5cb62.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.4.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.5734856737276045
+  },
+  "site.r3-housing_5a7dcdd9ffe5cb62.population": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_7334aa7ced25ee22.area": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 116948.26801776886
+  },
+  "site.r3-housing_7334aa7ced25ee22.built_surface": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_7334aa7ced25ee22.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.2.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.7073784545029029
+  },
+  "site.r3-housing_7334aa7ced25ee22.population": {
+    "call_id": "1f52724d90c42338",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_73e543a73a01ef07.area": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 58442.0151540041
+  },
+  "site.r3-housing_73e543a73a01ef07.built_surface": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_73e543a73a01ef07.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.7.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.726692929055804
+  },
+  "site.r3-housing_73e543a73a01ef07.population": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_74add9f21411700c.area": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 33414.964081168175
+  },
+  "site.r3-housing_74add9f21411700c.built_surface": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_74add9f21411700c.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.9.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6466002186637895
+  },
+  "site.r3-housing_74add9f21411700c.population": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_8af4109113ef7a88.area": {
+    "call_id": "d1cf95eb0052b002",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 16707.39824306965
+  },
+  "site.r3-housing_8af4109113ef7a88.built_surface": {
+    "call_id": "d1cf95eb0052b002",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_8af4109113ef7a88.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.7.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.632099986076355
+  },
+  "site.r3-housing_8af4109113ef7a88.population": {
+    "call_id": "d1cf95eb0052b002",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_8cbc6240c5b049c0.area": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 25035.086755156517
+  },
+  "site.r3-housing_8cbc6240c5b049c0.built_surface": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_8cbc6240c5b049c0.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.3.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.4894999861717224
+  },
+  "site.r3-housing_8cbc6240c5b049c0.population": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_987ce487702dc0a2.area": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.0.area_m2",
+    "unit": "m²",
+    "value": 25059.00218397379
+  },
+  "site.r3-housing_987ce487702dc0a2.built_surface": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.0.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_987ce487702dc0a2.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.2.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.7911666038560067
+  },
+  "site.r3-housing_987ce487702dc0a2.population": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.0.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_9a6f21b511aaf9c1.area": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.2.area_m2",
+    "unit": "m²",
+    "value": 25033.490407526493
+  },
+  "site.r3-housing_9a6f21b511aaf9c1.built_surface": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.2.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_9a6f21b511aaf9c1.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.4.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.5376667110985608
+  },
+  "site.r3-housing_9a6f21b511aaf9c1.population": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.2.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_a3f33dbc75c8045c.area": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.4.area_m2",
+    "unit": "m²",
+    "value": 16711.000628054142
+  },
+  "site.r3-housing_a3f33dbc75c8045c.built_surface": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.4.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_a3f33dbc75c8045c.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.6.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.7063000202178955
+  },
+  "site.r3-housing_a3f33dbc75c8045c.population": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.4.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_a953d47bccee5694.area": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.4.area_m2",
+    "unit": "m²",
+    "value": 25060.00792390108
+  },
+  "site.r3-housing_a953d47bccee5694.built_surface": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.4.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_a953d47bccee5694.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.1.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.5338335747415407
+  },
+  "site.r3-housing_a953d47bccee5694.population": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.4.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_c1f134b287138b28.area": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 41748.62374866009
+  },
+  "site.r3-housing_c1f134b287138b28.built_surface": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_c1f134b287138b28.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.8.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6900947360477765
+  },
+  "site.r3-housing_c1f134b287138b28.population": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_d1d789ee3ed0ad19.area": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 116976.08307629824
+  },
+  "site.r3-housing_d1d789ee3ed0ad19.built_surface": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_d1d789ee3ed0ad19.greenness": {
+    "call_id": "4f320546a5436847",
+    "source": "read_sites: payload.sites.1.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6903787496808028
+  },
+  "site.r3-housing_d1d789ee3ed0ad19.population": {
+    "call_id": "478eb6a4fb73e544",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_e162f93d336d4220.area": {
+    "call_id": "d1cf95eb0052b002",
+    "source": "read_sites: payload.sites.1.area_m2",
+    "unit": "m²",
+    "value": 16703.374721884727
+  },
+  "site.r3-housing_e162f93d336d4220.built_surface": {
+    "call_id": "d1cf95eb0052b002",
+    "source": "read_sites: payload.sites.1.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_e162f93d336d4220.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.8.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.760274976491928
+  },
+  "site.r3-housing_e162f93d336d4220.population": {
+    "call_id": "d1cf95eb0052b002",
+    "source": "read_sites: payload.sites.1.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_f7520b41ec6885ed.area": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 25064.448757648468
+  },
+  "site.r3-housing_f7520b41ec6885ed.built_surface": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_f7520b41ec6885ed.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.0.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.6695917767404961
+  },
+  "site.r3-housing_f7520b41ec6885ed.population": {
+    "call_id": "668d03faa963289b",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 0
+  },
+  "site.r3-housing_fb746c88d96f68e8.area": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.3.area_m2",
+    "unit": "m²",
+    "value": 16711.33563697338
+  },
+  "site.r3-housing_fb746c88d96f68e8.built_surface": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.3.values.built_surface.mean",
+    "unit": "m²",
+    "value": 0
+  },
+  "site.r3-housing_fb746c88d96f68e8.greenness": {
+    "call_id": "3a010f80995caa84",
+    "source": "read_sites: payload.sites.5.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.7171000422650159
+  },
+  "site.r3-housing_fb746c88d96f68e8.population": {
+    "call_id": "ed47379e107f8576",
+    "source": "read_sites: payload.sites.3.values.population.mean",
+    "unit": "people",
+    "value": 0
+  }
+}

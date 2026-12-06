@@ -1,0 +1,9 @@
+{
+  "constraints": {
+    "keep_historic_core": false,
+    "max_relocated_share": null
+  },
+  "goal": "safety",
+  "issue": "wildfire",
+  "text": "Rehouse residents from shared wildfire and landslide hotspots. Build the complete resilience network: affordable terraced housing, redundant access and utilities, neighborhood refuges, protected ravines, local fire-water and slope networks, seismic microgrids, and a welcoming coast."
+}

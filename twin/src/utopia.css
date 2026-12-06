@@ -64,6 +64,10 @@
 .change-cluster:hover{transform:scale(1.06);background:rgba(125,214,227,.95)}
 .change-pin sup{position:absolute;top:-6px;right:-6px;min-width:16px;height:16px;padding:2px 4px;border-radius:0;background:var(--text);color:#fff;font:700 10px/1.2 system-ui,sans-serif;border:1.5px solid #fff}
 .change-pin.unscored{border-style:dashed;background:#fff;color:var(--text)}
+.change-pin[data-protection]{border-color:var(--pin);color:#152f37}
+.protection-steps{margin:8px 0;font-size:13px}
+.protection-steps ol{margin:5px 0;padding-left:22px}
+.protection-steps li + li{margin-top:4px}
 .change-pin.selected,.change-pin:focus-visible{z-index:2;outline:3px solid #ffb020;outline-offset:3px}
 
 /* ---------- Popups ---------- */
@@ -98,3 +102,5 @@
 /* Markers stay round: they are map symbols, not UI. */
 .change-pin,.change-cluster{border-radius:50%}
 .change-pin sup{border-radius:8px}
+#views .refuge-toggle{color:var(--accent-ink);background:var(--accent-soft)}
+#views .refuge-toggle[aria-pressed="true"]{color:#23586c;background:#dbf0f5}

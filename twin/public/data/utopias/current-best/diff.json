@@ -1,0 +1,127 @@
+{
+  "city.residents_2025": {
+    "ledger_key": "city.residents_2025",
+    "original": 264392.56899586634,
+    "utopia": 264392.56899586634
+  },
+  "green_area": {
+    "ledger_key": "green_area",
+    "original": 0.0,
+    "utopia": 0.0
+  },
+  "hazard.flood_coast.counts": {
+    "ledger_key": "hazard.flood_coast.counts",
+    "original": 0,
+    "utopia": 0
+  },
+  "hazard.flood_coast.residents_in_zone": {
+    "ledger_key": "hazard.flood_coast.residents_in_zone",
+    "original": 294.2229743754888,
+    "utopia": 245.83364944006777
+  },
+  "hazard.flood_coast.share": {
+    "ledger_key": "hazard.flood_coast.share",
+    "original": 0.0011128261868059114,
+    "utopia": 0.0009298054418613833
+  },
+  "hazard.flood_river.counts": {
+    "ledger_key": "hazard.flood_river.counts",
+    "original": 0,
+    "utopia": 0
+  },
+  "hazard.flood_river.residents_in_zone": {
+    "ledger_key": "hazard.flood_river.residents_in_zone",
+    "original": 101.9727194913365,
+    "utopia": 26.063142028868057
+  },
+  "hazard.flood_river.share": {
+    "ledger_key": "hazard.flood_river.share",
+    "original": 0.00038568678340173323,
+    "utopia": 9.857743781473504e-05
+  },
+  "hazard.hot_days.counts": {
+    "ledger_key": "hazard.hot_days.counts",
+    "original": 0,
+    "utopia": 0
+  },
+  "hazard.hot_days.residents_in_zone": {
+    "ledger_key": "hazard.hot_days.residents_in_zone",
+    "original": 0.0,
+    "utopia": 0.0
+  },
+  "hazard.hot_days.share": {
+    "ledger_key": "hazard.hot_days.share",
+    "original": 0.0,
+    "utopia": 0.0
+  },
+  "hazard.landslide.counts": {
+    "ledger_key": "hazard.landslide.counts",
+    "original": 1,
+    "utopia": 1
+  },
+  "hazard.landslide.residents_in_zone": {
+    "ledger_key": "hazard.landslide.residents_in_zone",
+    "original": 140655.28811145513,
+    "utopia": 97137.05999684615
+  },
+  "hazard.landslide.share": {
+    "ledger_key": "hazard.landslide.share",
+    "original": 0.5319941049994269,
+    "utopia": 0.36739708822287226
+  },
+  "hazard.liquefaction.counts": {
+    "ledger_key": "hazard.liquefaction.counts",
+    "original": 0,
+    "utopia": 0
+  },
+  "hazard.liquefaction.residents_in_zone": {
+    "ledger_key": "hazard.liquefaction.residents_in_zone",
+    "original": 0.0,
+    "utopia": 0.0
+  },
+  "hazard.liquefaction.share": {
+    "ledger_key": "hazard.liquefaction.share",
+    "original": 0.0,
+    "utopia": 0.0
+  },
+  "hazard.quake_pga.counts": {
+    "ledger_key": "hazard.quake_pga.counts",
+    "original": 1,
+    "utopia": 1
+  },
+  "hazard.quake_pga.residents_in_zone": {
+    "ledger_key": "hazard.quake_pga.residents_in_zone",
+    "original": 264361.6268300306,
+    "utopia": 264361.6268300306
+  },
+  "hazard.quake_pga.share": {
+    "ledger_key": "hazard.quake_pga.share",
+    "original": 0.999882968852138,
+    "utopia": 0.999882968852138
+  },
+  "hazard.wildfire.counts": {
+    "ledger_key": "hazard.wildfire.counts",
+    "original": 1,
+    "utopia": 1
+  },
+  "hazard.wildfire.residents_in_zone": {
+    "ledger_key": "hazard.wildfire.residents_in_zone",
+    "original": 193466.7019095356,
+    "utopia": 149696.17393080334
+  },
+  "hazard.wildfire.share": {
+    "ledger_key": "hazard.wildfire.share",
+    "original": 0.7317403157142452,
+    "utopia": 0.5661890366258507
+  },
+  "population.placed": {
+    "ledger_key": "population.placed",
+    "original": 0.0,
+    "utopia": 44037.0848598875
+  },
+  "population.relocated": {
+    "ledger_key": "population.relocated",
+    "original": 0.0,
+    "utopia": 44037.084859887495
+  }
+}

@@ -1,5 +1,14 @@
 [
   {
+    "created_utc": "2026-12-06T11:16:35.975649+00:00",
+    "data_version": "2026-12-02b",
+    "head_state_ref": "2b4ecdd8522762fa",
+    "name": "Valparaíso 2100 — Current best",
+    "planner_model": "toolkit-screened",
+    "rounds": 4,
+    "slug": "current-best"
+  },
+  {
     "created_utc": "2026-12-06T06:39:49.107592+00:00",
     "data_version": "2026-12-02b",
     "head_state_ref": "368a6db92de5190c",

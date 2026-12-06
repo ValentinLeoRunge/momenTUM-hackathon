@@ -1,0 +1,9 @@
+{
+  "constraints": {
+    "keep_historic_core": false,
+    "max_relocated_share": null
+  },
+  "goal": "safety",
+  "issue": "wildfire",
+  "text": "Rehouse residents from shared wildfire and landslide hotspots and mapped flood pockets. Use the screened mid-rise housing package inside the editable mainland and keep every modeled hazard at or below the original city."
+}
