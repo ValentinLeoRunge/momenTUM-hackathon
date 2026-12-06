@@ -47,9 +47,9 @@ async function start(){
   function goTo(id:string){
     const v=views.find(v=>v.id===id)
     // The chat floats over the right of the map; frame everything in the part left visible.
-    const chat=document.body.classList.contains('chat-open')&&innerWidth>800?document.querySelector<HTMLElement>('#chat-panel')!.offsetWidth+28:0
+    const chat=document.body.classList.contains('chat-open')&&innerWidth>800?document.querySelector<HTMLElement>('#chat-panel')!.offsetWidth:0
     if(v){map.flyTo({center:v.center,zoom:v.zoom,pitch:64,bearing:-18,duration:700,offset:[-chat/2,0]})}
-    else if(id==='overview'){map.fitBounds(tile,{padding:{top:80,bottom:40,left:40,right:40+chat},pitch:50,bearing:0,duration:0})}
+    else if(id==='overview'){map.fitBounds(tile,{padding:{top:64,bottom:12,left:12,right:12+chat},pitch:42,bearing:0,duration:0})}
     else return
     atOverview=id==='overview'
     for(const [k,b] of viewButtons)b.classList.toggle('selected',k===id)
