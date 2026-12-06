@@ -7,7 +7,7 @@ from jsonschema import validate
 from .files import ROOT,BASE,load,write
 from .cache import batches, load_cache
 from .feedback import issue_catalog
-from .geoio import boundary,metric
+from .geoio import design_area,metric
 from .ledger import allocate,baseline,factor,grade_snapshot
 from .round_engine import plan_city_round
 from .utopia_build import build_variant
@@ -145,10 +145,12 @@ def assign_housing(features, measurements, req, previous):
     for f, placed in zip(houses, allocate(moved, weights, caps)):
         if placed <= 0:
             raise ValueError("Remove housing with no residents allocated")
-        if placed * ratio > metric(shape(f["geometry"])).area:
-            raise ValueError(f"{f['id']} has insufficient land for the allocated footprint")
         m = measurements[f["id"]]
-        properties(f).update(residents=placed, built_m2=placed * ratio,
+        # Taller housing needs a proportionally smaller footprint per resident.
+        footprint = placed * ratio / properties(f).get("floor_factor", 1)
+        if footprint > metric(shape(f["geometry"])).area:
+            raise ValueError(f"{f['id']} has insufficient land for the allocated footprint")
+        properties(f).update(residents=placed, built_m2=footprint,
                              zone_shares={h: v["share"]["value"] for h, v in m["hazards"].items() if v["share"]})
     return clear, houses, moved
 
@@ -343,7 +345,7 @@ async def run_round(store,client,req,stage,*,planner_mode="live",analyst=False,c
             cache=load_cache()
             blocks=load(ROOT/"data/derived/blocks.geojson")["features"]
             from .feedback import topic
-            candidates=suggest(used_features=existing,issue=topic(req));city=boundary();issues=issue_catalog()
+            candidates=suggest(used_features=existing,issue=topic(req));city=design_area();issues=issue_catalog()
         headlines=[]
         for r in state["rounds"][:state["head"]]:
             rd=store.draft/"rounds"/str(r["round"])/"reasoning.json"

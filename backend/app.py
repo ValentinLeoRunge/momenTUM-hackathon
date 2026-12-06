@@ -21,7 +21,8 @@ class Name(BaseModel):
 
 @app.get("/api/health")
 def health():
-    return dict(ok=True,pangeai_mode=settings.pangeai_mode,planner_mode=settings.planner_mode,analyst=settings.analyst)
+    return dict(ok=True,pangeai_mode=settings.pangeai_mode,planner_mode=settings.planner_mode,analyst=settings.analyst,
+                planner_problem=settings.planner_problem())
 
 @app.get("/api/issues")
 def issues():
@@ -31,6 +32,7 @@ def issues():
 async def create_round(request:dict):
     try:jsonschema.validate(request,SCHEMA)
     except jsonschema.ValidationError as exc:raise HTTPException(422,exc.message) from exc
+    if problem:=settings.planner_problem():raise HTTPException(503,problem)
     try:
         job_id=jobs.start(lambda stage:run_round(store,PangeAI(),request,stage,planner_mode=settings.planner_mode,analyst=settings.analyst))
     except RuntimeError as exc:raise HTTPException(409,str(exc)) from exc

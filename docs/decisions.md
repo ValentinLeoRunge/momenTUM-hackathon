@@ -69,3 +69,11 @@ The recorded solar attempt included polygons the toolkit scored outside the offi
 PangeAI refused analyst follow-ups because the earlier chat was waiting on an answer. The accepted rounds use toolkit feedback and planner reasoning. The receipt audit reproduced ten values from ten different receipts at data version `2026-12-02b`. A full final-state readback also matched all housing residents and feature IDs.
 
 The saved `demo` is the default in static replay. The repository published workflow artifacts in earlier runs, and the GitHub Pages endpoint and settings API both returned HTTP 404 with the available collaborator credential during C7 verification.
+
+## Round fixes (2026-12-06)
+
+- **Design area.** Every change is clipped to the official boundary within the rendered extent (`extent.geojson`), inset by about one centimetre. Earlier rounds could clear blocks the twin does not render, so the map showed no change. Feedback and the planner see only blocks with at least half their area inside.
+- **Housing near the city.** Housing candidates are empty land within 1 km of built-up cells (≥1,000 m² built per 100 m cell). They are ranked by distance, then slope. Sites may cover up to 12 ha, with up to 25 sites.
+- **Height-scaled capacity.** Screened density reflects today's fabric at a 12 m reference height. A house holds `capacity × height_m / 12`, at most five times. Its footprint per resident shrinks by the same factor. This is a design input, not a toolkit measurement.
+- **Plain replies.** Word limits are enforced locally: headline 12, explanation 75, limits 40, name 8, rationale 40. A longer reply goes back to the planner for repair.
+- **Removed buildings.** `removed.geojson` lists baseline footprints whose centroids fall inside a clearance. The map draws them as red ghosts.

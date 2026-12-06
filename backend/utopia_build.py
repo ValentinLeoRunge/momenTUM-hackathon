@@ -70,14 +70,19 @@ def build_variant(folder,features,baseline_dir=None,terrain_path=None):
         if pending:raise ValueError('No terrain measurement at housing site')
     existing=read(base/'buildings.geojson')['features']
     all_count=len(existing)
+    removed=[]
     if clears:
         centroids=shapely.centroid([shape(f['geometry']) for f in existing])
-        removed=shapely.covers(shapely.union_all(clears),centroids)
-        existing=[f for f,clear in zip(existing,removed) if not clear]
+        covered=shapely.covers(shapely.union_all(clears),centroids)
+        removed=[f for f,clear in zip(existing,covered) if clear]
+        existing=[f for f,clear in zip(existing,covered) if not clear]
+    for f in removed:f['properties'].update(src='removed',round=0,intervention_id=None)
     for f in existing:f['properties'].update(src='baseline',round=0,intervention_id=None)
     save(folder/'buildings.geojson',collection(existing+new))
     data=(folder/'buildings.geojson').read_bytes()
     (folder/'buildings.geojson.gz').write_bytes(gzip.compress(data,compresslevel=6,mtime=0))
+    # Ghost footprints let the map show where homes were taken down.
+    save(folder/'removed.geojson',collection(removed))
     save(folder/'interventions.geojson',collection(features))
     save(folder/'markers.geojson',collection(markers))
     return {'baseline':all_count,'cleared':all_count-len(existing),'new':len(new),'building_count':len(existing)+len(new),'markers':len(markers)}

@@ -10,6 +10,7 @@ matplotlib
 fastapi
 uvicorn[standard]
 httpx
+anthropic
 jsonschema
 mcp
 python-dotenv

@@ -3,7 +3,7 @@ import {controls,row,value,type Hazard,type Numbers} from './hazards'
 import './style.css'
 import {cityChat} from './utopia'
 import {readBuildings} from './utopia-data'
-import {baseStyle,basemap,setBasemap,neutralBuildings,type Basemap} from './basemap'
+import {baseStyle,neutralBuildings} from './basemap'
 
 const base=new URL(import.meta.env.BASE_URL,location.href).href+'data/baseline/'
 async function get<T>(file:string):Promise<T>{
@@ -16,16 +16,18 @@ type View={id:string;center:LngLatLike;label:string;zoom:number}
 type OverlayIndex=Parameters<typeof controls>[2]
 const loading=document.querySelector<HTMLElement>('#loading')!
 async function start(){
-  const [terrain,sat,n,hazards,index,views,licenses]=await Promise.all([
+  const [terrain,sat,n,hazards,index,views,licenses,crop]=await Promise.all([
     get<Terrain>('terrain/meta.json'),get<{coordinates:[[number,number],[number,number],[number,number],[number,number]];context:[[number,number],[number,number],[number,number],[number,number]]}>('satellite.json'),
-    get<Numbers>('numbers.json'),get<Hazard[]>('hazards.json'),get<OverlayIndex>('overlays/index.json'),get<View[]>('views.json'),get<string[]>('licences.json')
+    get<Numbers>('numbers.json'),get<Hazard[]>('hazards.json'),get<OverlayIndex>('overlays/index.json'),get<View[]>('views.json'),get<string[]>('licences.json'),get<GeoJSON.FeatureCollection>('crop.geojson')
   ])
   const residents=document.createElement('strong');residents.append(value(n,'city.residents_2025',0));document.querySelector('#population')!.append(residents,' residents')
   for(const [k,label] of [['city.green_land','Green land'],['info.solar_pvout_mean','Mean solar yield'],['info.wind_speed_100m_mean','Mean wind speed'],['info.greenness_mean','Mean greenness']]){
     if(n[k])document.querySelector('#indicators')!.append(row(label+' ('+n[k].unit+')',value(n,k)))
   }
-  const style=baseStyle({base,terrain,sat})
+  const style=baseStyle({crop,base,terrain,sat})
   const bounds=terrain.extent as LngLatBoundsLike
+  const tile=[sat.coordinates[3],sat.coordinates[1]] as LngLatBoundsLike
+  let atOverview=true
   const map=new maplibregl.Map({container:'map',style,bounds,fitBoundsOptions:{padding:45},maxPitch:80,maxZoom:18,minZoom:9,canvasContextAttributes:{antialias:true},attributionControl:false})
   map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right')
   const credit=document.querySelector<HTMLElement>('#credits div')!
@@ -36,21 +38,18 @@ async function start(){
   await loaded
   map.setTerrain({source:'dem',exaggeration:1.3})
   map.addSource('footprints',{type:'geojson',data:buildings,maxzoom:16,buffer:16,tolerance:.2})
-  map.addLayer({id:'buildings',type:'fill-extrusion',source:'footprints',minzoom:11,paint:{'fill-extrusion-height':['get','h'],'fill-extrusion-color':neutralBuildings(),'fill-extrusion-opacity':1,'fill-extrusion-vertical-gradient':true}})
-  setBasemap(map,basemap())
+  map.addLayer({id:'buildings',type:'fill-extrusion',source:'footprints',minzoom:11,paint:{'fill-extrusion-height':['get','h'],'fill-extrusion-color':neutralBuildings(),'fill-extrusion-opacity':.95,'fill-extrusion-vertical-gradient':true}})
   const controller=controls(map,hazards,index,n,base)
-  for(const b of document.querySelectorAll<HTMLButtonElement>('#basemap button')){
-    const mode=b.dataset.basemap as Basemap
-    b.setAttribute('aria-pressed',String(mode===basemap()));b.disabled=false
-    b.onclick=()=>{setBasemap(map,mode);controller.repaint();for(const o of document.querySelectorAll('#basemap button'))o.setAttribute('aria-pressed',String(o===b))}
-  }
   const viewButtons=new Map<string,HTMLButtonElement>()
   const overview=document.querySelector<HTMLButtonElement>('#overview')!
   function goTo(id:string){
     const v=views.find(v=>v.id===id)
-    if(v){map.flyTo({center:v.center,zoom:v.zoom,pitch:64,bearing:-18,duration:700})}
-    else if(id==='overview'){map.fitBounds(bounds,{padding:38,pitch:55,bearing:0,duration:0})}
+    // The chat floats over the right of the map; frame everything in the part left visible.
+    const chat=document.body.classList.contains('chat-open')&&innerWidth>800?document.querySelector<HTMLElement>('#chat-panel')!.offsetWidth+28:0
+    if(v){map.flyTo({center:v.center,zoom:v.zoom,pitch:64,bearing:-18,duration:700,offset:[-chat/2,0]})}
+    else if(id==='overview'){map.fitBounds(tile,{padding:{top:80,bottom:40,left:40,right:40+chat},pitch:50,bearing:0,duration:0})}
     else return
+    atOverview=id==='overview'
     for(const [k,b] of viewButtons)b.classList.toggle('selected',k===id)
   }
   overview.disabled=false;overview.onclick=()=>goTo('overview');viewButtons.set('overview',overview)
@@ -76,6 +75,10 @@ async function start(){
   const idle=new Promise<void>(resolve=>map.once('idle',()=>resolve()))
   const chat=await cityChat(map,buildings,n,controller.setLedger)
   Object.defineProperties(twin,Object.getOwnPropertyDescriptors(chat))
+  // The chat opens with the page and covers the right of the map: refit when it opens or closes at overview.
+  map.on('dragstart',()=>{atOverview=false})
+  document.addEventListener('chat-toggle',()=>{if(atOverview)goTo('overview')})
+  goTo('overview')
   await idle
   twin.ready=true;loading.hidden=true
 }
