@@ -21,6 +21,9 @@ test('the real static demo opens by default with its saved state and audited cou
   await page.locator('#chat-open').click()
   await expect(page.locator('.chat-round')).toHaveCount(meta.rounds)
   await expect(page.locator('.chat-round').last()).toContainText(meta.head_state_ref)
-  await expect(page.locator('#composer')).toBeHidden()
+  // A hosted replay hides the composer; a local page keeps it visible but disabled until a backend starts.
+  const local=await page.evaluate(()=>['localhost','127.0.0.1','[::1]'].includes(location.hostname))
+  if(local)await expect(page.locator('#send')).toBeDisabled()
+  else await expect(page.locator('#composer')).toBeHidden()
   expect(errors).toEqual([])
 })

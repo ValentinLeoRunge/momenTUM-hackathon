@@ -25,6 +25,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
   const history=$('chat-history'),panel=$('chat-panel'),picker=$<HTMLSelectElement>('city-picker'),message=$<HTMLTextAreaElement>('message')
   const replayCache=new Map<string,City>()
   const hint=el('p',undefined,'send-hint');$('composer').append(hint)
+  const reconnect=el('button','Reconnect','text-button');reconnect.type='button';reconnect.hidden=true;$('composer').append(reconnect)
   const qualityView=el('div');$('indicators').append(qualityView)
   const maps=mapChanges(map,buildings,changeCard,scrollCard)
   const related=(r:number)=>city?.history.find(h=>h.round.round===r)
@@ -191,13 +192,14 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     const lock=busy||browsing
     $('utopia').toggleAttribute('disabled',!city?.state.head)
     const send=$<HTMLButtonElement>('send')
-    const missing=!live?'The local backend is not reachable. Start it with “make backend”; this page reconnects on its own.':
+    const missing=!live?'The local backend is not reachable. Start it with “make backend”, then press Reconnect.':
       busy?'A round is running…':browsing?'Loading city…':!goal?'Choose Safety or Quality of living.':
       !(message.value.trim()||issue)?'Type what to change, or pick a topic above.':''
     send.disabled=!!missing
     message.disabled=!live
     hint.textContent=missing&&(live||!message.value)?missing:'Enter to send · Shift+Enter for a new line'
     hint.classList.toggle('error',!live)
+    reconnect.hidden=live
     for(const id of ['undo','save-utopia','reset-draft'])$(id).toggleAttribute('disabled',!live||lock||!city?.state.head)
     picker.disabled=lock
     for(const b of document.querySelectorAll<HTMLButtonElement>('[data-goal]'))b.setAttribute('aria-pressed',String(b.dataset.goal===goal))
@@ -356,15 +358,13 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     try{const h=await api<{planner_problem?:string|null}>('health');if(h.planner_problem)status('Planner not ready: '+h.planner_problem,true)}catch{/* Replay mode has no backend. */}
   }
   if(live)void checkPlanner()
-  // A backend started after the page loads switches the chat to live without a reload.
-  if(!live&&canConnect){
-    const retry=window.setInterval(async()=>{
-      if(!await liveMode())return
-      window.clearInterval(retry);live=true;showMode();void checkPlanner()
-      try{await catalogue();await refresh();status('Connected to the local backend.')}catch(e){status(reason(e),true)}
-      buttons()
-    },5000)
-  }
+  // A backend started after the page loads can be joined without a reload.
+  // Checking only on request keeps the console free of failed probes.
+  reconnect.onclick=()=>handle(async()=>{
+    if(!await liveMode()){status('Still no backend at /api. Start it with “make backend”.',true);return}
+    live=true;showMode();void checkPlanner()
+    await catalogue();await refresh();status('Connected to the local backend.');buttons()
+  })
   try{
     await catalogue()
     if(live)await refresh()

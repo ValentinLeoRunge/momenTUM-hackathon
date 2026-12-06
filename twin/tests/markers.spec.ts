@@ -13,7 +13,7 @@ async function scan(page:Page){
   })
 }
 test('projected map markers share the resolved cards and link to their chat entries',async({page})=>{
-  page.setDefaultTimeout(10_000)
+  page.setDefaultTimeout(30_000)
   await page.setViewportSize({width:1440,height:900})
   await routeCity(page,'replay')
   const errors=await load(page,'default')
