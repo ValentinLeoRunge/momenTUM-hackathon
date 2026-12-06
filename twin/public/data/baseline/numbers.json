@@ -1,1 +1,296 @@
-{}
+{
+  "city.area_km2": {
+    "call_id": "436d6548f8fc9069",
+    "source": "find_place: payload.candidates.0.area_km2",
+    "unit": "km²",
+    "value": 316.95873496670106
+  },
+  "city.boundary_ref": {
+    "call_id": "436d6548f8fc9069",
+    "source": "find_place: payload.candidates.0.ref",
+    "unit": "ref",
+    "value": "3f0ba727d07dd132"
+  },
+  "city.carbon": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.land_today.biomass_carbon_t",
+    "unit": "t C",
+    "value": 860188.6781293446
+  },
+  "city.green_land": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.land_today.green_ha",
+    "unit": "ha",
+    "value": 27000.060625942577
+  },
+  "city.residents_2025": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.population_2025",
+    "unit": "people",
+    "value": 264392.56899586634
+  },
+  "extent.area_km2": {
+    "call_id": "2a149cb10c76089b",
+    "source": "save_shapes: payload.area_km2",
+    "unit": "km²",
+    "value": 291.1842418700481
+  },
+  "extent.official_cover": {
+    "call_id": "4c83095579f0045e",
+    "source": "check_city: payload.official_cover",
+    "unit": "fraction",
+    "value": 0.5828715391223769
+  },
+  "extent.residents_2025": {
+    "call_id": "4c83095579f0045e",
+    "source": "check_city: payload.population_2025",
+    "unit": "people",
+    "value": 165153.50537474942
+  },
+  "hazard.flood_coast.built_m2_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.1.built_m2_in_zone",
+    "unit": "m²",
+    "value": 30877.17036995131
+  },
+  "hazard.flood_coast.city_wide": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.1.city_wide",
+    "unit": "",
+    "value": false
+  },
+  "hazard.flood_coast.counts": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.1.meets_threshold",
+    "unit": "",
+    "value": false
+  },
+  "hazard.flood_coast.residents_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.1.residents_in_zone",
+    "unit": "people",
+    "value": 294.2229743754888
+  },
+  "hazard.flood_coast.share": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.1.zone_share",
+    "unit": "area fraction",
+    "value": 0.003339447827657266
+  },
+  "hazard.flood_river.built_m2_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.0.built_m2_in_zone",
+    "unit": "m²",
+    "value": 10048.860518119933
+  },
+  "hazard.flood_river.city_wide": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.0.city_wide",
+    "unit": "",
+    "value": false
+  },
+  "hazard.flood_river.counts": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.0.meets_threshold",
+    "unit": "",
+    "value": false
+  },
+  "hazard.flood_river.residents_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.0.residents_in_zone",
+    "unit": "people",
+    "value": 101.9727194913365
+  },
+  "hazard.flood_river.share": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.0.zone_share",
+    "unit": "area fraction",
+    "value": 0.0038802811383459525
+  },
+  "hazard.hot_days.built_m2_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.6.built_m2_in_zone",
+    "unit": "m²",
+    "value": 0
+  },
+  "hazard.hot_days.city_wide": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.6.city_wide",
+    "unit": "",
+    "value": false
+  },
+  "hazard.hot_days.counts": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.6.meets_threshold",
+    "unit": "",
+    "value": false
+  },
+  "hazard.hot_days.residents_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.6.residents_in_zone",
+    "unit": "people",
+    "value": 0
+  },
+  "hazard.hot_days.share": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.6.zone_share",
+    "unit": "area fraction",
+    "value": 0
+  },
+  "hazard.landslide.built_m2_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.4.built_m2_in_zone",
+    "unit": "m²",
+    "value": 5647029.040775497
+  },
+  "hazard.landslide.city_wide": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.4.city_wide",
+    "unit": "",
+    "value": false
+  },
+  "hazard.landslide.counts": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.4.meets_threshold",
+    "unit": "",
+    "value": true
+  },
+  "hazard.landslide.residents_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.4.residents_in_zone",
+    "unit": "people",
+    "value": 140655.28811145513
+  },
+  "hazard.landslide.share": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.4.zone_share",
+    "unit": "area fraction",
+    "value": 0.4930795761027657
+  },
+  "hazard.liquefaction.built_m2_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.3.built_m2_in_zone",
+    "unit": "m²",
+    "value": 0
+  },
+  "hazard.liquefaction.city_wide": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.3.city_wide",
+    "unit": "",
+    "value": false
+  },
+  "hazard.liquefaction.counts": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.3.meets_threshold",
+    "unit": "",
+    "value": false
+  },
+  "hazard.liquefaction.residents_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.3.residents_in_zone",
+    "unit": "people",
+    "value": 0
+  },
+  "hazard.liquefaction.share": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.3.zone_share",
+    "unit": "area fraction",
+    "value": 0.008871249222057452
+  },
+  "hazard.quake_pga.built_m2_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.2.built_m2_in_zone",
+    "unit": "m²",
+    "value": 12468514.30920345
+  },
+  "hazard.quake_pga.city_wide": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.2.city_wide",
+    "unit": "",
+    "value": true
+  },
+  "hazard.quake_pga.counts": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.2.meets_threshold",
+    "unit": "",
+    "value": true
+  },
+  "hazard.quake_pga.residents_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.2.residents_in_zone",
+    "unit": "people",
+    "value": 264361.6268300306
+  },
+  "hazard.quake_pga.share": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.2.zone_share",
+    "unit": "area fraction",
+    "value": 0.982227162126261
+  },
+  "hazard.wildfire.built_m2_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.5.built_m2_in_zone",
+    "unit": "m²",
+    "value": 9981156.875591809
+  },
+  "hazard.wildfire.city_wide": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.5.city_wide",
+    "unit": "",
+    "value": false
+  },
+  "hazard.wildfire.counts": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.5.meets_threshold",
+    "unit": "",
+    "value": true
+  },
+  "hazard.wildfire.residents_in_zone": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.5.residents_in_zone",
+    "unit": "people",
+    "value": 193466.7019095356
+  },
+  "hazard.wildfire.share": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazards.5.zone_share",
+    "unit": "area fraction",
+    "value": 0.5447811300355868
+  },
+  "lock.hazard_check.count": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazard_check.count",
+    "unit": "",
+    "value": 3
+  },
+  "lock.hazard_check.minimum": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazard_check.minimum",
+    "unit": "",
+    "value": 2
+  },
+  "lock.hazard_check.passes": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazard_check.passes",
+    "unit": "",
+    "value": true
+  },
+  "lock.hazard_check.unknown": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.hazard_check.unknown",
+    "unit": "",
+    "value": 0
+  },
+  "lock.population_check.minimum": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.population_check.minimum",
+    "unit": "",
+    "value": 100000
+  },
+  "lock.population_check.passes": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.population_check.passes",
+    "unit": "",
+    "value": true
+  }
+}

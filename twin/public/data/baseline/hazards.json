@@ -1,0 +1,79 @@
+[
+  {
+    "call_id": "e4ed8844b6adfe00",
+    "comparison": "yes",
+    "grain_m": 90,
+    "in_zone_rule": "flood_river > 0 and not permanent water",
+    "name": "flood_river",
+    "scenario": null,
+    "title": "River flood depth, 1-in-500 years",
+    "worst_case": "1-in-500-year river flood (RP500)",
+    "years": "1979-2016 baseline"
+  },
+  {
+    "call_id": "e4ed8844b6adfe00",
+    "comparison": "yes",
+    "grain_m": 30,
+    "in_zone_rule": "below the coastal flood level, connected to the sea, with the level falling 0.5 m per km inland",
+    "name": "flood_coast",
+    "scenario": "SSP5-8.5",
+    "title": "Coastal flood depth: storm tide plus sea-level rise",
+    "worst_case": "1-in-1000-year storm tide on 2100 sea level (SSP5-8.5, 83rd percentile)",
+    "years": "2100"
+  },
+  {
+    "call_id": "e4ed8844b6adfe00",
+    "comparison": "via liquefaction",
+    "grain_m": 5000,
+    "in_zone_rule": "quake_pga >= 0.1",
+    "name": "quake_pga",
+    "scenario": null,
+    "title": "Earthquake shaking (peak ground acceleration)",
+    "worst_case": "475-year PGA on rock (10% chance in 50 years)",
+    "years": "475-year return period"
+  },
+  {
+    "call_id": "e4ed8844b6adfe00",
+    "comparison": "yes",
+    "grain_m": 1000,
+    "in_zone_rule": "liquefaction is high or very high (codes 4, 5) and quake_pga >= 0.1",
+    "name": "liquefaction",
+    "scenario": null,
+    "title": "Liquefaction susceptibility",
+    "worst_case": "the map, where 475-year shaking reaches 0.1 g",
+    "years": "static"
+  },
+  {
+    "call_id": "e4ed8844b6adfe00",
+    "comparison": "yes",
+    "grain_m": 1000,
+    "in_zone_rule": "landslide is moderate or above (codes 3, 4, 5)",
+    "name": "landslide",
+    "scenario": null,
+    "title": "Landslide susceptibility",
+    "worst_case": "the map",
+    "years": "static"
+  },
+  {
+    "call_id": "e4ed8844b6adfe00",
+    "comparison": "yes",
+    "grain_m": 10,
+    "in_zone_rule": "wildfire is a WUI class (codes 1, 2, 3, 4) or burned in any year 2017-2024 (MODIS burn day 1-366)",
+    "name": "wildfire",
+    "scenario": null,
+    "title": "Wildland-urban interface and recent burns",
+    "worst_case": "WUI 2020, and any burn 2017-2024",
+    "years": "WUI 2020; burns 2017-2024"
+  },
+  {
+    "call_id": "e4ed8844b6adfe00",
+    "comparison": "no, city-wide",
+    "grain_m": 27800,
+    "in_zone_rule": "hot_days >= 30",
+    "name": "hot_days",
+    "scenario": "SSP5-8.5",
+    "title": "Days a year above 35 C, 2041-2060",
+    "worst_case": "90th percentile of the climate models",
+    "years": "2041-2060"
+  }
+]
