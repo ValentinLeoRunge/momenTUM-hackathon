@@ -1,0 +1,15 @@
+import {expect,type Page} from '@playwright/test'
+import {resolve} from 'node:path'
+export const qa=(name:string)=>resolve('../docs/qa',name+'.png')
+export async function load(page:Page){
+  const errors:string[]=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
+  await page.goto('./')
+  await page.waitForFunction(()=>!!(window as any).__twin?.ready,undefined,{timeout:90000})
+  return errors
+}
+export async function numbersMatch(page:Page){
+  expect(await page.locator('[data-key]').evaluateAll(nodes=>nodes.every(node=>String((window as any).__twin.numbers[(node as HTMLElement).dataset.key!].value)===(node as HTMLElement).dataset.value))).toBe(true)
+}
+export const idle=(page:Page)=>page.evaluate(()=>new Promise<void>(resolve=>{const map=(window as any).__twin.map;if(map.loaded()&&!map.isMoving())resolve();else map.once('idle',()=>resolve())}))

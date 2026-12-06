@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f26"><link rel="icon" href="data:,"><title>Valparaíso · Hazard atlas</title></head><body>
+<header><div class="brand"><span class="mark" aria-hidden="true">≋</span> Quebradas Verdes</div><span class="atlas">Hazard atlas</span><span class="mode">Baseline</span></header>
+<main><aside><div class="intro"><small>Pacific coast · Chile</small><h1>Valparaíso</h1><p>Explore today’s city under each worst-case hazard.</p><div id="population"></div></div>
+<section class="controls"><h2>Hazard layers</h2><div id="switches"></div><button id="all" class="all" disabled>All worst cases</button></section>
+<details class="city"><summary>City indicators</summary><div id="indicators"></div></details>
+<p class="scope">Counters cover the official comuna. The white outline marks the mainland area rendered here.</p></aside>
+<article><div id="map" aria-label="Interactive three-dimensional hazard map"></div><div id="loading" role="status">Loading terrain and buildings…</div>
+<div id="views"><button id="overview" disabled>Overview</button></div><div id="cards" aria-live="polite"></div><div id="building" hidden></div><div id="legend"></div>
+</article></main><script type="module" src="./src/main.ts"></script></body></html>

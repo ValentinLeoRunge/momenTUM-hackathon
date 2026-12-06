@@ -1,0 +1,1 @@
+{"name":"valparaiso-baseline","private":true,"type":"module","scripts":{"dev":"vite","build":"tsc --noEmit && vite build","preview":"vite preview","test":"playwright test"},"dependencies":{"maplibre-gl":"^5.0.0"},"devDependencies":{"@playwright/test":"^1.55.0","typescript":"~5.9.2","vite":"^6.0.0","@types/geojson":"^7946.0.16"}}
