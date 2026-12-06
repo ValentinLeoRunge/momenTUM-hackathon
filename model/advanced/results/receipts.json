@@ -1,0 +1,649 @@
+{
+  "sources": {
+    "data/raw/buildings.geojson": {
+      "call_id": "26f30003a3196c53",
+      "tool": "export_features",
+      "sha256": "3edeff8dcaa4fefda93df2d510655920365babdcd22f9b98b95a48efa0680bb9"
+    },
+    "data/raw/grid_100m.tif": {
+      "call_id": "33d1ea00d4d6a439",
+      "tool": "export_grid",
+      "sha256": "d5f8e67e5b822a69520bb9ff5e06e95bf0981beded81a73bb50d05a9beae369d"
+    },
+    "data/raw/s2_scene.tif": {
+      "call_id": "4a3169afb1d4b30c",
+      "tool": "find_scenes",
+      "sha256": "e6380d3c73ba512d161316f5b424dc953bbe55fadb99c2a31616ec6a7148972d",
+      "scene_id": "S2C_19HBD_20260502_0_L2A",
+      "acquisition_utc": "2026-05-02T14:52:08.654000Z",
+      "public_cog": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/TCI.tif"
+    },
+    "data/raw/terrain_0_0.tif": {
+      "call_id": "f653fd8386a59cca",
+      "tool": "export_grid",
+      "sha256": "fee2e6e455b9d371bd76da1a6076dc1bd16c514297cf8fa333e669d4de044653"
+    },
+    "data/raw/terrain_0_1.tif": {
+      "call_id": "94b23a5b4e7bf77b",
+      "tool": "export_grid",
+      "sha256": "4c2240a491c1ad14a298e55647c9d19b0ef6cf9b9d7fa2a5b0a40973711b8808"
+    },
+    "data/raw/terrain_1_0.tif": {
+      "call_id": "209eabd5d965b371",
+      "tool": "export_grid",
+      "sha256": "051b5dd60e2cbdf4eb87700ba563c90b02afafcfc4676c3cb55457f78a0497c8"
+    },
+    "data/raw/terrain_1_1.tif": {
+      "call_id": "3c992325c683961f",
+      "tool": "export_grid",
+      "sha256": "011cac8f927a6a717efe360cbd62faba03887c909c8f9319567fb1eb258005b2"
+    },
+    "data/raw/boundary_mainland.geojson": {
+      "call_id": "2a149cb10c76089b",
+      "tool": "save_shapes",
+      "sha256": "0a7757e551f2d51495d522a3e62bafa6cdf90911a81891c63f11aaa750970559"
+    },
+    "data/raw/terrain_20m.tif": {
+      "call_id": [
+        "f653fd8386a59cca",
+        "94b23a5b4e7bf77b",
+        "209eabd5d965b371",
+        "3c992325c683961f"
+      ],
+      "tool": "export_grid",
+      "sha256": "d03fdb48cc8fba3f9efeef2fd6780d52464228412544dc27217c6a8561782556",
+      "step": "Mosaic four 20 m grids with scripts/prepare_raw.py"
+    },
+    "data/derived/mainland_land_100m.tif": {
+      "call_id": "104b936a25f56717",
+      "tool": "export_grid",
+      "sha256": "15fc8aa76b20f19d1a2fb6416ef51786a67fe43540bda536135c434f03b1b028",
+      "log": "data/call_log.jsonl; historical name energy_land_100m.tif"
+    },
+    "twin/public/data/baseline/hazards.json": {
+      "call_id": "e4ed8844b6adfe00",
+      "tool": "list_layers"
+    }
+  },
+  "imagery": {
+    "current": {
+      "scene_id": "S2C_19HBD_20260502_0_L2A",
+      "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_19HBD_20260502_0_L2A",
+      "acquired_utc": "2026-05-02T14:52:08.654000Z",
+      "processing_baseline": "05.12",
+      "cog_boa_offset_applied": true,
+      "assets": {
+        "blue": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B02.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "6e444018f9846c397cae314940db5b08473f6a206bef8feeb3e62e8f5a632fca",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "green": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B03.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "0eb556ec1dc9bfd650386b0c575081b81c2c2f7bbfe3aaf6115e26fa9fedbda8",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "red": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B04.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "a4d2b2f56e1834438084ad2796e9c64ab07e7777ee390b0bbfafcefe64e27c7b",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "rededge1": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B05.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "8f67f05e0a57280530f82d584977641e9eb4b87de32a9239fcb86ce8e30a1620",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "rededge2": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B06.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "841954afc246f38247d388f3c34ec6cad15880dee28233f45cdc6c28abc2b3fe",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "rededge3": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B07.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "62db431a17e5f35787e2a5bce9bf9854665811cf9db250f6439f3d4f90ee1dc1",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "nir": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B08.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "0f11dec47cd570e905094b27ceed1670c41d9ba598c1ff5260da769998620a2b",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "nir08": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B8A.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "7748c0de7dc9c9348c997c39720a53c54c06c4c4206161e4a9442b76a683e290",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "swir16": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B11.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "9f835d1c033fbff53475fbeddc02e83b1b88ae6fbe04200982dfb640cef2a9de",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "swir22": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/B12.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": -0.1
+            }
+          ],
+          "window_sha256": "b576c1fdf878a874e82a201bac140fd19b1e4bbe634ca8a23524492927e37a33",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "scl": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/SCL.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint8",
+              "spatial_resolution": 20
+            }
+          ],
+          "window_sha256": "51c94c3e23366b037da0c2a2bbd8042e418728bf2ae2a5db96d8686e6c5c43ec"
+        }
+      }
+    },
+    "archive": {
+      "scene_id": "S2B_19HBD_20190414_0_L2A",
+      "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_19HBD_20190414_0_L2A",
+      "acquired_utc": "2019-04-14T14:52:30.703000Z",
+      "processing_baseline": "02.11",
+      "cog_boa_offset_applied": false,
+      "assets": {
+        "blue": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B02.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "a8786debc980fffefd2a4a7dced7f05d2c33ef2a7bb69389574c1934c162f907",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "green": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B03.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "98a4dae894249eaa5229fd5e3d0fdc55528f6a7d6f21c48cebc454fd0ea560e1",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "red": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B04.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "055702c0e373814ae215c9d2be0f0f4535f0ffdb890c362da35f1f232e22b6fd",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "rededge1": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B05.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "0954587c7968a22c02bf6d880c9c04c693c875036d862624f4121edc8583a657",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "rededge2": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B06.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "83ad9b121e0670ed8e6f72669361223fa16fc1c3d0b01cd7976e99c3f442ed6b",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "rededge3": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B07.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "337a59a04c6efdd5f8a9f45d1400126fb85ab50c3033c1cf5f6c040ef2cddcce",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "nir": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B08.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 10,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "05a577f0d1c8dc7fca6e95a08d6f0dc00d24da33514787f6b4f48280e3fa9864",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "nir08": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B8A.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "2fdcbe4d45ad95df30fd05c75bd1665f838eb8f70340bf003c6dfd1015cc57da",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "swir16": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B11.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "426081e62211c64558fee3bc464102eb7928ffb1fb764672a8826ef45ad3fc9f",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "swir22": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/B12.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint16",
+              "bits_per_sample": 15,
+              "spatial_resolution": 20,
+              "scale": 0.0001,
+              "offset": 0
+            }
+          ],
+          "window_sha256": "c53176173e7ade70fae736ab1a3ebd4f09fc3a604a9285fca09d6a57ff8ebe8a",
+          "scale": 0.0001,
+          "offset": 0
+        },
+        "scl": {
+          "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2019/4/S2B_19HBD_20190414_0_L2A/SCL.tif",
+          "native": [
+            {
+              "nodata": 0,
+              "data_type": "uint8",
+              "spatial_resolution": 20
+            }
+          ],
+          "window_sha256": "313518b57742453185d38298834767e6ff2a2af1d13bd5b5ae787e82013c9e51"
+        }
+      }
+    }
+  },
+  "pretrained": {
+    "url": "https://hf.co/torchgeo/resnet18_sentinel2_all_moco/resolve/5b8cddc9a14f3844350b7f40b85bcd32aed75918/resnet18_sentinel2_all_moco-59bfdff9.pth",
+    "sha256": "59bfdff99c7af41adfa2557e684ec59aec79f4cf6bb1a2e9714b802f08e2222e"
+  },
+  "labels": {
+    "building": "base receipt: >=18.75% footprint vs zero coverage",
+    "populated_built_area": "base receipt: population and built_surface joint thresholds",
+    "vegetated_land": "base receipt: share >=0.8 vs share <=0.05",
+    "water": "mainland_land_100m.tif land_cover:water >=0.8 vs <=0.02",
+    "bare_ground": "mainland_land_100m.tif land_cover:bare >=0.5 vs <=0.02"
+  },
+  "counts": {
+    "current_clear_pixels": 2913301,
+    "archive_clear_pixels": 2895072,
+    "paired_clear_pixels": 2579078,
+    "polygons": 15,
+    "mainland_cells": 2913411,
+    "mainland_zone_cells": {
+      "flood_river": 8073,
+      "flood_coast": 4024,
+      "wildfire": 1797028,
+      "liquefaction": 24060,
+      "landslide": 1350700,
+      "quake_pga": 2913395,
+      "hot_days": 0
+    },
+    "mainland_zone_fraction": {
+      "flood_river": 0.0027709787599483906,
+      "flood_coast": 0.0013811988765059238,
+      "wildfire": 0.616812389326463,
+      "liquefaction": 0.008258361075728759,
+      "landslide": 0.4636146427675326,
+      "quake_pga": 0.9999945081555606,
+      "hot_days": 0.0
+    },
+    "by_class": {
+      "populated_built_area": 4,
+      "vegetated_open_space_in_built_up_areas": 3,
+      "new_built_surface": 3,
+      "building": 5
+    },
+    "by_primary_hazard": {
+      "landslide": 11,
+      "wildfire": 4
+    }
+  },
+  "grid": {
+    "crop": [
+      2061,
+      3378
+    ],
+    "crs": "EPSG:32719",
+    "affine": [
+      10.0,
+      0.0,
+      244200.0,
+      0.0,
+      -10.0,
+      6342740.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "storage_scale": 10000,
+    "nodata": 65535
+  },
+  "rules": {
+    "active_scl": [
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "temporal_scl": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "min_score": 0.9,
+    "max_sd_exclusive": 0.1,
+    "min_pixels": 30,
+    "max_finds": 15,
+    "class_limits": {
+      "building": 5,
+      "populated_built_area": 4,
+      "vegetated_open_space_in_built_up_areas": 4
+    },
+    "change_join_radius_pixels": 2,
+    "building_join_radius_pixels": 2,
+    "dropout_draws": 8,
+    "water_scl": 6,
+    "water_land_cover_share_cutoff": 0.25,
+    "settlement_max_ndvi": 0.25,
+    "open_space_context_radius_px": 15,
+    "open_space_min_developed_density_per_side": 0.18,
+    "preferred_primary_hazards": [
+      "flood_river",
+      "flood_coast",
+      "landslide"
+    ],
+    "zone_pixel_cutoff": 0.5,
+    "minimum_zone_fraction": 0.25,
+    "per_hazard_weight": {
+      "flood_river": 1.0,
+      "flood_coast": 1.0,
+      "wildfire": 0.8,
+      "liquefaction": 0.9,
+      "landslide": 0.95,
+      "quake_pga": 0.5,
+      "hot_days": 0.45
+    }
+  },
+  "numbers": {
+    "imagery, grid and counts": {
+      "files": [
+        "model/advanced/imagery.py",
+        "model/advanced/publish.py",
+        "data/raw/s2_scene.tif",
+        "data/raw/boundary_mainland.geojson",
+        "finds.geojson"
+      ],
+      "step": "Align public Sentinel-2 COGs to the original RGB mainland crop. Record each STAC asset, its declared and applied scaling and cropped DN checksum; skip an already-applied BOA offset. Count mainland pixels with nonzero source samples and the retained SCL codes per scene and in the paired mask; tally exported features by category and primary hazard."
+    },
+    "metrics.json model and training configuration, rules and grid storage": {
+      "files": [
+        "model/advanced/network.py",
+        "model/advanced/train.py",
+        "model/advanced/publish.py",
+        "model/advanced/imagery.py",
+        "model/satellite.py"
+      ],
+      "step": "Record the actual CPU training run parameters, blocked split settings, SCL classes, candidate limits, zone share cutoffs, ranking weights and GeoTIFF scale/nodata constants."
+    },
+    "metrics.json#/fold_metrics/* and #/pooled_oof/*": {
+      "files": [
+        "model/advanced/train.py",
+        "data/raw/buildings.geojson",
+        "data/raw/grid_100m.tif",
+        "data/derived/mainland_land_100m.tif"
+      ],
+      "step": "Hold back a complete 960 m tile fold; calibrate sigmoid outputs with logistic regression on different 960 m blocks. Keep both training and scoring patches inside their own blocks; exclude an 110 m border from label loss and scoring. Compare only unambiguous thresholded weak labels. Compute AP, Brier, 10-bin ECE, fixed 0.5 and operating-point metrics. An operating threshold maximizes F1 on non-test calibration blocks for its fold and class. Pool exactly one out-of-fold prediction per eligible pixel."
+    },
+    "metrics.json#/same_holdout_comparison": {
+      "files": [
+        "model/results/predictions.tif",
+        "model/advanced/train.py",
+        "data/raw/buildings.geojson",
+        "data/raw/grid_100m.tif",
+        "data/derived/mainland_land_100m.tif"
+      ],
+      "step": "Evaluate v1 raster divided by 100 and v2 fold 1 on the same clear held-out pixels with the same class labels and metric functions."
+    },
+    "metrics.json#/parameters and #/fold_metrics/*/loss": {
+      "files": [
+        "model/advanced/network.py",
+        "model/advanced/train.py",
+        "data/raw/buildings.geojson",
+        "data/raw/grid_100m.tif",
+        "data/derived/mainland_land_100m.tif"
+      ],
+      "step": "Count trainable tensors; record per-epoch mean weighted masked BCE + soft Dice training loss; list Platt coefficients and sample counts per fold."
+    },
+    "segmentation.tif": {
+      "files": [
+        "model/advanced/results/fold-1.pt",
+        "model/advanced/results/fold-2.pt",
+        "model/advanced/results/fold-3.pt",
+        "model/advanced/results/fold-4.pt"
+      ],
+      "step": "Use only the checkpoint that excluded the pixel’s entire spatial block from fitting and calibration; Platt-scale repeated dropout logits and compute the mean and population standard deviation across those draws. Mask block margins and invalid imagery."
+    },
+    "change.tif": {
+      "files": [
+        "model/advanced/publish.py",
+        "model/advanced/imagery.py"
+      ],
+      "step": "Apply the same models to 2019 and 2026; evaluate per-member new-built or clearing score using differences in built/vegetated/bare likelihood and NDVI/NDBI, stable water exclusion and SCL quality flags. Reuse each dropout seed for the two dates; aggregate paired draws of the pixel’s held-out checkpoint only. Change evidence is not a calibrated probability."
+    },
+    "finds.geojson counts, native_pixels, area_m2, geometry and coordinates": {
+      "files": [
+        "segmentation.tif",
+        "change.tif",
+        "data/raw/boundary_mainland.geojson",
+        "data/raw/grid_100m.tif",
+        "data/raw/terrain_20m.tif",
+        "data/derived/mainland_land_100m.tif",
+        "model/advanced/publish.py"
+      ],
+      "step": "Exclude SCL water or positive NDWI and MNDWI in either Sentinel-2 scene, and cells with PangeAI land-cover water share at or above the cutoff. Apply score and dropout screening to held-out native cells. Clip populated support by current NDVI and reject components that touch a validation margin; require developed context on all four sides of open space. Temporarily dilate building and change support, then remove all dilated-only cells. Require size and primary-hazard overlap, vectorize native cells, clip to mainland, measure area in EPSG:32719, and convert to WGS84."
+    },
+    "finds.geojson scores and shortlist": {
+      "files": [
+        "segmentation.tif",
+        "change.tif",
+        "data/raw/grid_100m.tif",
+        "data/raw/terrain_20m.tif",
+        "model/advanced/publish.py"
+      ],
+      "step": "Average full-precision pixel scores. Prefer flood and landslide as primary when qualified. Rank by mean × primary-hazard zoned fraction × its editorial weight, not hazard consequences. Choose buildings first, then diversify by class and hazard with class limits."
+    },
+    "finds.geojson per-feature hazards": {
+      "files": [
+        "data/raw/grid_100m.tif",
+        "data/raw/terrain_20m.tif",
+        "twin/public/data/baseline/overlays/index.json",
+        "twin/public/data/baseline/hazards.json"
+      ],
+      "step": "Nearest-neighbor warp each share band onto the 10 m grid, count finite and ≥0.5 cells, divide zoned pixels by polygon raster support, average share in zoned pixels; attach per-hit file, band, receipt, export cell size and catalogue scenario."
+    },
+    "mainland zone coverage": {
+      "files": [
+        "data/raw/grid_100m.tif",
+        "data/raw/terrain_20m.tif",
+        "data/raw/boundary_mainland.geojson",
+        "data/raw/s2_scene.tif"
+      ],
+      "step": "Count every mainland grid cell with hazard share at or above the zone cutoff and divide by the entire mainland reference grid, including any cells with missing hazard data."
+    },
+    "chips and interactive map": {
+      "files": [
+        "finds.geojson",
+        "data/raw/grid_100m.tif",
+        "data/raw/terrain_20m.tif"
+      ],
+      "step": "Render both Sentinel-2 dates on the same grid with a common display stretch. Tint zoned pixels and outline the clipped prediction polygons; downsample map imagery to browser dimensions."
+    }
+  }
+}

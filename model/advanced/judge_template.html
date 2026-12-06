@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Valparaíso Hazard Atlas · Sentinel-2</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121e31;--line:#293a54;--text:#e9f2ff;--muted:#afbed4;--accent:#74e5dc;font-family:system-ui,sans-serif;color:var(--text);background:var(--bg)}
+*{box-sizing:border-box}body{max-width:1680px;margin:auto;padding:24px clamp(16px,3vw,44px) 34px}button,select{font:inherit;color:inherit}button,a,select,input{accent-color:var(--accent)}button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}a{color:#9de8ff}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:19px}.eyebrow{margin:0;color:var(--accent);font:700 12px ui-monospace,monospace;letter-spacing:.17em;text-transform:uppercase}h1{font-size:clamp(29px,4vw,50px);margin:5px 0 6px;line-height:1.05;letter-spacing:-.045em}.sub{color:var(--muted);margin:0;font-size:14px;line-height:1.4}.stamp{color:var(--accent);font:12px ui-monospace,monospace;white-space:nowrap;border:1px solid var(--line);border-radius:24px;padding:8px 12px}
+.workbench{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(340px,1fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:12px 14px}.bar strong{margin-right:auto;font-size:14px}.bar button,.zoom button{background:#21314a;border:1px solid #344b69;border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer}.bar button[aria-pressed=true]{background:#b0fbef;color:#142035;border-color:#b0fbef;font-weight:700}.mapwrap{position:relative;overflow:hidden;background:#1a3242}.mapwrap svg{display:block;width:100%;aspect-ratio:1440/879;touch-action:none;cursor:grab}.mapwrap svg:active{cursor:grabbing}.zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:4px}.zoom button{height:32px;min-width:32px;padding:3px 7px;background:#142237}.find-dot{stroke:#102237;stroke-width:1.5;cursor:pointer}.polygon{fill-opacity:.40;stroke-width:2;vector-effect:non-scaling-stroke;pointer-events:none;fill-rule:evenodd}.map-active .polygon{fill-opacity:.75;stroke:#fff}.map-active .find-dot{stroke:#fff;stroke-width:2}.layers{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center;font-size:12px}.layers strong{margin-right:4px}.layer{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer}.swatch{width:8px;height:8px;background:var(--swatch);display:inline-block;border-radius:50%;flex:none}.hint{color:var(--muted);font-size:12px;padding:0 14px 12px;margin:0}.hazard-image{pointer-events:none}
+.detail{padding:14px;display:flex;flex-direction:column;gap:13px}.filters{display:flex;gap:8px;align-items:center;justify-content:space-between}.filters label{font-size:12px;color:var(--muted)}select{max-width:68%;background:#182942;border:1px solid #354a68;border-radius:8px;padding:7px 11px;font-size:13px}.meta{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font:700 11px ui-monospace,monospace;text-transform:uppercase;color:var(--accent)}h2{margin:4px 0 5px;font-size:23px;letter-spacing:-.02em}.scenario{color:var(--muted);font-size:13px;margin:0;min-height:18px}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:9px}.metric{padding:9px 10px;min-width:0}.metric+.metric{border-left:1px solid var(--line)}.metric span{display:block;color:var(--muted);font-size:11px}.metric b{display:block;margin-top:3px;font:700 16px ui-monospace,monospace}.chip{width:100%;border-radius:8px;border:1px solid var(--line);display:block;background:#162139}.technical,.coords{margin:0;color:var(--muted);font-size:12px;line-height:1.45}.hazard-lines{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}.hazard-lines li{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:4px 7px}.list{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:167px;overflow:auto}.list button{background:#17263e;border:1px solid #2c415e;text-align:left;display:flex;align-items:center;gap:6px;min-width:0;border-radius:7px;padding:7px 6px;font-size:11px;cursor:pointer}.list button[aria-pressed=true]{border-color:var(--accent);background:#203653}.list b{white-space:nowrap}.list span:last-child{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+footer{margin:15px 0 0;color:var(--muted);font-size:12px;line-height:1.5}footer strong{color:var(--text)}@media(max-width:1040px){.workbench{grid-template-columns:minmax(0,1fr)}.mapwrap svg{aspect-ratio:1440/879}.list{max-height:215px}.chip{max-width:760px}}@media(max-width:570px){body{padding:14px 10px}.top{align-items:flex-start;flex-direction:column;gap:8px}.stamp{display:none}.detail{padding:11px}.list{grid-template-columns:1fr}.metric{padding:8px 6px}.metric b{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div><p class="eyebrow">PangeAI hackathon · Satellite bonus</p><h1>Valparaíso Hazard Atlas</h1><p class="sub">Calibrated multispectral segmentation and 2019 → 2026 change evidence · Sentinel-2, 10 m grid</p></div><span class="stamp" id="stamp"></span></header>
+<main class="workbench">
+<section class="panel" aria-label="Satellite and hazard map">
+  <div class="bar"><strong>Site inspector</strong><button type="button" id="past" aria-pressed="false">Apr 2019</button><button type="button" id="present" aria-pressed="true">May 2026</button></div>
+  <div class="mapwrap"><svg id="map" role="group" aria-label="Satellite map with model polygons"><image id="background" width="100%" height="100%"></image><g id="map-layers"></g><g id="map-finds"></g></svg><div class="zoom"><button type="button" id="zoom-out" aria-label="Zoom out">−</button><button type="button" id="reset" aria-label="Fit mainland">Fit</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button></div></div>
+  <div id="layers" class="layers"><strong>PangeAI zones</strong></div><p class="hint">Zoom or drag to pan. Select a colored marker or a find card to inspect the paired imagery.</p>
+</section>
+<aside class="panel detail" aria-labelledby="find-title">
+  <div class="filters"><label for="kind">Filter find type</label><select id="kind"><option value="all">All types</option></select></div>
+  <div><div id="meta" class="meta"></div><h2 id="find-title"></h2><p id="scenario" class="scenario"></p></div>
+  <div class="tiles"><div class="metric"><span>Held-out score</span><b id="confidence"></b></div><div class="metric"><span>Native pixels</span><b id="pixels"></b></div><div class="metric"><span>Polygon area</span><b id="area"></b></div></div>
+  <p id="meaning" class="technical"></p>
+  <img id="chip" class="chip" alt="April 2019, May 2026, and May 2026 with the selected hazard and polygon">
+  <p id="coords" class="coords"></p><ul id="hazards" class="hazard-lines"></ul>
+  <nav id="list" class="list" aria-label="Atlas finds"></nav>
+</aside>
+</main>
+<footer><strong>How to read this:</strong> orange in the right chip marks the primary hazard zone; the colored outline is the held-out model support. Scores measure agreement with weak label proxies or uncalibrated change evidence. Vegetated open space is not a park inventory, and detected changes do not verify active construction. Imagery: Copernicus Sentinel-2 via Earth Search. Hazard overlays: PangeAI exports.</footer>
+<script id="payload" type="application/json">/* JUDGE_PAYLOAD */</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('payload').textContent);
+const $ = id => document.getElementById(id);
+const svg = (tag, attrs) => { const el=document.createElementNS('http://www.w3.org/2000/svg',tag);for (const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);return el; };
+const names = {...data.names,flood_river:'River flood',flood_coast:'Coastal flood',wildfire:'Wildfire',landslide:'Landslide',liquefaction:'Liquefaction',quake_pga:'Quake shaking',hot_days:'Extreme heat'};
+const num = new Intl.NumberFormat('en', {maximumFractionDigits:0});
+const pct = x => (100*x).toFixed(1)+'%';
+const [W,H] = data.size;
+const map=$('map'), overlays={}, layerInputs={}, marks={}, category=$('kind');
+let view=[0,0,W,H], selected, date='2026', drag;
+$('stamp').textContent = `${data.regions.length} REGION FINDS · OFFLINE`;
+$('background').setAttribute('width',W);
+$('background').setAttribute('height',H);
+const swatch = color => {const el=document.createElement('span');el.className='swatch';el.style.setProperty('--swatch',color);return el;};
+function setView(x,y,w) { w=Math.max(W/16, Math.min(W,w)); const h=w*H/W;view=[Math.max(0,Math.min(W-w,x)),Math.max(0,Math.min(H-h,y)),w,h]; map.setAttribute('viewBox',view.join(' ')); }
+function zoom(factor, fx=.5, fy=.5) {const w=Math.max(W/16,Math.min(W,view[2]*factor));setView(view[0]+(view[2]-w)*fx,view[1]+(view[3]-w*H/W)*fy,w);}
+function setDate(value) {$('background').setAttribute('href',data.dates[value]);date=value;$('past').setAttribute('aria-pressed',date==='2019');$('present').setAttribute('aria-pressed',date==='2026');}
+function text(id,value) { $(id).textContent=value; }
+function filter() {
+  for (const f of data.regions) marks[f.id].style.display=category.value==='all'||category.value===f.class_name?'':'none';
+  if (category.value!=='all'&&selected.class_name!==category.value) select(data.regions.find(f=>f.class_name===category.value),true);
+  else cards();
+}
+function cards(){
+  $('list').replaceChildren();
+  for (const f of data.regions.filter(f=>category.value==='all'||category.value===f.class_name)) {
+    const btn=document.createElement('button'), id=document.createElement('b'), title=document.createElement('span');
+    btn.type='button';btn.setAttribute('aria-pressed',f.id===selected.id);id.textContent=f.id.slice(-2);title.textContent=names[f.class_name];
+    btn.append(swatch(data.styles[f.class_name]),id,title);btn.title=names[f.class_name];btn.onclick=()=>select(f,true);$('list').append(btn);
+  }
+}
+function select(f,focus){
+  if (selected) marks[selected.id].classList.remove('map-active');
+  selected=f;marks[f.id].classList.add('map-active');
+  const input=layerInputs[f.primary_hazard];
+  if (input&&!input.checked) {input.checked=true;input.onchange();}
+  text('meta',`${f.id.toUpperCase()}  /  ${names[f.primary_hazard]}`);text('find-title',names[f.class_name]);
+  text('scenario',f.primary_scenario);text('confidence',pct(f.score_mean));text('pixels',num.format(f.native_pixels));
+  text('area',num.format(f.area_m2)+' m²');text('meaning',f.score_meaning+'.');
+  $('chip').src=f.image;text('coords',`${f.latitude.toFixed(5)}, ${f.longitude.toFixed(5)}`);
+  $('hazards').replaceChildren();for (const h of f.hazards) {const li=document.createElement('li');li.textContent=`${names[h.layer]} ${pct(h.zone_fraction)}`;li.title=`${h.source_file} / ${h.source_band}`;$('hazards').append(li);}
+  if (focus) {const width=W/5;setView(f.x-width/2,f.y-width*H/W/2,width);}
+  cards();
+}
+for(const layer of data.hazards){
+  const img=svg('image',{width:W,height:H,href:layer.image,class:'hazard-image',visibility:'hidden'});
+  $('map-layers').append(img);overlays[layer.kind]=img;
+  const label=document.createElement('label'), cb=document.createElement('input');label.className='layer';cb.type='checkbox';
+  cb.onchange=()=>img.setAttribute('visibility',cb.checked?'visible':'hidden');layerInputs[layer.kind]=cb;
+  label.append(cb,swatch(layer.color),document.createTextNode(names[layer.kind]));$('layers').append(label);
+}
+for (const kind of Object.keys(data.styles).filter(k=>data.regions.some(f=>f.class_name===k))) {
+  const option=document.createElement('option');option.value=kind;option.textContent=names[kind];category.append(option);
+}
+for (const f of data.regions) {
+  const g=svg('g',{'data-region':f.id}),color=data.styles[f.class_name];
+  g.append(svg('path',{d:f.path,fill:color,stroke:color,class:'polygon'}));
+  const dot=svg('circle',{cx:f.x,cy:f.y,r:5,fill:color,class:'find-dot',tabindex:0,role:'button','aria-label':`${f.id}: ${names[f.class_name]}`});
+  const title=svg('title',{});title.textContent=`${f.id}: ${names[f.class_name]}`;dot.append(title);
+  dot.onclick=()=>select(f,true);dot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(f,true);}};g.append(dot);$('map-finds').append(g);marks[f.id]=g;
+}
+map.addEventListener('wheel', e=>{e.preventDefault();const b=map.getBoundingClientRect();zoom(e.deltaY>0?1.16:.86,(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height);},{passive:false});
+map.addEventListener('pointerdown',e=>{if(e.target.classList.contains('find-dot'))return;drag={x:e.clientX,y:e.clientY,left:view[0],top:view[1]};map.setPointerCapture(e.pointerId);});
+map.addEventListener('pointermove',e=>{if(!drag)return;const rect=map.getBoundingClientRect();setView(drag.left-(e.clientX-drag.x)*view[2]/rect.width,drag.top-(e.clientY-drag.y)*view[3]/rect.height,view[2]);});
+map.addEventListener('pointerup',()=>{drag=null;});map.addEventListener('pointercancel',()=>{drag=null;});
+category.onchange=filter;$('past').onclick=()=>setDate('2019');$('present').onclick=()=>setDate('2026');$('zoom-in').onclick=()=>zoom(.73);$('zoom-out').onclick=()=>zoom(1.37);$('reset').onclick=()=>setView(0,0,W);
+setDate('2026');setView(0,0,W);
+if (data.regions.length) select(data.regions[0],false);
+else {const p=document.createElement('p');p.textContent='No finds met the submission gates.';document.querySelector('aside').replaceChildren(p);}
+</script>
+</body></html>

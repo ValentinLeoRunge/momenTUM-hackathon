@@ -64,6 +64,8 @@ class Store:
         head=state["head"]
         if head>len(state["rounds"]):raise ValueError("Head exceeds recorded rounds")
         fs=load(folder/"interventions.geojson")["features"]
+        from .geometry import validate_city_features
+        validate_city_features(fs)
         from json import loads
         rows={r["call_id"]:r for r in map(loads,self.call_log.read_text().splitlines()) if r.get("call_id") and not r.get("pending")}
         logged=set(rows)

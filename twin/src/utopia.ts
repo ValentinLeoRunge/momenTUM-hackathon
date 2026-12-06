@@ -64,6 +64,8 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
       card.append(button)
     }
     card.append(el('div',changeIcon(meta.design_kind??meta.effect_class)+' '+(meta.design_kind?'Utopia design':(labels[meta.effect_class]||meta.effect_class)+' · '+(labels[meta.idea_source]||plain(meta.idea_source??'planner'))),'change-kind'))
+    if(meta.design_inputs?.event_schedule)card.append(el('p',meta.design_inputs.event_schedule,'change-fact'))
+    if(meta.design_inputs?.neighborhood_identity)card.append(el('p',meta.design_inputs.neighborhood_identity,'change-fact'))
     const why=el('p');why.append(richText(meta.rationale,num,h.round.ledger,h.findings));card.append(why)
     if(meta.design_steps?.length){
       const sequence=el('details',undefined,'protection-steps')
@@ -76,7 +78,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     const refuge=meta.design_inputs?.primary_refuge
     if(refuge){
       const link=el('button','Show shared refuge','text-button')
-      link.type='button';link.onclick=()=>{setWorld('utopia');maps.select(refuge,round,true)}
+      link.type='button';link.onclick=()=>{setWorld('utopia');maps.select(refuge,meta.design_inputs?.primary_refuge_round??round,true)}
       card.append(link)
     }
     const people=(v:unknown)=>typeof v==='number'?whole.format(v):null
@@ -97,6 +99,12 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
       answer.append(d)
     }
     more.append(answer)
+    if(meta.boundary_check){
+      const b=meta.boundary_check
+      more.append(sourceValue(id+'.city_boundary',b.outside_boundary,'','boundary',
+        b.local_check+' · Also locally checked against the fixed shown outline (baseline/extent.geojson) · read_sites checks the official municipality: '+b.call_id+' · '+b.source_path,
+        b.outside_boundary?'Outside city boundary':'Inside shown city boundary · full footprint verified'))
+    }
     const refugeTime=meta.design_inputs?.accessible_refuge_minutes_target
     if(typeof refugeTime==='number')more.append(row('Step-free refuge access · design target',
       sourceValue(id+'.refuge_access',refugeTime,'min','design_input','Design input · time to protected space including ascent and queues')))

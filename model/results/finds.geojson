@@ -1,0 +1,607 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "find-01",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.56513364840484,
+          -33.11140050477847
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99926,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-01.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-02",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.58669889715418,
+          -33.05027331004752
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99915,
+        "hazard": "landslide",
+        "hazard_scenario": "the map",
+        "chip": "chips/find-02.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "landslide",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "landslide:in_zone"
+          },
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-03",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.65168843874152,
+          -33.13591529271303
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99891,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-03.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-04",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.57747730549407,
+          -33.057136580800595
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99865,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-04.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "landslide",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "landslide:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-05",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.56116119536844,
+          -33.10742480532526
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99864,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-05.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-06",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.5942297360911,
+          -33.04786268642331
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99855,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-06.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-07",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.5684892590277,
+          -33.06471571694176
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99854,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-07.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "landslide",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "landslide:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-08",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.60793309037093,
+          -33.06236381288365
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99847,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-08.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "landslide",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "landslide:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-09",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.65310642517288,
+          -33.13318020299344
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99842,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-09.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-10",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.57771949824539,
+          -33.05442660040054
+        ]
+      },
+      "properties": {
+        "class_name": "building",
+        "confidence": 0.99835,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-10.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "landslide",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "landslide:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-11",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.57467417554852,
+          -33.13726134002534
+        ]
+      },
+      "properties": {
+        "class_name": "populated_built_area",
+        "confidence": 0.99988,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-11.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-12",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.61135481658738,
+          -33.0622020045106
+        ]
+      },
+      "properties": {
+        "class_name": "populated_built_area",
+        "confidence": 0.99988,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-12.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "landslide",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "landslide:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "find-13",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -71.56854164567434,
+          -33.066517955128354
+        ]
+      },
+      "properties": {
+        "class_name": "vegetated_land",
+        "confidence": 1.0,
+        "hazard": "wildfire",
+        "hazard_scenario": "WUI 2020, and any burn 2017-2024",
+        "chip": "chips/find-13.png",
+        "held_out": true,
+        "hazards": [
+          {
+            "layer": "wildfire",
+            "share": 1.0,
+            "export_cell_m": 20,
+            "source_call_id": [
+              "209eabd5d965b371",
+              "3c992325c683961f",
+              "94b23a5b4e7bf77b",
+              "f653fd8386a59cca"
+            ],
+            "source_file": "data/raw/terrain_20m.tif",
+            "source_band": "wildfire:in_zone"
+          },
+          {
+            "layer": "landslide",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "landslide:in_zone"
+          },
+          {
+            "layer": "quake_pga",
+            "share": 1.0,
+            "export_cell_m": 100,
+            "source_call_id": "33d1ea00d4d6a439",
+            "source_file": "data/raw/grid_100m.tif",
+            "source_band": "quake_pga:in_zone"
+          }
+        ]
+      }
+    }
+  ]
+}

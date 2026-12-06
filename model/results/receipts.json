@@ -1,0 +1,182 @@
+{
+  "sources": {
+    "data/raw/buildings.geojson": {
+      "call_id": "26f30003a3196c53",
+      "tool": "export_features",
+      "sha256": "3edeff8dcaa4fefda93df2d510655920365babdcd22f9b98b95a48efa0680bb9"
+    },
+    "data/raw/grid_100m.tif": {
+      "call_id": "33d1ea00d4d6a439",
+      "tool": "export_grid",
+      "sha256": "d5f8e67e5b822a69520bb9ff5e06e95bf0981beded81a73bb50d05a9beae369d"
+    },
+    "data/raw/s2_scene.tif": {
+      "call_id": "4a3169afb1d4b30c",
+      "tool": "find_scenes",
+      "sha256": "e6380d3c73ba512d161316f5b424dc953bbe55fadb99c2a31616ec6a7148972d",
+      "scene_id": "S2C_19HBD_20260502_0_L2A",
+      "acquisition_utc": "2026-05-02T14:52:08.654000Z",
+      "public_cog": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/TCI.tif"
+    },
+    "data/raw/terrain_0_0.tif": {
+      "call_id": "f653fd8386a59cca",
+      "tool": "export_grid",
+      "sha256": "fee2e6e455b9d371bd76da1a6076dc1bd16c514297cf8fa333e669d4de044653"
+    },
+    "data/raw/terrain_0_1.tif": {
+      "call_id": "94b23a5b4e7bf77b",
+      "tool": "export_grid",
+      "sha256": "4c2240a491c1ad14a298e55647c9d19b0ef6cf9b9d7fa2a5b0a40973711b8808"
+    },
+    "data/raw/terrain_1_0.tif": {
+      "call_id": "209eabd5d965b371",
+      "tool": "export_grid",
+      "sha256": "051b5dd60e2cbdf4eb87700ba563c90b02afafcfc4676c3cb55457f78a0497c8"
+    },
+    "data/raw/terrain_1_1.tif": {
+      "call_id": "3c992325c683961f",
+      "tool": "export_grid",
+      "sha256": "011cac8f927a6a717efe360cbd62faba03887c909c8f9319567fb1eb258005b2"
+    },
+    "data/raw/boundary_mainland.geojson": {
+      "call_id": "2a149cb10c76089b",
+      "tool": "save_shapes",
+      "sha256": "0a7757e551f2d51495d522a3e62bafa6cdf90911a81891c63f11aaa750970559"
+    },
+    "data/raw/terrain_20m.tif": {
+      "call_id": [
+        "f653fd8386a59cca",
+        "94b23a5b4e7bf77b",
+        "209eabd5d965b371",
+        "3c992325c683961f"
+      ],
+      "tool": "export_grid",
+      "sha256": "d03fdb48cc8fba3f9efeef2fd6780d52464228412544dc27217c6a8561782556",
+      "step": "Mosaic four 20 m grids with scripts/prepare_raw.py"
+    },
+    "data/derived/mainland_land_100m.tif": {
+      "call_id": "104b936a25f56717",
+      "tool": "export_grid",
+      "sha256": "15fc8aa76b20f19d1a2fb6416ef51786a67fe43540bda536135c434f03b1b028",
+      "log": "data/call_log.jsonl; historical name energy_land_100m.tif"
+    },
+    "twin/public/data/baseline/hazards.json": {
+      "call_id": "e4ed8844b6adfe00",
+      "tool": "list_layers"
+    }
+  },
+  "local_scene": "data/raw/s2_scene.tif",
+  "label_steps": {
+    "pretraining": {
+      "file": "data/raw/grid_100m.tif",
+      "band": "built_surface",
+      "step": "Nearest-neighbour warp; positive ≥ 1500 m²/ha, negative ≤ 50 m²/ha"
+    },
+    "building": {
+      "file": "data/raw/buildings.geojson",
+      "step": "Rasterize footprint area at 2.5 m then aggregate to 10 m; positive ≥ 18.75%, negative zero"
+    },
+    "populated_built_area": {
+      "file": "data/raw/grid_100m.tif",
+      "bands": [
+        "population",
+        "built_surface"
+      ],
+      "step": "Nearest-neighbour warp; positive ≥ 15 people/ha and ≥ 800 built m²/ha; negative ≤ 1 person/ha and ≤ 400 built m²/ha"
+    },
+    "vegetated_land": {
+      "file": "data/derived/mainland_land_100m.tif",
+      "bands": [
+        "land_cover:tree cover",
+        "land_cover:shrubland",
+        "land_cover:grassland",
+        "land_cover:wetland",
+        "land_cover:mangroves",
+        "land_cover:moss and lichen"
+      ],
+      "step": "Nearest-neighbour warp and sum class shares; positive ≥ 80%, negative ≤ 5%"
+    }
+  },
+  "numbers": [
+    {
+      "output": "metrics.json#/training_core_pixels and #/held_out_core_pixels",
+      "values": {
+        "train": 1302442,
+        "held_out": 428315
+      },
+      "files": [
+        "data/raw/s2_scene.tif",
+        "data/raw/boundary_mainland.geojson"
+      ],
+      "step": "Mask RGB nodata and mainland; alternate 96-pixel blocks with an 11-pixel edge buffer"
+    },
+    {
+      "output": "metrics.json#/per_class/<class>/*",
+      "files": [
+        "data/raw/s2_scene.tif",
+        "data/raw/boundary_mainland.geojson",
+        "checkpoint.joblib"
+      ],
+      "step": "Use the class-specific label steps below. Count labelled train/test pixels; compare pretrained and fine-tuned scores to the held-out labels for AP; threshold scores at 0.5 for the classification report."
+    },
+    {
+      "output": "predictions.tif and predicted pixel count",
+      "value": 2913411,
+      "files": [
+        "data/raw/s2_scene.tif",
+        "data/raw/boundary_mainland.geojson",
+        "checkpoint.joblib"
+      ],
+      "step": "Score every valid mainland RGB pixel with each head; round scores × 100 in the raster (255 nodata)"
+    },
+    {
+      "output": "finds.geojson feature count and JUDGES.md",
+      "value": 13,
+      "counts_by_class": {
+        "building": 10,
+        "populated_built_area": 2,
+        "vegetated_land": 1
+      },
+      "score_thresholds": {
+        "building": 0.995,
+        "populated_built_area": 0.98,
+        "vegetated_land": 0.98
+      },
+      "files": [
+        "predictions.tif",
+        "data/raw/grid_100m.tif",
+        "data/raw/terrain_20m.tif"
+      ],
+      "step": "Rank unrounded scores within held-out local hazard cells, apply class score thresholds and 200 m separation, then count the selected points."
+    },
+    {
+      "output": "finds.geojson#/features/*/geometry/coordinates and properties/confidence",
+      "files": [
+        "predictions.tif",
+        "checkpoint.joblib",
+        "data/raw/s2_scene.tif"
+      ],
+      "step": "Transform the 10 m pixel centre to WGS84; export the uncalibrated class-head score rounded to 5 decimals."
+    },
+    {
+      "output": "finds.geojson#/features/*/properties/hazards/* and hazard_scenario",
+      "files": [
+        "data/raw/grid_100m.tif",
+        "data/raw/terrain_20m.tif",
+        "twin/public/data/baseline/overlays/index.json",
+        "twin/public/data/baseline/hazards.json"
+      ],
+      "step": "Nearest-neighbour warp the per-hit source_file/source_band to the RGB grid; record shares ≥ 0.5. Read export cell size from the overlay index and scenario from the layer catalogue."
+    },
+    {
+      "output": "chips/find-*.png",
+      "files": [
+        "data/raw/s2_scene.tif",
+        "finds.geojson",
+        "data/raw/grid_100m.tif",
+        "data/raw/terrain_20m.tif"
+      ],
+      "step": "Crop 33 × 33 RGB pixels; duplicate with the primary hazard mask and mark the centre; enlarge 5×."
+    }
+  ]
+}

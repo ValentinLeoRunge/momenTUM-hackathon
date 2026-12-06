@@ -48,6 +48,8 @@ async def save_shapes(client,features,prior=None,*,rerun=False):
     return prior,ids
 
 async def publish_state(client,features,parent,offset):
+    from .geometry import validate_city_features
+    validate_city_features(features)
     final=[score_feature(f) for f in features]
     expected={f["id"]:properties(f).get("residents") for f in final}
     for retry in (False,True):
@@ -202,9 +204,14 @@ def grade(features, measurements, plan, req, previous, no, *, existing=()):
 
     measured = [f for f in features if effect(properties(f)) != "none"]
     receipts = site_receipts(measured)
+    from .geometry import validate_city_features
+    try:
+        validate_city_features(features)
+    except ValueError as exc:
+        check("inside", False, str(exc), receipts)
     outside = [f["id"] for f in measured if measurements.get(f["id"], {}).get("outside") is not False]
     check("inside", not outside, "Outside or missing boundary check: " + ", ".join(outside)
-          if outside else "All measured sites passed the toolkit boundary check", receipts)
+          if outside else "Every footprint and rendered structure is inside both the fixed shown boundary and official city; measured sites also passed the toolkit boundary check", receipts)
 
     hazards = [k.split(".")[1] for k in previous if k.startswith("hazard.") and k.endswith(".residents_in_zone")]
     counting = [h for h in hazards if h in COUNTING]

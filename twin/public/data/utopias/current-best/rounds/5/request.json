@@ -1,0 +1,9 @@
+{
+  "constraints": {
+    "keep_historic_core": false,
+    "max_relocated_share": null
+  },
+  "goal": "quality",
+  "issue": null,
+  "text": "Build a weekly family food-truck, dancing and film night at Western Terraces with a cable-car and late-bus itinerary."
+}

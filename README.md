@@ -39,7 +39,7 @@ Three rules are absolute: **everyone stays housed**, hazards are judged at their
 
 A failed lock goes back to the planner for repair. A rejected round is never rendered or saved.
 
-**A ledger you can audit.** Every term in `ledger.json` (residents and built-up m² per hazard zone, green area, energy yield) names its source: a PangeAI `call_id` or a labelled design input. `scripts/check_ledger.py` recomputes every value from the saved responses and fails on any mismatch.
+**A ledger you can audit.** In the current design, modeled wildfire exposure falls from 193,467 to 149,696 residents and from 9,981,157 to 8,498,503 m² of building footprint. Modeled landslide exposure falls from 140,655 to 97,137 residents and from 5,647,029 to 4,179,039 m². The full comparison covers all seven hazard measures and traces each estimate to saved PangeAI receipts and labeled design inputs. [Current ledger](twin/public/data/utopias/current-best/ledger.json) · [Full hazard comparison and live rerun](docs/qa/current-best-judging-evidence.md)
 
 **PangeAI holds the city's state.** Each accepted round is appended to a chained `save_shapes` ref, so the next round starts from the city as it now stands. Undo moves the head back one round, and every older ref stays valid.
 
@@ -49,7 +49,9 @@ A failed lock goes back to the planner for repair. A rejected round is never ren
 
 **An honest result.** The saved demo is four accepted rounds: two for safety, two for quality of living. It moves 5,357 residents out of the wildfire and landslide zones into screened housing, which cuts both exposures by exactly that number. It then turns the cleared slopes into about 28 ha of parks and sites a 6.7 ha solar field on above-average sun. River-flood exposure rises by about 878 residents and stays below the counting threshold. Shaking is regional, so moving people within the city cannot change it, and the demo says so. → [Demo run](docs/qa/demo_run.md) · [Independent receipt re-runs](docs/qa/rerun_utopia.md) · [Site rules](docs/qa/site_rules.md) · [Decisions](docs/decisions.md)
 
-**Valparaíso 2100 — Current best.** The latest saved design rehouses about 44,037 residents and combines terraced housing with landscaped refuges, cableway stations, and convertible clean-air bays. Use **Show clean-air mode** in the atlas to see the inland bays enclosed. The exposure ledger measures the relocation. Refuge access and performance are shown as design targets. [Current design and evidence](docs/current-best.md)
+**Valparaíso 2100 — Current best.** The latest saved design rehouses about 44,037 residents and combines terraced housing with landscaped refuges, cableway stations, and convertible clean-air bays. The exposure ledger measures the relocation. Refuge access and performance are shown as design targets. [Current design and evidence](docs/current-best.md)
+
+**Round 6 adds four civic commons**, protected station approaches, water/energy service yards and maintained ravine edges. Use **Visit a civic commons…** in the twin. Every active footprint, rendered structure and marker is constrained to the fixed shown boundary as well as the official municipality. The current boundary repair removes excluded coastal proposals; the active design has 222 features. [Design and evidence](docs/current-best.md#round-six--connected-civic-commons-safe-approaches-and-maintained-ravines)
 
 ### Where things live
 
@@ -81,8 +83,8 @@ Without a backend, the twin opens **Valparaíso 2100 — Current best**. The ori
 ### Redesign the city by chat
 
 ```sh
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+python3.12 -m venv .venv && source .venv/bin/activate
+python -m pip install -r model/advanced/requirements.txt
 cp .env.example .env                                 # fill it in, see below
 python scripts/cache_blocks.py --offline             # build the local screening cache
 make backend                                         # FastAPI on http://127.0.0.1:8787
@@ -120,7 +122,7 @@ python scripts/make_demo_utopia.py --mode fixture --planner mock --analyst off -
 cd twin && npx playwright install chromium && npx playwright test   # smoke, hazards, markers, chat, published demo
 ```
 
-**Full regression gate.** Receipt check, cache rebuild, pytest, a guard that the baseline data are unchanged, ledger recompute, production build and every browser test:
+**Full regression gate.** Use the Python 3.12 environment and model requirements from setup above. The gate checks receipts, rebuilds the cache, runs pytest (including both satellite models), verifies that baseline data are unchanged, recomputes the ledger, and runs the production build and browser tests:
 
 ```sh
 bash scripts/regress.sh
@@ -134,6 +136,12 @@ python scripts/pick_rerun.py --utopia demo --n 5
 ```
 
 To regenerate the baseline atlas from PangeAI (the first run downloads a full Sentinel-2 scene), run `python scripts/build_data.py`, then `python scripts/test_boundary.py` and `python scripts/test_raw.py`.
+
+## Submission: satellite model bonus
+
+**Judge sampling file:** [`model/advanced/results/finds.geojson`](model/advanced/results/finds.geojson). Review the same finds in the [GitHub judge gallery](model/advanced/JUDGES.md), or download and open the [offline Valparaíso Hazard Atlas](model/advanced/results/judge.html) to toggle PangeAI hazards over the two imagery dates.
+
+On spatially held-out pixels, building AP was **0.642**, with **0.554 precision** and **0.754 recall** at the calibration-selected thresholds. These are pixel metrics against weak labels, not ground truth. See [model, validation and receipts](model/advanced/README.md). The [original RGB detector](model/README.md) is a baseline only; do not sample its finds for judging.
 
 ## Known limits
 

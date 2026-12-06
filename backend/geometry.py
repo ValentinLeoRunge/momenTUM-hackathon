@@ -57,3 +57,21 @@ def resolve_geometry(spec,candidates,blocks,boundary):
     return mapping(resolved)
 
 resolve=resolve_geometry
+
+
+def validate_city_features(features, city=None):
+    """Check whole footprints and every rendered structure, including unscored designs."""
+    from .geoio import boundary, extent
+    limits = [('official Valparaíso boundary', boundary()), ('shown city boundary', extent())] if city is None else [('city boundary', as_geometry(city))]
+    for feature in features:
+        ident = feature.get('id', 'unnamed intervention')
+        geometries = [('footprint', feature['geometry'])]
+        geometries.extend((f'structure {i}', item['geometry'])
+                          for i, item in enumerate(feature.get('properties', {}).get('structures', [])))
+        for label, raw in geometries:
+            geom = shape(raw)
+            if geom.is_empty or not geom.is_valid or geom.geom_type not in ('Polygon', 'MultiPolygon'):
+                raise ValueError(f'{ident}: invalid {label} geometry')
+            for label_boundary, area in limits:
+                if not area.covers(geom):
+                    raise ValueError(f'{ident}: {label} leaves the {label_boundary}')

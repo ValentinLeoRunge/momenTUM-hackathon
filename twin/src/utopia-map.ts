@@ -32,6 +32,12 @@ const protection:Record<string,{icon:string;color:string}>={
   waterfront_interchange:{icon:'↑',color:'#0072B2'},
   cable_station:{icon:'⌁',color:'#CC79A7'},
   flood_gate:{icon:'▱',color:'#0072B2'},
+  terrace_market:{icon:'♫',color:'#CE795B'},
+  market_connection:{icon:'↗',color:'#56B4E9'},
+  civic_commons:{icon:'✦',color:'#CE795B'},
+  civic_connection:{icon:'↔',color:'#56B4E9'},
+  civic_lifeline:{icon:'ϟ',color:'#009E73'},
+  ravine_care:{icon:'✿',color:'#8C510A'},
 }
 export const changeIcon=(kind:string)=>protection[kind]?.icon??icons[kind]??icons.none
 export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round:number,popup:boolean)=>HTMLElement,showThread:(id:string,round:number)=>void){
@@ -39,12 +45,21 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
   const clusters:maplibregl.Marker[]=[]
   let city:City|null=null,visible=false,popup:maplibregl.Popup|null=null
   let frame=0,shown:City|null=null
-  let shelterMode=false
-  const mode=el('button','Show clean-air mode','refuge-toggle')
-  mode.type='button';mode.hidden=true;mode.setAttribute('aria-pressed','false')
-  document.querySelector('#views')?.append(mode)
+
+  const market=el('button','Market plaza','market-view')
+  market.type='button';market.hidden=true
+  document.querySelector('#views')?.append(market)
+  const commons=el('select');commons.className='commons-picker';commons.ariaLabel='Visit a civic commons';commons.hidden=true
+  document.querySelector('#views')?.append(commons)
+  commons.onchange=()=>{if(commons.value)select(commons.value,undefined,true)}
+  const marketPin=()=>city?.markers.features.find(f=>f.properties?.icon==='terrace_market')
+  market.onclick=()=>{
+    const p=marketPin()?.properties
+    if(p)select(p.intervention_id,p.round,true)
+  }
+
   map.addSource('interventions',{type:'geojson',data:empty})
-  map.addSource('civic-architecture',{type:'geojson',data:empty})
+  map.addSource('civic-architecture',{type:'geojson',data:empty,maxzoom:15,tolerance:0})
   // Homes taken down in the utopia stay visible as low red ghosts.
   map.addSource('removed',{type:'geojson',data:empty})
   map.addLayer({id:'removed-ghost',type:'fill-extrusion',source:'removed',minzoom:11,paint:{
@@ -59,6 +74,9 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
   map.addLayer({id:'intervention-dash',type:'line',source:'interventions',filter:typeFilter('relocate_out','none'),paint:{
     'line-color':['coalesce',['get','hazard_color'],'#b6c4c6'],'line-width':3,'line-dasharray':[2,1.5]}})
   map.addLayer({id:'intervention-focus',type:'line',source:'interventions',filter:['==',['get','intervention_id'],''],layout:{'line-join':'round'},paint:{'line-color':'#ffb020','line-width':4,'line-blur':.5}})
+  const marketPath='market-refuge-path'
+  map.addLayer({id:marketPath,type:'fill',source:'civic-architecture',
+    filter:['==',['get','role'],'clear_refuge_route'],paint:{'fill-color':['get','color'],'fill-opacity':.88}})
   const architectureLayers=['civic-structures','civic-glazing'] as const
   for(const id of architectureLayers){
     map.addLayer({id,type:'fill-extrusion',source:'civic-architecture',minzoom:10.5,paint:{
@@ -69,17 +87,14 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
       'fill-extrusion-vertical-gradient':true,
     }})
   }
-  function setShelterMode(on:boolean){
-    shelterMode=on
-    mode.textContent=on?'Show everyday mode':'Show clean-air mode'
-    mode.setAttribute('aria-pressed',String(on))
-    for(const id of architectureLayers)map.setFilter(id,['all',
-      ['==',['get','glazed'],id==='civic-glazing'],
-      ['in',['get','mode'],['literal',['always',on?'shelter':'daily']]],
-    ])
-  }
-  setShelterMode(false)
-  mode.onclick=()=>setShelterMode(!shelterMode)
+
+  // The map shows the interchanges in their everyday, open state.
+  for(const id of architectureLayers)map.setFilter(id,['all',
+    ['==',['get','glazed'],id==='civic-glazing'],
+    ['!=',['get','role'],'clear_refuge_route'],
+    ['in',['get','mode'],['literal',['always','daily']]],
+  ])
+
   const key=(id:string,round:number)=>round+'/'+id
   function focus(id='',round=-1){
     map.setFilter('intervention-focus',['all',['==',['get','intervention_id'],id],['==',['get','round'],round]])
@@ -97,9 +112,20 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
     const link=el('button','Show in chat','text-button')
     link.onclick=()=>{popup?.remove();showThread(id,r);focus(id,r)}
     content.append(link)
-    popup=new maplibregl.Popup({offset:17,maxWidth:'310px',closeOnClick:false}).setLngLat(xy).setDOMContent(content).addTo(map)
+    popup=new maplibregl.Popup({offset:17,maxWidth:'310px',closeOnClick:false,focusAfterOpen:false,
+      ...(f.properties.icon==='civic_commons'?{anchor:'right' as const}:{}),
+    }).setLngLat(xy).setDOMContent(content).addTo(map)
     popup.on('close',()=>focus())
-    if(fly)map.easeTo({center:xy,zoom:Math.max(14,map.getZoom()),duration:450})
+    if(fly){
+      document.dispatchEvent(new Event('city-focus'))
+      map.setPadding({top:0,bottom:0,left:0,right:0})
+      if(f.properties.icon==='civic_commons'){
+        // Clear the overview's persistent chat padding before framing a small public space.
+        map.jumpTo({center:xy,zoom:16.5,bearing:35,pitch:35,padding:{top:0,bottom:0,left:0,right:0}})
+      }else map.easeTo(f.properties.icon==='terrace_market'
+        ?{center:xy,zoom:17.6,bearing:35,pitch:47,duration:650}
+        :{center:xy,zoom:Math.max(14,map.getZoom()),duration:450})
+    }
   }
   function clear(){
     popup?.remove();popup=null
@@ -141,8 +167,16 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
   function refresh(next:City|null,on:boolean){
     if(city===next&&visible===(on&&!!next))return
     city=next;visible=on&&!!city;clear()
-    mode.hidden=!visible||!city?.interventions.features.some(f=>f.properties?.design_kind==='convertible_interchange')
-    if(mode.hidden)setShelterMode(false)
+
+    market.hidden=!visible||!marketPin()
+    commons.replaceChildren()
+    const prompt=el('option','Visit a civic commons…');prompt.value='';commons.append(prompt)
+    for(const f of city?.markers.features??[]){
+      if(f.properties?.icon!=='civic_commons')continue
+      const option=el('option',f.properties.title);option.value=f.properties.intervention_id;commons.append(option)
+    }
+    commons.hidden=!visible||commons.options.length===1
+
     if(!frame)frame=requestAnimationFrame(updateSources)
     document.querySelector<HTMLElement>('#building')!.hidden=true
     for(const point of (visible?city?.markers.features:[])??[]){
@@ -197,9 +231,7 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
     ;(map.getSource('interventions') as GeoJSONSource).setData(interventions)
     ;(map.getSource('removed') as GeoJSONSource).setData(data?.removed??empty)
     ;(map.getSource('civic-architecture') as GeoJSONSource).setData(architecture)
-    // Coastal design extends past the detailed terrain crop. Reveal regional imagery there.
-    const hasWaterfront=data?.interventions.features.some(f=>f.properties?.design_kind==='living_coast')
-    if(map.getLayer('crop-mask'))map.setPaintProperty('crop-mask','fill-opacity',hasWaterfront?.3:1)
+    if(map.getLayer('crop-mask'))map.setPaintProperty('crop-mask','fill-opacity',1)
   }
   function showRound(round:number){
     // Frame every change of one round so moved homes are visible on arrival.
@@ -213,7 +245,7 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
     if(!Number.isFinite(w))return
     map.fitBounds([[w,s],[e,n]],{padding:{top:80,bottom:80,left:60,right:60},pitch:55,maxZoom:16,duration:1200})
   }
-  map.on('click',['intervention-fill','intervention-line','intervention-dash',...architectureLayers],e=>{
+  map.on('click',['intervention-fill','intervention-line','intervention-dash',marketPath,...architectureLayers],e=>{
     const p=e.features?.[0]?.properties;if(p)select(p.intervention_id,p.round)
   })
   map.on('moveend',clusterPins)

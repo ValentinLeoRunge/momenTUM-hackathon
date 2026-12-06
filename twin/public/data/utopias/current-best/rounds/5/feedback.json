@@ -1,0 +1,39 @@
+{
+  "based_on_round": 4,
+  "findings": [
+    {
+      "analysis_id": "25fadb42-571b-4b12-ac18-e84563fafc69",
+      "block_ids": [],
+      "hexes": [],
+      "id": "market_review",
+      "issue": null,
+      "kind": "tabletop_review",
+      "metrics": {},
+      "place_names": [
+        "Western Terraces"
+      ],
+      "source": "analyst",
+      "text": "PangeAI flagged queue spillover and overlapping event, boarding and refuge movements."
+    },
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "market_siting",
+      "issue": null,
+      "kind": "site_screen",
+      "metrics": {
+        "terrain_slope": {
+          "call_id": "ccab478008037435",
+          "source_path": "payload.sites.0.values.slope.mean",
+          "unit": "°",
+          "value": 11.170864967409345
+        }
+      },
+      "place_names": [
+        "Western Terraces"
+      ],
+      "source": "toolkit",
+      "text": "Toolkit readings cover the plaza footprint."
+    }
+  ]
+}

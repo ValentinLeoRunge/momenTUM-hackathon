@@ -90,6 +90,7 @@ async function start(){
   Object.defineProperties(twin,Object.getOwnPropertyDescriptors(chat))
   // The chat opens with the page and covers the right of the map: refit when it opens or closes at overview.
   map.on('dragstart',()=>{atOverview=false})
+  document.addEventListener('city-focus',()=>{atOverview=false})
   document.addEventListener('chat-toggle',()=>{if(atOverview)goTo('overview')})
   goTo('overview')
   await idle

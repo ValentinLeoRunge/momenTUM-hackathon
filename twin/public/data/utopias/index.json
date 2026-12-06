@@ -2,10 +2,10 @@
   {
     "created_utc": "2026-12-06T11:16:35.975649+00:00",
     "data_version": "2026-12-02b",
-    "head_state_ref": "2b4ecdd8522762fa",
+    "head_state_ref": "e8b9ec8bfea88217",
     "name": "Valparaíso 2100 — Current best",
     "planner_model": "toolkit-screened",
-    "rounds": 4,
+    "rounds": 6,
     "slug": "current-best"
   }
 ]

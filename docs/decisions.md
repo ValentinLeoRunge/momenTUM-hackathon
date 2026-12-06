@@ -1,5 +1,68 @@
 # Boundary decision
 
+## Judging evidence scope · 2026-12-06
+
+Max approved steps 2, 3 and 5 of the submission recommendation. The repo now has a separate, reproducible comparison of resident and building footprint exposure because the active ledger lacks the building footprint series. The report uses the official baseline and the accepted clearance and housing receipts, including the saved housing footprint assumptions. A live PangeAI readback verifies the current intervention head. The README identifies that head and explains the remaining submission gaps. The sustainability record reports the land tradeoffs and current evidence gaps so further design choices can be discussed before changing the city. [Judging evidence and methodology](qa/current-best-judging-evidence.md).
+
+## Displayed-boundary discrepancy · resolved using the fixed shown outline
+
+**Max chose: “Keep the shown boundary fixed; redesign affected features inside it.”** The implemented correction removes 23 excluded features and revises 11, leaving 222 active features in state `e8b9ec8bfea88217`. The official and shown outlines are unchanged. The old 245-feature snapshot is preserved under `log/utopia-work/displayed-boundary/prior-a1c500ffe3a83fb4` and remains available by its immutable PangeAI ref.
+
+Reasons for the correction:
+
+- Remove fully excluded harbor-energy installations, outside coastal stations/cableways/refuge nodes and outside evacuation routes. Their required sites are beyond the fixed design area; relocating a harbor or beach installation inland would misrepresent its function.
+- Remove both coastal flood-gate concepts, including the partly retained Portales footprint. A truncated barrier is not a valid replacement for the complete protection concept.
+- Retain continuous interior portions of two bus corridors, three evacuation approaches, the heat-network reservation and the Portales public garden. Reword their purposes and limits; none claims complete service to excluded coastal destinations.
+- Rebuild affected cable terminals/cabins at interior endpoints. Reconstruct the entire Portales transfer/refuge assembly 56.5 m inland instead of truncating its platforms and raised deck. The relocated refuge remains a concept requiring site-specific engineering and accessible entry checks.
+- Enforce both boundaries in grading, publishing, asset generation and saved-state validation. Keep shifted markers inside both; clip removal-ghost display geometry with a centimetre-scale interior margin. This does not alter the population allocation or scored relocation ledger.
+
+Validation: all seven locks reran for revised rounds 3–6; all scored values were unchanged; new PangeAI save/readback chains matched feature IDs and counts; 222 footprints, 1,355 architectural structures, 336 new housing footprints, 222 markers and all removal ghosts fit the shown area. The full Python suite passed (75 tests, 2 skipped), the published replay browser tests passed (2), and the receipt audit passed. A subsequent focused boundary/build test run passed after the ghost-display correction (7 tests). [Per-feature action record](qa/displayed-boundary-revision.json).
+
+Max reported improvements outside the shown city border. Audit of current state `a1c500ffe3a83fb4` confirms that 34 Round 3–4 coastal/transit features extend beyond `twin/public/data/baseline/extent.geojson`, the 21-vertex boundary shown as the white outline. All current feature footprints and rendered structures pass the detailed official municipal boundary check. The four Round 6 commons fit both boundaries. These facts do not satisfy Max's displayed-border requirement: earlier validation used the official municipality and missed the smaller displayed area.
+
+The displayed mainland preview covers about 291.36 km²; the detailed official mainland covers about 311.04 km² and includes northern coastal areas cut off by the preview. Two materially different corrections were presented for discussion: keep the displayed area fixed and relocate/redesign/remove the affected coastal and transit parts, or display the full official municipal boundary and retain geographically valid designs. This described the choice before implementation; the approved resolution follows. Do not silently clip routes, hide the discrepancy, or enlarge an outline to an arbitrary envelope of the additions. [Feature-by-feature audit](qa/displayed-boundary-audit.json).
+
+## Collaboration agreement · 2026-12-06
+
+Max requires discussion of future changes before implementation and a written reason for every change. Proposals must explain the problem, exact city location, alternatives, evidence, tradeoffs and uncertainties. Obtain agreement on the detailed scope before implementation; broad priorities alone do not approve a specific design. Record approval status and subsequent validation here. This agreement also appears in the repository's `AGENTS.md`.
+
+## Round 6 · retrospective rationale, awaiting Max's design review
+
+### Approved microcommunity revision · 2026-12-06
+
+**Post-update review completed:** PangeAI recommends keeping the revision: the distinct programs follow its prior critique and reduce duplication. Its top decisions for Max are the staffing/operating model of each commons, evidence thresholds before adding users or programs, and treating refuge aisles/replacement-bus areas as protected operational zones. This was a concept review using the supplied implementation record and conversation context; it did not dereference the toolkit state or run a new spatial, demand, accessibility or emergency-performance model. No further design changes follow automatically from this advice. [Full response and methodology](../log/analyst/9d05b2a0-9052-4df6-a6f4-ccaa6f0bf42b.json).
+
+Max explicitly requested pulling the repo, updating the 3D model to the differentiated microcommunity approach discussed above, and running another PangeAI analysis afterward. The implementation retains the four screened sites and shared refuge approaches. It revises Round 6 from its original Round 5 parent, preserving the old Round 6 snapshot under `log/utopia-work/civic-round/prior-f5751f1b26545441` and its immutable PangeAI ref. Revised state `a1c500ffe3a83fb4` still contains 245 features. This avoids drawing both old and revised commons on top of each other.
+
+| Site | Implemented change | Reason and alternative considered |
+|---|---|---|
+| Western Terraces | Replace court and generic kiosks with shaded family/market-overflow seating, two maker/repair studios and a repair workshop. | Support the existing Saturday market and everyday family use. Avoid a duplicate food market or stage. |
+| Northeastern Terraces | Replace court with a shaded study garden; retain three local-food stalls and provide a cooperative library/workshop. | Make everyday shopping and school/work support the neighborhood focus, rather than repeating a clinic and sports court. |
+| Central Terraces | Quiet planted garden with rest seats and conceptual walking loop, reading pavilion and community care rooms. | Prioritize calmer intergenerational care and learning. Civic care rooms are not designated protected refuges or a commitment to clinical staffing. |
+| Southern Terraces | Expanded sheltered commuter court, cycle shelter/racks, journey information, one refreshment kiosk and work lounge. | Support longer trips and service interruptions. Retain separate replacement-bus waiting and protected circulation rather than using boarding space for events. |
+| All four | Keep shaded play, toilets, seating, trees and protected approaches; identify site-specific civic backup loads. | Preserve basic amenities and shared safety systems while differentiating programs. Refuge supply stays assigned to existing refuge microgrids; remove the new yards' unsupported 96-hour target. |
+
+Ravine geometry remains schematic; labels now describe maintenance and drainage reservations. Neither ecological suitability nor hydraulic capacity is established. No new housing or population is added. All seven locks passed; local whole-footprint/structure checks and new toolkit boundary reads passed; final saved IDs matched. The scored exposure ledger carries forward. Accessibility, service demand/capacity, crowding, supply interconnections, autonomy and future growth limits require further evidence. [Requested post-update PangeAI prompt](../log/analyst/requests/microcommunity-review-9d05b2a0.json).
+
+**Earlier discussion, before the implementation request:** Max prefers PangeAI's differentiated commons approach over the implemented repeated layouts. He supports allowing microcommunities to thrive as a basis for safer city growth. This establishes the design direction: locally distinct neighborhood centers, with services and connections that support their communities. Specific programs, layouts, capacities and implementation changes remain to be discussed before editing the city. The four proposed identities remain a starting point for that discussion; no revised geometry has been approved or implemented.
+
+PangeAI completed the requested critique: retain the overall concept for discussion; revise the repeated commons programs and define service-yard loads; keep protected approaches subject to accessibility/crowd testing; keep ravine zones as operational reservations with performance unproven. Suggested identities are Western market/family support, Northeastern everyday services, Central care/learning, and Southern transit waiting. These are analyst proposals, not approved changes. [Full response](../log/analyst/e0926659-d872-4345-bbdb-4ff97014b884.json). No city changes were made in response.
+
+Max subsequently asked to send these changes and their reasons to PangeAI. Submitted analysis `e0926659-d872-4345-bbdb-4ff97014b884` in the [existing city chat](https://app.pangeai.com/chat/v4vhrfaz95b7nfdbb3356qlo) for a keep/revise/remove critique, duplication checks and decisions for discussion. This authorizes the critique; the individual design choices still await Max's review. [Exact submitted prompt](../log/analyst/requests/round6-user-review-e0926659.json).
+
+Max identified neighborhood life, accessible travel and resilience as important and required changes to be explicitly in the city. The agent chose and implemented the following details before discussing them individually. These are retrospective explanations, not a record of Max approving those details. No further city changes accompany this record.
+
+| Change and location | Reason for the agent's choice | Evidence and limitations |
+|---|---|---|
+| Civic commons beside the Western, Northeastern, Central and Southern Terraces interchanges | Put play, sport, local food, learning and care near the existing housing and transit network; give the new districts everyday destinations. | Geometry avoids accepted housing and the western market. Toolkit readings show zero mapped population and built surface at the four sites. Ecological suitability and community preferences remain unverified. |
+| Four protected approaches from the commons to the existing shared clean-air bays, with separate bus waiting space | Reuse existing refuge locations and reserve circulation space apart from furniture, events and boarding. | Layout checks avoid furniture and modeled boarding platforms. Route grades, accessibility, travel times and crowd performance remain unverified. |
+| Four water-and-energy service yards beside the commons | Reserve space for local critical services during supply interruptions and separate equipment from play areas. | Equipment and reserves are drawn in the twin. Capacity, autonomy, structural design and operating performance remain design targets. |
+| Maintenance, recreation and drainage reservations in eleven already-cleared ravine parks | Make inspection access visible and separate recreation from reserved drainage space. | Schematic zoning stays within the existing park footprints. It is not a computed flow path or demonstrated reduction in flood or debris risk. |
+| Mandatory boundary validation throughout grading, publishing, asset generation and saved-state validation | Enforce Max's requirement for changes to stay inside Valparaíso, including unscored additions and rendered structures. | Complete geometries are checked against the detailed official polygon; all 23 new footprints also passed toolkit boundary checks. |
+| Commons selector, evidence cards and corrected map framing | Let Max locate, inspect and question each addition directly in the twin. | The focused browser test and computer-use verification passed. |
+
+The agent selected nearby vacant sites and shared existing refuges instead of adding another refuge at every commons. No detailed alternatives were presented to Max before implementation. Review may retain, revise or remove these choices. Round 6 preserves the scored exposure ledger; it earns no modeled hazard reduction. See [the Round 6 design and receipts](current-best.md#round-six--connected-civic-commons-safe-approaches-and-maintained-ravines).
+
 Official scoring boundary `3f0ba727d07dd132` (receipt `636d7db8eb25ea4e`) includes 264,393 residents. The rendered mainland preview `c9c863ce72a68c5c` (receipt `4c83095579f0045e`) includes 165,154. Official cover is 58.29%. The preview cuts through developed land. The map uses the mainland extent, and every city counter refers to the full official comuna. The official display outline is also a simplified preview.
 
 | Hazard | Official residents in zone |

@@ -1,0 +1,974 @@
+{
+  "affected": [
+    {
+      "design_kind": "rapid_bus",
+      "id": "r3-bus-01",
+      "outside_footprint_m2": 15235.83,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Dedicated cross-town rapid-bus corridor"
+    },
+    {
+      "design_kind": "rapid_bus",
+      "id": "r3-bus-02",
+      "outside_footprint_m2": 32258.834,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Dedicated cross-town rapid-bus corridor"
+    },
+    {
+      "design_kind": "rapid_bus",
+      "id": "r3-bus-08",
+      "outside_footprint_m2": 48647.639,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Dedicated cross-town rapid-bus corridor"
+    },
+    {
+      "design_kind": "cableway",
+      "id": "r3-cable-1",
+      "outside_footprint_m2": 25231.931,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Playa Ancha cableway"
+    },
+    {
+      "design_kind": "cableway",
+      "id": "r3-cable-2",
+      "outside_footprint_m2": 32405.499,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Puerto–Cordillera cableway"
+    },
+    {
+      "design_kind": "cableway",
+      "id": "r3-cable-3",
+      "outside_footprint_m2": 6742.968,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Almendral–Mariposas cableway"
+    },
+    {
+      "design_kind": "marine_energy",
+      "id": "r3-harbor-wave",
+      "outside_footprint_m2": 963.921,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Molo de Abrigo wave power and outlook"
+    },
+    {
+      "design_kind": "heat_recovery",
+      "id": "r3-heat-reuse",
+      "outside_footprint_m2": 9947.714,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Almendral civic heat recovery network"
+    },
+    {
+      "design_kind": "microgrid",
+      "id": "r3-microgrid-1",
+      "outside_footprint_m2": 5547.0,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Playa Ancha seismic lifeline microgrid"
+    },
+    {
+      "design_kind": "microgrid",
+      "id": "r3-microgrid-2",
+      "outside_footprint_m2": 5547.0,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Puerto seismic lifeline microgrid"
+    },
+    {
+      "design_kind": "living_coast",
+      "id": "r3-promenade-1",
+      "outside_footprint_m2": 2720.547,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Las Torpederas dunes and public promenade"
+    },
+    {
+      "design_kind": "living_coast",
+      "id": "r3-promenade-2",
+      "outside_footprint_m2": 2938.929,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Caleta Portales dunes and public promenade"
+    },
+    {
+      "design_kind": "refuge",
+      "id": "r3-refuge-1",
+      "outside_footprint_m2": 2187.0,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Playa Ancha clean-air and emergency center"
+    },
+    {
+      "design_kind": "refuge",
+      "id": "r3-refuge-2",
+      "outside_footprint_m2": 2187.0,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Puerto clean-air and emergency center"
+    },
+    {
+      "design_kind": "tsunami",
+      "id": "r3-tsunami-1",
+      "outside_footprint_m2": 10972.988,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Las Torpederas accessible tsunami evacuation corridor"
+    },
+    {
+      "design_kind": "tsunami",
+      "id": "r3-tsunami-2",
+      "outside_footprint_m2": 14033.357,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Caleta El Membrillo accessible tsunami evacuation corridor"
+    },
+    {
+      "design_kind": "tsunami",
+      "id": "r3-tsunami-3",
+      "outside_footprint_m2": 19526.502,
+      "outside_structures": [],
+      "round": 3,
+      "type": "San Mateo accessible tsunami evacuation corridor"
+    },
+    {
+      "design_kind": "tsunami",
+      "id": "r3-tsunami-4",
+      "outside_footprint_m2": 15057.922,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Puerto accessible tsunami evacuation corridor"
+    },
+    {
+      "design_kind": "tsunami",
+      "id": "r3-tsunami-5",
+      "outside_footprint_m2": 15681.216,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Muelle Prat accessible tsunami evacuation corridor"
+    },
+    {
+      "design_kind": "tsunami",
+      "id": "r3-tsunami-6",
+      "outside_footprint_m2": 17733.763,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Bellavista accessible tsunami evacuation corridor"
+    },
+    {
+      "design_kind": "tsunami",
+      "id": "r3-tsunami-7",
+      "outside_footprint_m2": 8586.044,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Muelle Barón accessible tsunami evacuation corridor"
+    },
+    {
+      "design_kind": "tsunami",
+      "id": "r3-tsunami-8",
+      "outside_footprint_m2": 3265.441,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Barón accessible tsunami evacuation corridor"
+    },
+    {
+      "design_kind": "tsunami",
+      "id": "r3-tsunami-9",
+      "outside_footprint_m2": 270.631,
+      "outside_structures": [],
+      "round": 3,
+      "type": "Caleta Portales accessible tsunami evacuation corridor"
+    },
+    {
+      "design_kind": "cable_station",
+      "id": "r4-cable-1-stations",
+      "outside_footprint_m2": 80256.111,
+      "outside_structures": [
+        {
+          "index": 0,
+          "outside_m2": 456.0,
+          "role": null
+        },
+        {
+          "index": 1,
+          "outside_m2": 644.0,
+          "role": null
+        },
+        {
+          "index": 2,
+          "outside_m2": 336.0,
+          "role": null
+        },
+        {
+          "index": 3,
+          "outside_m2": 456.0,
+          "role": null
+        },
+        {
+          "index": 4,
+          "outside_m2": 644.0,
+          "role": null
+        },
+        {
+          "index": 5,
+          "outside_m2": 336.0,
+          "role": null
+        },
+        {
+          "index": 6,
+          "outside_m2": 2847.592,
+          "role": null
+        },
+        {
+          "index": 7,
+          "outside_m2": 6.76,
+          "role": null
+        },
+        {
+          "index": 8,
+          "outside_m2": 15.0,
+          "role": null
+        },
+        {
+          "index": 9,
+          "outside_m2": 6.76,
+          "role": null
+        },
+        {
+          "index": 10,
+          "outside_m2": 15.0,
+          "role": null
+        },
+        {
+          "index": 11,
+          "outside_m2": 6.76,
+          "role": null
+        },
+        {
+          "index": 12,
+          "outside_m2": 15.0,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Playa Ancha cableway stations and cabins"
+    },
+    {
+      "design_kind": "cable_station",
+      "id": "r4-cable-2-stations",
+      "outside_footprint_m2": 102729.237,
+      "outside_structures": [
+        {
+          "index": 0,
+          "outside_m2": 456.0,
+          "role": null
+        },
+        {
+          "index": 1,
+          "outside_m2": 644.0,
+          "role": null
+        },
+        {
+          "index": 2,
+          "outside_m2": 336.0,
+          "role": null
+        },
+        {
+          "index": 3,
+          "outside_m2": 456.0,
+          "role": null
+        },
+        {
+          "index": 4,
+          "outside_m2": 644.0,
+          "role": null
+        },
+        {
+          "index": 5,
+          "outside_m2": 336.0,
+          "role": null
+        },
+        {
+          "index": 6,
+          "outside_m2": 3543.855,
+          "role": null
+        },
+        {
+          "index": 7,
+          "outside_m2": 6.76,
+          "role": null
+        },
+        {
+          "index": 8,
+          "outside_m2": 15.0,
+          "role": null
+        },
+        {
+          "index": 9,
+          "outside_m2": 6.76,
+          "role": null
+        },
+        {
+          "index": 10,
+          "outside_m2": 15.0,
+          "role": null
+        },
+        {
+          "index": 11,
+          "outside_m2": 6.76,
+          "role": null
+        },
+        {
+          "index": 12,
+          "outside_m2": 15.0,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Puerto–Cordillera cableway stations and cabins"
+    },
+    {
+      "design_kind": "cable_station",
+      "id": "r4-cable-3-stations",
+      "outside_footprint_m2": 21771.192,
+      "outside_structures": [
+        {
+          "index": 0,
+          "outside_m2": 456.0,
+          "role": null
+        },
+        {
+          "index": 1,
+          "outside_m2": 644.0,
+          "role": null
+        },
+        {
+          "index": 2,
+          "outside_m2": 336.0,
+          "role": null
+        },
+        {
+          "index": 6,
+          "outside_m2": 802.544,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Almendral–Mariposas cableway stations and cabins"
+    },
+    {
+      "design_kind": "cable_station",
+      "id": "r4-cable-4-stations",
+      "outside_footprint_m2": 1.825,
+      "outside_structures": [
+        {
+          "index": 6,
+          "outside_m2": 41.088,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Barón–Placeres cableway stations and cabins"
+    },
+    {
+      "design_kind": "flood_gate",
+      "id": "r4-flood-gate-portales",
+      "outside_footprint_m2": 221.265,
+      "outside_structures": [
+        {
+          "index": 0,
+          "outside_m2": 221.265,
+          "role": null
+        },
+        {
+          "index": 1,
+          "outside_m2": 29.227,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Barón–Portales retractable flood protection"
+    },
+    {
+      "design_kind": "flood_gate",
+      "id": "r4-flood-gate-torpederas",
+      "outside_footprint_m2": 255.0,
+      "outside_structures": [
+        {
+          "index": 0,
+          "outside_m2": 255.0,
+          "role": null
+        },
+        {
+          "index": 1,
+          "outside_m2": 32.2,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Las Torpederas retractable flood protection"
+    },
+    {
+      "design_kind": "marine_energy",
+      "id": "r4-harbor-energy",
+      "outside_footprint_m2": 963.921,
+      "outside_structures": [
+        {
+          "index": 0,
+          "outside_m2": 65.702,
+          "role": null
+        },
+        {
+          "index": 1,
+          "outside_m2": 33.18,
+          "role": null
+        },
+        {
+          "index": 2,
+          "outside_m2": 27.579,
+          "role": null
+        },
+        {
+          "index": 3,
+          "outside_m2": 9.808,
+          "role": null
+        },
+        {
+          "index": 4,
+          "outside_m2": 48.086,
+          "role": null
+        },
+        {
+          "index": 5,
+          "outside_m2": 24.347,
+          "role": null
+        },
+        {
+          "index": 6,
+          "outside_m2": 68.593,
+          "role": null
+        },
+        {
+          "index": 7,
+          "outside_m2": 38.995,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Molo de Abrigo marine energy chambers"
+    },
+    {
+      "design_kind": "waterfront_interchange",
+      "id": "r4-waterfront-almendral",
+      "outside_footprint_m2": 10944.0,
+      "outside_structures": [
+        {
+          "index": 0,
+          "outside_m2": 168.0,
+          "role": null
+        },
+        {
+          "index": 1,
+          "outside_m2": 80.0,
+          "role": null
+        },
+        {
+          "index": 2,
+          "outside_m2": 0.563,
+          "role": null
+        },
+        {
+          "index": 3,
+          "outside_m2": 0.562,
+          "role": null
+        },
+        {
+          "index": 4,
+          "outside_m2": 4.125,
+          "role": null
+        },
+        {
+          "index": 5,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 6,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 7,
+          "outside_m2": 8.82,
+          "role": null
+        },
+        {
+          "index": 8,
+          "outside_m2": 168.0,
+          "role": null
+        },
+        {
+          "index": 9,
+          "outside_m2": 80.0,
+          "role": null
+        },
+        {
+          "index": 10,
+          "outside_m2": 0.563,
+          "role": null
+        },
+        {
+          "index": 11,
+          "outside_m2": 0.562,
+          "role": null
+        },
+        {
+          "index": 12,
+          "outside_m2": 4.125,
+          "role": null
+        },
+        {
+          "index": 13,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 14,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 15,
+          "outside_m2": 8.82,
+          "role": null
+        },
+        {
+          "index": 16,
+          "outside_m2": 2146.0,
+          "role": null
+        },
+        {
+          "index": 17,
+          "outside_m2": 1728.0,
+          "role": null
+        },
+        {
+          "index": 18,
+          "outside_m2": 352.0,
+          "role": null
+        },
+        {
+          "index": 19,
+          "outside_m2": 240.0,
+          "role": null
+        },
+        {
+          "index": 20,
+          "outside_m2": 536.0,
+          "role": null
+        },
+        {
+          "index": 21,
+          "outside_m2": 264.0,
+          "role": null
+        },
+        {
+          "index": 22,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 23,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 24,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 25,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 26,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 27,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 28,
+          "outside_m2": 0.64,
+          "role": null
+        },
+        {
+          "index": 29,
+          "outside_m2": 0.64,
+          "role": null
+        },
+        {
+          "index": 30,
+          "outside_m2": 0.64,
+          "role": null
+        },
+        {
+          "index": 31,
+          "outside_m2": 0.64,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Almendral–Francia station and raised refuge"
+    },
+    {
+      "design_kind": "waterfront_interchange",
+      "id": "r4-waterfront-portales",
+      "outside_footprint_m2": 2418.64,
+      "outside_structures": [
+        {
+          "index": 16,
+          "outside_m2": 40.107,
+          "role": null
+        },
+        {
+          "index": 17,
+          "outside_m2": 8.392,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Barón–Portales station and raised refuge"
+    },
+    {
+      "design_kind": "waterfront_interchange",
+      "id": "r4-waterfront-puerto",
+      "outside_footprint_m2": 5057.644,
+      "outside_structures": [
+        {
+          "index": 0,
+          "outside_m2": 168.0,
+          "role": null
+        },
+        {
+          "index": 1,
+          "outside_m2": 80.0,
+          "role": null
+        },
+        {
+          "index": 2,
+          "outside_m2": 0.562,
+          "role": null
+        },
+        {
+          "index": 3,
+          "outside_m2": 0.562,
+          "role": null
+        },
+        {
+          "index": 4,
+          "outside_m2": 4.125,
+          "role": null
+        },
+        {
+          "index": 5,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 6,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 7,
+          "outside_m2": 8.82,
+          "role": null
+        },
+        {
+          "index": 8,
+          "outside_m2": 168.0,
+          "role": null
+        },
+        {
+          "index": 9,
+          "outside_m2": 80.0,
+          "role": null
+        },
+        {
+          "index": 10,
+          "outside_m2": 0.562,
+          "role": null
+        },
+        {
+          "index": 11,
+          "outside_m2": 0.563,
+          "role": null
+        },
+        {
+          "index": 12,
+          "outside_m2": 4.125,
+          "role": null
+        },
+        {
+          "index": 13,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 14,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 15,
+          "outside_m2": 8.82,
+          "role": null
+        },
+        {
+          "index": 16,
+          "outside_m2": 1320.134,
+          "role": null
+        },
+        {
+          "index": 17,
+          "outside_m2": 1098.578,
+          "role": null
+        },
+        {
+          "index": 18,
+          "outside_m2": 352.0,
+          "role": null
+        },
+        {
+          "index": 19,
+          "outside_m2": 81.3,
+          "role": null
+        },
+        {
+          "index": 20,
+          "outside_m2": 416.741,
+          "role": null
+        },
+        {
+          "index": 21,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 22,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 23,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 24,
+          "outside_m2": 7.315,
+          "role": null
+        },
+        {
+          "index": 25,
+          "outside_m2": 0.64,
+          "role": null
+        },
+        {
+          "index": 26,
+          "outside_m2": 0.64,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Puerto station and raised refuge"
+    },
+    {
+      "design_kind": "waterfront_interchange",
+      "id": "r4-waterfront-torpederas",
+      "outside_footprint_m2": 10944.0,
+      "outside_structures": [
+        {
+          "index": 0,
+          "outside_m2": 168.0,
+          "role": null
+        },
+        {
+          "index": 1,
+          "outside_m2": 80.0,
+          "role": null
+        },
+        {
+          "index": 2,
+          "outside_m2": 0.563,
+          "role": null
+        },
+        {
+          "index": 3,
+          "outside_m2": 0.562,
+          "role": null
+        },
+        {
+          "index": 4,
+          "outside_m2": 4.125,
+          "role": null
+        },
+        {
+          "index": 5,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 6,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 7,
+          "outside_m2": 8.82,
+          "role": null
+        },
+        {
+          "index": 8,
+          "outside_m2": 168.0,
+          "role": null
+        },
+        {
+          "index": 9,
+          "outside_m2": 80.0,
+          "role": null
+        },
+        {
+          "index": 10,
+          "outside_m2": 0.563,
+          "role": null
+        },
+        {
+          "index": 11,
+          "outside_m2": 0.563,
+          "role": null
+        },
+        {
+          "index": 12,
+          "outside_m2": 4.125,
+          "role": null
+        },
+        {
+          "index": 13,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 14,
+          "outside_m2": 1.0,
+          "role": null
+        },
+        {
+          "index": 15,
+          "outside_m2": 8.82,
+          "role": null
+        },
+        {
+          "index": 16,
+          "outside_m2": 2146.0,
+          "role": null
+        },
+        {
+          "index": 17,
+          "outside_m2": 1728.0,
+          "role": null
+        },
+        {
+          "index": 18,
+          "outside_m2": 352.0,
+          "role": null
+        },
+        {
+          "index": 19,
+          "outside_m2": 240.0,
+          "role": null
+        },
+        {
+          "index": 20,
+          "outside_m2": 536.0,
+          "role": null
+        },
+        {
+          "index": 21,
+          "outside_m2": 264.0,
+          "role": null
+        },
+        {
+          "index": 22,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 23,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 24,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 25,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 26,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 27,
+          "outside_m2": 7.84,
+          "role": null
+        },
+        {
+          "index": 28,
+          "outside_m2": 0.64,
+          "role": null
+        },
+        {
+          "index": 29,
+          "outside_m2": 0.64,
+          "role": null
+        },
+        {
+          "index": 30,
+          "outside_m2": 0.64,
+          "role": null
+        },
+        {
+          "index": 31,
+          "outside_m2": 0.64,
+          "role": null
+        }
+      ],
+      "round": 4,
+      "type": "Las Torpederas station and raised refuge"
+    }
+  ],
+  "affected_features": 34,
+  "all_features_inside_official": true,
+  "displayed_boundary": "twin/public/data/baseline/extent.geojson",
+  "official_boundary": "data/derived/official_detailed.geojson",
+  "state_ref": "a1c500ffe3a83fb4",
+  "status": "Resolved after Max chose the fixed shown boundary; see displayed-boundary-revision.json",
+  "revised_state_ref": "e8b9ec8bfea88217"
+}

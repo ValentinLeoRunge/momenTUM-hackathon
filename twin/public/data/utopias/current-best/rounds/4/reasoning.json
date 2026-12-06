@@ -6,33 +6,129 @@
     }
   ],
   "author": "User-led Valparaíso design",
+  "boundary_revision": {
+    "actions": [
+      {
+        "action": "remove",
+        "id": "r4-cable-1-stations",
+        "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+      },
+      {
+        "action": "remove",
+        "id": "r4-cable-2-stations",
+        "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+      },
+      {
+        "action": "rebuild_interior_cable_endpoints",
+        "id": "r4-cable-3-stations",
+        "remaining_m2": 62249.67,
+        "type": "Interior hillside cable terminals and cabins"
+      },
+      {
+        "action": "rebuild_interior_cable_endpoints",
+        "id": "r4-cable-4-stations",
+        "remaining_m2": 59017.22,
+        "type": "Interior hillside cable terminals and cabins"
+      },
+      {
+        "action": "remove",
+        "id": "r4-flood-gate-portales",
+        "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+      },
+      {
+        "action": "remove",
+        "id": "r4-flood-gate-torpederas",
+        "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+      },
+      {
+        "action": "remove",
+        "id": "r4-harbor-energy",
+        "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+      },
+      {
+        "action": "remove",
+        "id": "r4-waterfront-almendral",
+        "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+      },
+      {
+        "action": "relocate_complete_station_inland",
+        "id": "r4-waterfront-portales",
+        "remaining_m2": 10944.0,
+        "type": "Portales inland transfer and refuge concept"
+      },
+      {
+        "action": "remove",
+        "id": "r4-waterfront-puerto",
+        "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+      },
+      {
+        "action": "remove",
+        "id": "r4-waterfront-torpederas",
+        "reason": "Required site lies outside fixed shown boundary; partial flood controls are not retained"
+      }
+    ],
+    "source_state": "a1c500ffe3a83fb4"
+  },
   "interventions": [
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
+        "quake_pga",
+        "wildfire"
       ],
       "answers_findings": [
         "transit_refuge"
       ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_2de32a75b982e1c5",
-        "massing": "visual design"
+      "boundary_revision": {
+        "action": "rebuild_interior_cable_endpoints",
+        "outside_connection_status": "Excluded; no complete external service or hazard coverage claimed",
+        "reason": "Max requires the existing shown outline to remain fixed",
+        "source_state": "a1c500ffe3a83fb4"
       },
-      "design_kind": "terrace_architecture",
+      "design_inputs": {
+        "route_id": "r3-cable-3"
+      },
+      "design_kind": "cable_station",
       "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
+        "Provide a step-free link between road transit and the cable terminal",
+        "Keep the independent bus and walking routes available when the cableway closes"
       ],
       "effect_class": "none",
       "idea_source": "planner",
-      "intervention_id": "r4-terrace-01",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "intervention_id": "r4-cable-3-stations",
+      "rationale": "Redesigned within the fixed shown city boundary. Only the retained interior service or public-space segment is proposed; excluded coastal destinations are outside this design.",
       "round": 4,
       "scored": false,
-      "type": "Terrace 01 gardens and stepped homes"
+      "type": "Interior hillside cable terminals and cabins"
+    },
+    {
+      "addresses": [
+        "quake_pga",
+        "wildfire"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "boundary_revision": {
+        "action": "rebuild_interior_cable_endpoints",
+        "outside_connection_status": "Excluded; no complete external service or hazard coverage claimed",
+        "reason": "Max requires the existing shown outline to remain fixed",
+        "source_state": "a1c500ffe3a83fb4"
+      },
+      "design_inputs": {
+        "route_id": "r3-cable-4"
+      },
+      "design_kind": "cable_station",
+      "design_steps": [
+        "Provide a step-free link between road transit and the cable terminal",
+        "Keep the independent bus and walking routes available when the cableway closes"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-cable-4-stations",
+      "rationale": "Redesigned within the fixed shown city boundary. Only the retained interior service or public-space segment is proposed; excluded coastal destinations are outside this design.",
+      "round": 4,
+      "scored": false,
+      "type": "Interior hillside cable terminals and cabins"
     },
     {
       "addresses": [
@@ -66,33 +162,6 @@
     },
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_35036c89ab80052b",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-02",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 02 gardens and stepped homes"
-    },
-    {
-      "addresses": [
         "wildfire",
         "hot_days"
       ],
@@ -120,33 +189,6 @@
       "round": 4,
       "scored": false,
       "type": "Terrace 02 feeder stops"
-    },
-    {
-      "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_5811733a9e92c06b",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-03",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 03 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -180,33 +222,6 @@
     },
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_59554b850ada97ce",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-04",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 04 gardens and stepped homes"
-    },
-    {
-      "addresses": [
         "wildfire",
         "hot_days"
       ],
@@ -234,33 +249,6 @@
       "round": 4,
       "scored": false,
       "type": "Terrace 04 feeder stops"
-    },
-    {
-      "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_5a7dcdd9ffe5cb62",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-05",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 05 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -294,33 +282,6 @@
     },
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_7334aa7ced25ee22",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-06",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 06 gardens and stepped homes"
-    },
-    {
-      "addresses": [
         "wildfire",
         "hot_days"
       ],
@@ -348,33 +309,6 @@
       "round": 4,
       "scored": false,
       "type": "Terrace 06 feeder stops"
-    },
-    {
-      "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_73e543a73a01ef07",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-07",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 07 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -408,33 +342,6 @@
     },
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_74add9f21411700c",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-08",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 08 gardens and stepped homes"
-    },
-    {
-      "addresses": [
         "wildfire",
         "hot_days"
       ],
@@ -462,33 +369,6 @@
       "round": 4,
       "scored": false,
       "type": "Terrace 08 feeder stops"
-    },
-    {
-      "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_8af4109113ef7a88",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-09",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 09 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -522,33 +402,6 @@
     },
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_8cbc6240c5b049c0",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-10",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 10 gardens and stepped homes"
-    },
-    {
-      "addresses": [
         "wildfire",
         "hot_days"
       ],
@@ -576,33 +429,6 @@
       "round": 4,
       "scored": false,
       "type": "Terrace 10 feeder stops"
-    },
-    {
-      "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_987ce487702dc0a2",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-11",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 11 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -636,33 +462,6 @@
     },
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_9a6f21b511aaf9c1",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-12",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 12 gardens and stepped homes"
-    },
-    {
-      "addresses": [
         "wildfire",
         "hot_days"
       ],
@@ -690,33 +489,6 @@
       "round": 4,
       "scored": false,
       "type": "Terrace 12 feeder stops"
-    },
-    {
-      "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_a3f33dbc75c8045c",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-13",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 13 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -750,33 +522,6 @@
     },
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_a953d47bccee5694",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-14",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 14 gardens and stepped homes"
-    },
-    {
-      "addresses": [
         "wildfire",
         "hot_days"
       ],
@@ -804,33 +549,6 @@
       "round": 4,
       "scored": false,
       "type": "Terrace 14 feeder stops"
-    },
-    {
-      "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_c1f134b287138b28",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-15",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 15 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -864,33 +582,6 @@
     },
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_d1d789ee3ed0ad19",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-16",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 16 gardens and stepped homes"
-    },
-    {
-      "addresses": [
         "wildfire",
         "hot_days"
       ],
@@ -918,33 +609,6 @@
       "round": 4,
       "scored": false,
       "type": "Terrace 16 feeder stops"
-    },
-    {
-      "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_e162f93d336d4220",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-17",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 17 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -978,33 +642,6 @@
     },
     {
       "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_f7520b41ec6885ed",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-18",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 18 gardens and stepped homes"
-    },
-    {
-      "addresses": [
         "wildfire",
         "hot_days"
       ],
@@ -1032,33 +669,6 @@
       "round": 4,
       "scored": false,
       "type": "Terrace 18 feeder stops"
-    },
-    {
-      "addresses": [
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "graded_height_m": 24,
-        "housing_id": "r3-housing_fb746c88d96f68e8",
-        "massing": "visual design"
-      },
-      "design_kind": "terrace_architecture",
-      "design_steps": [
-        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
-        "Link separated terraces with elevated public walkways where the spans suit the concept",
-        "Use the accepted housing allocation and score for the full district"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-terrace-19",
-      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
-      "round": 4,
-      "scored": false,
-      "type": "Terrace 19 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -1103,7 +713,7 @@
         "accessible_refuge_minutes_target": 5,
         "clinical_autonomy_hours_target": 96,
         "platforms": 2,
-        "shared_refuge": "r3-refuge-4"
+        "shared_refuge": "r3-refuge-6"
       },
       "design_kind": "convertible_interchange",
       "design_steps": [
@@ -1114,11 +724,11 @@
       ],
       "effect_class": "none",
       "idea_source": "planner",
-      "intervention_id": "r4-interchange-western-terraces",
+      "intervention_id": "r4-interchange-central-terraces",
       "rationale": "An open station pavilion can become a short-stay cleaner-air bay while its public boarding path stays open.",
       "round": 4,
       "scored": false,
-      "type": "Western Terraces interchange and clean-air bay"
+      "type": "Central Terraces interchange and clean-air bay"
     },
     {
       "addresses": [
@@ -1163,36 +773,6 @@
         "accessible_refuge_minutes_target": 5,
         "clinical_autonomy_hours_target": 96,
         "platforms": 2,
-        "shared_refuge": "r3-refuge-6"
-      },
-      "design_kind": "convertible_interchange",
-      "design_steps": [
-        "Keep benches, waste and recycling on both platforms and a separate wheelchair-clear boarding path",
-        "Close transparent panels around the waiting bay and start battery-backed filtration and cooling",
-        "Keep step-free egress operable from inside during a blackout and provide staffed assistance",
-        "Share critical power with the adjacent islandable refuge microgrid"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-interchange-central-terraces",
-      "rationale": "An open station pavilion can become a short-stay cleaner-air bay while its public boarding path stays open.",
-      "round": 4,
-      "scored": false,
-      "type": "Central Terraces interchange and clean-air bay"
-    },
-    {
-      "addresses": [
-        "wildfire",
-        "hot_days",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "accessible_refuge_minutes_target": 5,
-        "clinical_autonomy_hours_target": 96,
-        "platforms": 2,
         "shared_refuge": "r3-refuge-7"
       },
       "design_kind": "convertible_interchange",
@@ -1212,7 +792,8 @@
     },
     {
       "addresses": [
-        "flood_coast",
+        "wildfire",
+        "hot_days",
         "quake_pga"
       ],
       "answers_findings": [
@@ -1220,49 +801,537 @@
       ],
       "design_inputs": {
         "accessible_refuge_minutes_target": 5,
-        "official_plan": "https://bibliogrd.senapred.gob.cl/handle/1671/9094",
+        "clinical_autonomy_hours_target": 96,
         "platforms": 2,
-        "refuge_elevation": "illustrative deck; local inundation height and margin require design"
+        "shared_refuge": "r3-refuge-4"
       },
-      "design_kind": "waterfront_interchange",
+      "design_kind": "convertible_interchange",
       "design_steps": [
-        "Keep waterfront platforms open with benches and separate waste and recycling bins",
-        "Use illuminated directions to the protected terrace and a mapped alternate area of safety",
-        "Integrate the step-free approach into the public promenade and test the complete ascent and queuing time",
-        "Keep movable coastal flood controls clear of evacuation approaches"
+        "Keep benches, waste and recycling on both platforms and a separate wheelchair-clear boarding path",
+        "Close transparent panels around the waiting bay and start battery-backed filtration and cooling",
+        "Keep step-free egress operable from inside during a blackout and provide staffed assistance",
+        "Share critical power with the adjacent islandable refuge microgrid"
       ],
       "effect_class": "none",
       "idea_source": "planner",
-      "intervention_id": "r4-waterfront-torpederas",
-      "rationale": "The station serves an elevated public garden terrace with an earthquake- and tsunami-resistant refuge design.",
+      "intervention_id": "r4-interchange-western-terraces",
+      "rationale": "An open station pavilion can become a short-stay cleaner-air bay while its public boarding path stays open.",
       "round": 4,
       "scored": false,
-      "type": "Las Torpederas station and raised refuge"
+      "type": "Western Terraces interchange and clean-air bay"
     },
     {
       "addresses": [
-        "flood_coast"
+        "hot_days",
+        "quake_pga"
       ],
       "answers_findings": [
         "transit_refuge"
       ],
       "design_inputs": {
-        "activation": "storm flood design",
-        "default_position": "stowed"
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_2de32a75b982e1c5",
+        "massing": "visual design"
       },
-      "design_kind": "flood_gate",
+      "design_kind": "terrace_architecture",
       "design_steps": [
-        "Use a self-closing wet-edge barrier where suitable",
-        "Keep the public ramps and evacuation approaches on the independent landside route",
-        "Design the refuge for tsunami and seismic loads independently of the movable barrier"
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
       ],
       "effect_class": "none",
       "idea_source": "planner",
-      "intervention_id": "r4-flood-gate-torpederas",
-      "rationale": "The normally flush barrier protects the seaward edge during storm flooding and preserves the daily waterfront view.",
+      "intervention_id": "r4-terrace-01",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
       "round": 4,
       "scored": false,
-      "type": "Las Torpederas retractable flood protection"
+      "type": "Terrace 01 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_35036c89ab80052b",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-02",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 02 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_5811733a9e92c06b",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-03",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 03 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_59554b850ada97ce",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-04",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 04 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_5a7dcdd9ffe5cb62",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-05",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 05 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_7334aa7ced25ee22",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-06",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 06 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_73e543a73a01ef07",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-07",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 07 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_74add9f21411700c",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-08",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 08 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_8af4109113ef7a88",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-09",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 09 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_8cbc6240c5b049c0",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-10",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 10 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_987ce487702dc0a2",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-11",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 11 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_9a6f21b511aaf9c1",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-12",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 12 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_a3f33dbc75c8045c",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-13",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 13 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_a953d47bccee5694",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-14",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 14 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_c1f134b287138b28",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-15",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 15 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_d1d789ee3ed0ad19",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-16",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 16 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_e162f93d336d4220",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-17",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 17 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_f7520b41ec6885ed",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-18",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 18 gardens and stepped homes"
+    },
+    {
+      "addresses": [
+        "hot_days",
+        "quake_pga"
+      ],
+      "answers_findings": [
+        "transit_refuge"
+      ],
+      "design_inputs": {
+        "graded_height_m": 24,
+        "housing_id": "r3-housing_fb746c88d96f68e8",
+        "massing": "visual design"
+      },
+      "design_kind": "terrace_architecture",
+      "design_steps": [
+        "Give the new homes planted roof decks, sheltered galleries and shared gardens",
+        "Link separated terraces with elevated public walkways where the spans suit the concept",
+        "Use the accepted housing allocation and score for the full district"
+      ],
+      "effect_class": "none",
+      "idea_source": "planner",
+      "intervention_id": "r4-terrace-19",
+      "rationale": "Stepped buildings rise above the planted terraces in the atlas design.",
+      "round": 4,
+      "scored": false,
+      "type": "Terrace 19 gardens and stepped homes"
     },
     {
       "addresses": [
@@ -1272,230 +1341,31 @@
       "answers_findings": [
         "transit_refuge"
       ],
+      "boundary_revision": {
+        "action": "relocate_complete_station_inland",
+        "outside_connection_status": "Excluded; no complete external service or hazard coverage claimed",
+        "reason": "Max requires the existing shown outline to remain fixed",
+        "source_state": "a1c500ffe3a83fb4"
+      },
       "design_inputs": {
         "accessible_refuge_minutes_target": 5,
-        "official_plan": "https://bibliogrd.senapred.gob.cl/handle/1671/9094",
         "platforms": 2,
-        "refuge_elevation": "illustrative deck; local inundation height and margin require design"
+        "refuge_elevation": "illustrative deck; local inundation height and margin require design",
+        "relocation_m": 56.5
       },
       "design_kind": "waterfront_interchange",
       "design_steps": [
-        "Keep waterfront platforms open with benches and separate waste and recycling bins",
-        "Use illuminated directions to the protected terrace and a mapped alternate area of safety",
-        "Integrate the step-free approach into the public promenade and test the complete ascent and queuing time",
-        "Keep movable coastal flood controls clear of evacuation approaches"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-waterfront-puerto",
-      "rationale": "The station serves an elevated public garden terrace with an earthquake- and tsunami-resistant refuge design.",
-      "round": 4,
-      "scored": false,
-      "type": "Puerto station and raised refuge"
-    },
-    {
-      "addresses": [
-        "flood_coast",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "accessible_refuge_minutes_target": 5,
-        "official_plan": "https://bibliogrd.senapred.gob.cl/handle/1671/9094",
-        "platforms": 2,
-        "refuge_elevation": "illustrative deck; local inundation height and margin require design"
-      },
-      "design_kind": "waterfront_interchange",
-      "design_steps": [
-        "Keep waterfront platforms open with benches and separate waste and recycling bins",
-        "Use illuminated directions to the protected terrace and a mapped alternate area of safety",
-        "Integrate the step-free approach into the public promenade and test the complete ascent and queuing time",
-        "Keep movable coastal flood controls clear of evacuation approaches"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-waterfront-almendral",
-      "rationale": "The station serves an elevated public garden terrace with an earthquake- and tsunami-resistant refuge design.",
-      "round": 4,
-      "scored": false,
-      "type": "Almendral–Francia station and raised refuge"
-    },
-    {
-      "addresses": [
-        "flood_coast",
-        "quake_pga"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "accessible_refuge_minutes_target": 5,
-        "official_plan": "https://bibliogrd.senapred.gob.cl/handle/1671/9094",
-        "platforms": 2,
-        "refuge_elevation": "illustrative deck; local inundation height and margin require design"
-      },
-      "design_kind": "waterfront_interchange",
-      "design_steps": [
-        "Keep waterfront platforms open with benches and separate waste and recycling bins",
-        "Use illuminated directions to the protected terrace and a mapped alternate area of safety",
-        "Integrate the step-free approach into the public promenade and test the complete ascent and queuing time",
-        "Keep movable coastal flood controls clear of evacuation approaches"
+        "Keep the complete raised deck, boarding areas and approach within the fixed design area",
+        "Survey the relocated site and design step-free entry, foundation and appropriate hazard protection",
+        "No connection or refuge coverage is claimed for the excluded waterfront"
       ],
       "effect_class": "none",
       "idea_source": "planner",
       "intervention_id": "r4-waterfront-portales",
-      "rationale": "The station serves an elevated public garden terrace with an earthquake- and tsunami-resistant refuge design.",
+      "rationale": "Redesigned within the fixed shown city boundary. The complete Portales station is relocated inland; suitable protection and accessible entry require site-specific design.",
       "round": 4,
       "scored": false,
-      "type": "Barón–Portales station and raised refuge"
-    },
-    {
-      "addresses": [
-        "flood_coast"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "activation": "storm flood design",
-        "default_position": "stowed"
-      },
-      "design_kind": "flood_gate",
-      "design_steps": [
-        "Use a self-closing wet-edge barrier where suitable",
-        "Keep the public ramps and evacuation approaches on the independent landside route",
-        "Design the refuge for tsunami and seismic loads independently of the movable barrier"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-flood-gate-portales",
-      "rationale": "The normally flush barrier protects the seaward edge during storm flooding and preserves the daily waterfront view.",
-      "round": 4,
-      "scored": false,
-      "type": "Barón–Portales retractable flood protection"
-    },
-    {
-      "addresses": [
-        "flood_coast"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "tidal_output": "site resource unverified",
-        "wave_output": "design study"
-      },
-      "design_kind": "marine_energy",
-      "design_steps": [
-        "Keep all channels for shipping, swimmers and artisanal fishing open",
-        "Locate tidal units where tidal current measurements support them",
-        "Keep emergency refuge power on local solar and storage"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-harbor-energy",
-      "rationale": "Wave-energy chambers form part of the working breakwater. Designated turbine berths allow evaluation of ebb and flood currents.",
-      "round": 4,
-      "scored": false,
-      "type": "Molo de Abrigo marine energy chambers"
-    },
-    {
-      "addresses": [
-        "quake_pga",
-        "wildfire"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "route_id": "r3-cable-1"
-      },
-      "design_kind": "cable_station",
-      "design_steps": [
-        "Provide a step-free link between road transit and the cable terminal",
-        "Keep the independent bus and walking routes available when the cableway closes"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-cable-1-stations",
-      "rationale": "Solar-roofed terminals join the everyday hillside trips to the surface network.",
-      "round": 4,
-      "scored": false,
-      "type": "Playa Ancha cableway stations and cabins"
-    },
-    {
-      "addresses": [
-        "quake_pga",
-        "wildfire"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "route_id": "r3-cable-2"
-      },
-      "design_kind": "cable_station",
-      "design_steps": [
-        "Provide a step-free link between road transit and the cable terminal",
-        "Keep the independent bus and walking routes available when the cableway closes"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-cable-2-stations",
-      "rationale": "Solar-roofed terminals join the everyday hillside trips to the surface network.",
-      "round": 4,
-      "scored": false,
-      "type": "Puerto–Cordillera cableway stations and cabins"
-    },
-    {
-      "addresses": [
-        "quake_pga",
-        "wildfire"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "route_id": "r3-cable-3"
-      },
-      "design_kind": "cable_station",
-      "design_steps": [
-        "Provide a step-free link between road transit and the cable terminal",
-        "Keep the independent bus and walking routes available when the cableway closes"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-cable-3-stations",
-      "rationale": "Solar-roofed terminals join the everyday hillside trips to the surface network.",
-      "round": 4,
-      "scored": false,
-      "type": "Almendral–Mariposas cableway stations and cabins"
-    },
-    {
-      "addresses": [
-        "quake_pga",
-        "wildfire"
-      ],
-      "answers_findings": [
-        "transit_refuge"
-      ],
-      "design_inputs": {
-        "route_id": "r3-cable-4"
-      },
-      "design_kind": "cable_station",
-      "design_steps": [
-        "Provide a step-free link between road transit and the cable terminal",
-        "Keep the independent bus and walking routes available when the cableway closes"
-      ],
-      "effect_class": "none",
-      "idea_source": "planner",
-      "intervention_id": "r4-cable-4-stations",
-      "rationale": "Solar-roofed terminals join the everyday hillside trips to the surface network.",
-      "round": 4,
-      "scored": false,
-      "type": "Barón–Placeres cableway stations and cabins"
+      "type": "Portales inland transfer and refuge concept"
     }
   ],
   "locks": [
@@ -1507,7 +1377,7 @@
     },
     {
       "call_ids": [],
-      "detail": "All measured sites passed the toolkit boundary check",
+      "detail": "Every footprint and rendered structure is inside the official city; measured sites also passed the toolkit boundary check",
       "lock": "inside",
       "status": "pass"
     },
@@ -1598,22 +1468,21 @@
   ],
   "receipts": {
     "echo_call_ids": [
-      "dbea26f6877a8743",
-      "0c9e03b50222f2a6",
-      "565151829ada55aa",
-      "9e6cd8be792a5212",
-      "9218dc436a957300"
+      "b66ec7c4c6703fba",
+      "03c4927e89d224c2",
+      "f5169fea848cbbe9",
+      "37cffee581a9d363",
+      "86b676e982907001"
     ],
     "save_call_ids": [
-      "075a93c2e37c5e0f",
-      "82bd1dc5418eb58d"
+      "087efff6669f53b2"
     ],
-    "state_ref": "2b4ecdd8522762fa"
+    "state_ref": "651b1e7edeae495b"
   },
   "reply": {
     "approach": "unscored_only",
-    "explanation": "Shaded stations connect the terraces to the plan. Inland waiting bays close for cleaner air, while waterfront platforms lead to raised public refuges. Roof gardens, solar canopies and stepped towers shape the new districts.",
-    "headline": "Garden terraces and stations that turn into refuges",
-    "limits": "Residential exposure counts stay unchanged. Building heights in the architecture layer, refuge timing and emergency performance are design assumptions."
+    "explanation": "Keep the accepted housing and inland services. Remove excluded coastal proposals, retain continuous interior route segments and rebuild affected cable endpoints. Relocate the complete Portales station inside the design area.",
+    "headline": "Interior city design within the fixed shown boundary",
+    "limits": "No complete service to excluded coastal destinations is claimed. Interior access, capacity and hazard performance require validation."
   }
 }

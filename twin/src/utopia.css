@@ -116,9 +116,4 @@
 /* Markers stay round: they are map symbols, not UI. */
 .change-pin,.change-cluster{border-radius:50%}
 .change-pin sup{border-radius:8px}
-/* The clean-air switch is a mode, not a hotspot: pin it to the bar's right edge with an outlined
-   toggle look, so it never scrolls out of view or reads as a second selected tab. */
-#views .refuge-toggle{position:sticky;right:0;z-index:1;margin-left:6px;background:#fff;color:var(--accent-ink);box-shadow:inset 0 0 0 1px var(--accent),-16px 0 10px -4px #fff}
-#views .refuge-toggle:hover{background:var(--accent-soft);color:var(--accent-ink)}
-#views .refuge-toggle[aria-pressed="true"],#views .refuge-toggle[aria-pressed="true"]:hover{background:var(--accent);color:#fff}
-#views:has(.refuge-toggle:not([hidden])):after{display:none}
+.commons-picker{max-width:210px;border:1px solid var(--line-strong);background:var(--panel);color:var(--accent-ink);font:inherit;font-size:12px;padding:6px 9px}
