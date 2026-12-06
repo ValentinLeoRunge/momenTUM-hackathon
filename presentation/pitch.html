@@ -17,6 +17,12 @@ h1,h2,p{margin:0}
 .summary{max-width:82cqw;font-size:2.5cqw;line-height:1.28;margin-top:1.7cqw;color:#c5c5cb}
 .source{position:absolute;bottom:3.4cqw;left:6.67cqw;color:#a1a1a6;font-size:1.05cqw;text-decoration:none}
 .source:is(:hover,:focus-visible){text-decoration:underline}
+.impact h2{font-size:4.4cqw;line-height:1.1;letter-spacing:-.04em}
+.impact dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;margin:4.2cqw 0 0}
+.impact dl div{display:grid;gap:.6cqw}
+.impact .injuries{padding-inline-start:1cqw;text-align:center}
+.impact dt{grid-row:2;color:#c5c5cb;font-size:2.1cqw}
+.impact dd{grid-row:1;margin:0;font-size:7.5cqw;line-height:1;letter-spacing:-.04em;font-weight:800}
 .shot{padding:2.5cqw 3.75cqw;grid-template-rows:auto minmax(0,1fr);gap:1cqw}
 .shot h2{font-size:3.35cqw;letter-spacing:-.04em}
 .shot img{width:100%;height:100%;min-height:0;object-fit:contain}
@@ -43,7 +49,16 @@ button:focus-visible{outline:2px solid #37e1fb;outline-offset:2px}
     <h2 class="stat">$500 million</h2>
     <p class="summary">Valparaíso’s reconstruction plan after the 2014 wildfire</p>
     <a class="source" href="https://www.interior.gob.cl/noticias/2014/09/03/gobierno-anuncia-plan-de-reconstruccion-para-valparaiso/" target="_blank" rel="noopener">Chile’s Ministry of the Interior · 2014 reconstruction plan</a>
-    <aside hidden>In April 2014, a wildfire tore through Valparaíso’s hills. Chile put together a reconstruction plan worth about five hundred million dollars. What would we change if we could see who was exposed before the next fire?</aside>
+    <aside hidden>In April 2014, a wildfire tore through Valparaíso’s hills. Chile put together a reconstruction plan worth about five hundred million dollars.</aside>
+  </section>
+  <section id="2014-wildfire" class="impact" hidden>
+    <h2>The human toll of Valparaíso’s 2014 wildfire</h2>
+    <dl>
+      <div class="injuries"><dt>People injured</dt><dd>500+</dd></div>
+      <div><dt>Homes destroyed</dt><dd>2,900+</dd></div>
+    </dl>
+    <a class="source" href="https://www.minvu.gob.cl/reconstruccion/incendio-valparaiso-2014/" target="_blank" rel="noopener">Chile’s Ministry of Housing and Urban Development</a>
+    <aside hidden>More than five hundred people were injured and more than twenty-nine hundred homes were destroyed. What would we change if we could see who was exposed before the next fire?</aside>
   </section>
   <section id="landslides" class="shot" hidden>
     <h2>Landslides</h2>
