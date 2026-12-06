@@ -1,0 +1,377 @@
+{
+  "call_id": "d9a4227f4a44c36c",
+  "caveats": [],
+  "data_version": "2026-12-02b",
+  "files": [],
+  "ok": true,
+  "payload": {
+    "next_offset": null,
+    "sites": [
+      {
+        "area_m2": 316958734.96670085,
+        "built_m2": null,
+        "exposure": {
+          "flood_coast": {
+            "approx": false,
+            "built_m2_in_zone": 30877.17036995131,
+            "modelled": true,
+            "reason": null,
+            "residents_in_zone": 294.2229743754888,
+            "zone_share": 0.003339447827657266
+          },
+          "flood_river": {
+            "approx": false,
+            "built_m2_in_zone": 10048.860518119933,
+            "modelled": true,
+            "reason": null,
+            "residents_in_zone": 101.9727194913365,
+            "zone_share": 0.0038802811383459525
+          },
+          "hot_days": {
+            "approx": false,
+            "built_m2_in_zone": 0,
+            "modelled": true,
+            "reason": null,
+            "residents_in_zone": 0,
+            "zone_share": 0
+          },
+          "landslide": {
+            "approx": false,
+            "built_m2_in_zone": 5647029.040775497,
+            "modelled": true,
+            "reason": "not modelled for 0.01% of this footprint: no data for this hazard inside the boundary",
+            "residents_in_zone": 140655.28811145513,
+            "unmodelled_share": 1.0552845086553297e-05,
+            "zone_share": 0.4930795761027657
+          },
+          "liquefaction": {
+            "approx": false,
+            "built_m2_in_zone": 0,
+            "modelled": true,
+            "reason": "not modelled for 2.28% of this footprint: no data for this hazard inside the boundary",
+            "residents_in_zone": 0,
+            "unmodelled_share": 0.02276169538843309,
+            "zone_share": 0.008871249222057452
+          },
+          "quake_pga": {
+            "approx": false,
+            "built_m2_in_zone": 12468514.30920345,
+            "modelled": true,
+            "reason": "not modelled for 1.78% of this footprint: no data for this hazard inside the boundary",
+            "residents_in_zone": 264361.6268300306,
+            "unmodelled_share": 0.017772837873738956,
+            "zone_share": 0.982227162126261
+          },
+          "wildfire": {
+            "approx": false,
+            "built_m2_in_zone": 9981156.875591809,
+            "modelled": true,
+            "reason": null,
+            "residents_in_zone": 193466.7019095356,
+            "zone_share": 0.5447811300355868
+          }
+        },
+        "id": "Valparaíso, Provincia de Valparaíso, Valparaiso Region, Chile",
+        "outside_boundary": null,
+        "properties": {
+          "admin_level": 8,
+          "country": "Chile",
+          "display_name": "Valparaíso, Provincia de Valparaíso, Valparaiso Region, Chile",
+          "source": "locationiq"
+        },
+        "residents": null,
+        "values": {
+          "flood_coast": {
+            "km": null,
+            "max": null,
+            "mean": null,
+            "min": null,
+            "p90": null,
+            "reason": null,
+            "shares": null,
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          },
+          "flood_river": {
+            "km": null,
+            "max": 4.827000141143799,
+            "mean": 0.012792503882463436,
+            "min": 0,
+            "p90": 0,
+            "reason": null,
+            "shares": null,
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          },
+          "greenness": {
+            "km": null,
+            "max": 0.9039000272750854,
+            "mean": 0.5337477237840564,
+            "min": -0.11990000307559967,
+            "p90": 0.7315999865531921,
+            "reason": null,
+            "shares": null,
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          },
+          "hot_days": {
+            "km": null,
+            "max": 0.04986339062452316,
+            "mean": 0.009391950837823144,
+            "min": 0,
+            "p90": 0.04986339062452316,
+            "reason": null,
+            "shares": null,
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          },
+          "landslide": {
+            "km": null,
+            "max": null,
+            "mean": null,
+            "min": null,
+            "p90": null,
+            "reason": null,
+            "shares": {
+              "high": 0.038316729575478305,
+              "low": 0.4772450557420351,
+              "moderate": 0.44760259254481116,
+              "very high": 0.0071654574297694154,
+              "very low": 0.029670164707906038
+            },
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          },
+          "liquefaction": {
+            "km": null,
+            "max": null,
+            "mean": null,
+            "min": null,
+            "p90": null,
+            "reason": null,
+            "shares": {
+              "high": 0.009077877095273705,
+              "low": 0.02915821898023039,
+              "moderate": 0.21001276939233351,
+              "very low": 0.7517511345321624
+            },
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          },
+          "quake_pga": {
+            "km": null,
+            "max": 0.5731772780418396,
+            "mean": 0.5455150474802343,
+            "min": 0.500641405582428,
+            "p90": 0.5665466785430908,
+            "reason": null,
+            "shares": null,
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          },
+          "solar_pvout": {
+            "km": null,
+            "max": 4.728000164031982,
+            "mean": 4.594519827991469,
+            "min": 4.252999782562256,
+            "p90": 4.704999923706055,
+            "reason": null,
+            "shares": null,
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          },
+          "wildfire": {
+            "km": null,
+            "max": null,
+            "mean": null,
+            "min": null,
+            "p90": null,
+            "reason": null,
+            "shares": {
+              "WUI interface, forest/shrubland/wetland": 0.1004699445738194,
+              "WUI interface, grassland": 0.01591580095962297,
+              "WUI intermix, forest/shrubland/wetland": 0.17972181117424937,
+              "WUI intermix, grassland": 0.0011299458876486072,
+              "non-WUI dense built-up": 0.02383676648163132,
+              "non-WUI other land cover": 0.03785806792708089,
+              "non-WUI wildland, forest/shrubland/wetland": 0.5059358434506537,
+              "non-WUI wildland, grassland": 0.07688882076441117,
+              "water": 0.05824299878088257
+            },
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          },
+          "wind_speed_100m": {
+            "km": null,
+            "max": 9.412335395812988,
+            "mean": 5.903843189102248,
+            "min": 3.903491497039795,
+            "p90": 6.859623908996582,
+            "reason": null,
+            "shares": null,
+            "station_km": null,
+            "suspect": [],
+            "value": null
+          }
+        }
+      }
+    ],
+    "total_units": {},
+    "units": {
+      "flood_coast": "m",
+      "flood_river": "m",
+      "greenness": "NDVI",
+      "hot_days": "days per year",
+      "landslide": "share of the site (0-1) by class",
+      "liquefaction": "share of the site (0-1) by class",
+      "quake_pga": "g",
+      "solar_pvout": "kWh per kWp per day",
+      "wildfire": "share of the site (0-1) by class",
+      "wind_speed_100m": "m/s"
+    }
+  },
+  "pending": [],
+  "retry_after_s": null,
+  "sources": [
+    {
+      "dataset_id": "tiff/jrc_glofas_floodhazard_global_90m/jrc_glofas_floodhazard_global_90m.vrt",
+      "layer": "flood_river",
+      "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+    },
+    {
+      "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+      "layer": "flood_river",
+      "licence": "JRC global river flood hazard v2.1; reported CC BY 4.0, terms not read"
+    },
+    {
+      "dataset_id": "tiff/dem_glo30_global_30m/dem_glo30_global_30m.vrt",
+      "layer": "flood_coast",
+      "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+    },
+    {
+      "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+      "layer": "flood_coast",
+      "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+    },
+    {
+      "dataset_id": "tiff/esa_worldcover_2021_v200_global_10m/esa_worldcover_2021_v200_global_10m.vrt",
+      "layer": "flood_coast",
+      "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+    },
+    {
+      "dataset_id": "geopackage/ipcc_ar6_global_sea_level.fgb",
+      "layer": "sea_level_2100",
+      "licence": "IPCC AR6 sea-level projections (Garner et al.), CC BY 4.0 with the required acknowledgement"
+    },
+    {
+      "dataset_id": "geopackage/coast_rp_storm_tide.fgb",
+      "layer": "storm_tide_rp1000",
+      "licence": "COAST-RP (4TU.ResearchData), CC BY 4.0"
+    },
+    {
+      "dataset_id": "tiff/gem_seismic_hazard_2023_global_5km/gem_gshm_2023_pga_475y_rock.tif",
+      "layer": "quake_pga",
+      "licence": "GEM Global Seismic Hazard Map 2023, CC BY-NC-SA 4.0 (non-commercial)"
+    },
+    {
+      "dataset_id": "tiff/liquefaction_susceptibility_global_1km/liquefaction_susceptibility_global_1km.tif",
+      "layer": "liquefaction",
+      "licence": "Zorn and Koks global liquefaction susceptibility (Zenodo 2583746), ODbL 1.0 (share-alike)"
+    },
+    {
+      "dataset_id": "tiff/nasa_landslide_susceptibility_global_1km/nasa_landslide_susceptibility_global_1km.tif",
+      "layer": "landslide",
+      "licence": "NASA global landslide susceptibility (Stanley and Kirschbaum); licence not stated by the publisher"
+    },
+    {
+      "dataset_id": "tiff/global_wui_2020_10m/global_wui_2020_10m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2017_global_500m/burned_area_2017_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2018_global_500m/burned_area_2018_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2019_global_500m/burned_area_2019_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2020_global_500m/burned_area_2020_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2021_global_500m/burned_area_2021_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2022_global_500m/burned_area_2022_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2023_global_500m/burned_area_2023_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2024_global_500m/burned_area_2024_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/nexgddp_hd35_ssp585_2041_2060/nexgddp_hd35_ssp585_2041_2060.vrt",
+      "layer": "hot_days",
+      "licence": "NASA NEX-GDDP-CMIP6, processed by PangeAI; CC0 since Sept 2022 (earlier copies CC BY-SA 4.0)"
+    },
+    {
+      "dataset_id": "tiff/ghsl_pop_2025_global_100m/ghsl_pop_2025_global_100m.vrt",
+      "layer": "population",
+      "licence": "JRC GHSL R2023A; licence ambiguous, publisher terms not read"
+    },
+    {
+      "dataset_id": "tiff/ghsl_built_2025_global_100m/ghsl_built_2025_global_100m.vrt",
+      "layer": "built_surface",
+      "licence": "JRC GHSL R2023A; licence ambiguous, publisher terms not read"
+    },
+    {
+      "dataset_id": "tiff/ndvi_2024_global/ndvi_2024_global.vrt",
+      "layer": "greenness",
+      "licence": "NASA MODIS MOD13Q1 (CC0), 2024 annual median by PangeAI"
+    },
+    {
+      "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+      "layer": "water_occurrence",
+      "licence": "JRC Global Surface Water v1.4, credit EC JRC/Google"
+    },
+    {
+      "dataset_id": "tiff/gsa_pvout_global_1km/gsa_pvout_global_1km.tif",
+      "layer": "solar_pvout",
+      "licence": "Global Solar Atlas 2.0 (Solargis, World Bank/ESMAP), CC BY 4.0 with a WIPO/UNCITRAL dispute clause"
+    },
+    {
+      "dataset_id": "tiff/gwa_windspeed_100m_global_1km/gwa_windspeed_100m_global_1km.tif",
+      "layer": "wind_speed_100m",
+      "licence": "Global Wind Atlas 3 (DTU, World Bank/ESMAP), CC BY 4.0"
+    }
+  ],
+  "summary": "read 1 sites at 10 layers"
+}

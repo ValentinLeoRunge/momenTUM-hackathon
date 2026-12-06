@@ -1,0 +1,32 @@
+{
+  "call_id": "5fecaf13b2bee44e",
+  "caveats": [
+    "Overture, through export_features"
+  ],
+  "data_version": "2026-12-02b",
+  "files": [
+    {
+      "download_url": "https://cdn.pangeai.com/private/organizations/GdtXwDpyof51JkHFIBISi3gqLDljI5jW/outputs/hackathon/82cdeb63035416ab/roads_82cdeb63.geojson",
+      "media_type": "application/geo+json",
+      "name": "roads_82cdeb63.geojson",
+      "ref": "82cdeb63035416ab",
+      "url_expires_at": "2026-12-06T02:16:35.895Z"
+    }
+  ],
+  "ok": true,
+  "payload": {
+    "count": 11910,
+    "kind": "roads",
+    "release": "2026-11-18.0"
+  },
+  "pending": [],
+  "retry_after_s": null,
+  "sources": [
+    {
+      "dataset_id": "overture 2026-11-18.0 transportation",
+      "layer": "roads",
+      "licence": "ODbL 1.0, (c) OpenStreetMap contributors, Overture Maps Foundation"
+    }
+  ],
+  "summary": "11910 roads in 291 km2, Overture 2026-11-18.0"
+}

@@ -1,0 +1,52 @@
+{
+  "call_id": "4a3169afb1d4b30c",
+  "caveats": [
+    "find_scenes returns one whole scene; clip it yourself"
+  ],
+  "data_version": "2026-12-02b",
+  "files": [],
+  "ok": true,
+  "payload": {
+    "scene": {
+      "date": "2026-05-02",
+      "footprint": {
+        "coordinates": [
+          [
+            [
+              -72.19294204416882,
+              -32.49682280902955
+            ],
+            [
+              -72.22878658425692,
+              -33.4856837348964
+            ],
+            [
+              -71.04799501501687,
+              -33.51084491084293
+            ],
+            [
+              -71.02523076791229,
+              -32.52105570767979
+            ],
+            [
+              -72.19294204416882,
+              -32.49682280902955
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/19/H/BD/2026/5/S2C_19HBD_20260502_0_L2A/TCI.tif"
+    }
+  },
+  "pending": [],
+  "retry_after_s": null,
+  "sources": [
+    {
+      "dataset_id": "earth-search sentinel-2-l2a",
+      "layer": "scene",
+      "licence": "Copernicus Sentinel-2 via Earth Search, free and open"
+    }
+  ],
+  "summary": "Sentinel-2 scene of 2026-05-02 over [-71.55465559317713, -33.13148370464311]"
+}

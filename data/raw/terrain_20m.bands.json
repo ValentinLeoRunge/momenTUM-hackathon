@@ -1,0 +1,15 @@
+[
+  "elevation",
+  "slope",
+  "wildfire:water",
+  "wildfire:WUI intermix, forest/shrubland/wetland",
+  "wildfire:WUI interface, forest/shrubland/wetland",
+  "wildfire:WUI intermix, grassland",
+  "wildfire:WUI interface, grassland",
+  "wildfire:non-WUI wildland, forest/shrubland/wetland",
+  "wildfire:non-WUI wildland, grassland",
+  "wildfire:non-WUI dense built-up",
+  "wildfire:non-WUI other land cover",
+  "wildfire:in_zone",
+  "flood_coast"
+]

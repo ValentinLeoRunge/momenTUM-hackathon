@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from receipts import log, responses, utc, write
+from archive_export import public_record
 
 p = argparse.ArgumentParser()
 for field in ('tool','args','response'):
@@ -26,5 +27,5 @@ row = dict(time=now, started_at=a.started_at or now, tool=a.tool,args=args,args_
            rerun=a.rerun,pending=a.pending,response=name+'.json')
 with log.open('a') as out:
     fcntl.flock(out, fcntl.LOCK_EX)
-    write(responses / row['response'],body)
+    write(responses / row['response'],public_record(body))
     out.write(json.dumps(row,ensure_ascii=False)+'\n')

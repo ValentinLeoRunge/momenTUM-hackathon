@@ -1,0 +1,30 @@
+{
+  "call_id": "0004bcd7023d335b",
+  "caveats": [],
+  "data_version": "2026-12-02b",
+  "files": [
+    {
+      "download_url": "https://cdn.pangeai.com/private/organizations/GdtXwDpyof51JkHFIBISi3gqLDljI5jW/outputs/hackathon/c14757c8e16c9d68/waterways_c14757c8.geojson",
+      "media_type": "application/geo+json",
+      "name": "waterways_c14757c8.geojson",
+      "ref": "c14757c8e16c9d68",
+      "url_expires_at": "2026-12-06T02:16:46.171Z"
+    }
+  ],
+  "ok": true,
+  "payload": {
+    "count": 2,
+    "kind": "waterways",
+    "release": null
+  },
+  "pending": [],
+  "retry_after_s": null,
+  "sources": [
+    {
+      "dataset_id": "geopackage/overture_waterways_global/overture_waterways_global.fgb",
+      "layer": "waterways",
+      "licence": "ODbL 1.0, (c) OpenStreetMap contributors, Overture Maps Foundation"
+    }
+  ],
+  "summary": "2 waterways in 291 km2"
+}

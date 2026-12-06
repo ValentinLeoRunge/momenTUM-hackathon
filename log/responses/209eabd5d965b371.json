@@ -1,0 +1,176 @@
+{
+  "call_id": "209eabd5d965b371",
+  "caveats": [
+    "a surface model (includes buildings and trees), heights on EGM2008",
+    "defences not modelled; GLO-30 is a surface model on EGM2008, not mean sea level",
+    "Cells on the area's edge count only the part inside the area"
+  ],
+  "data_version": "2026-12-02b",
+  "files": [
+    {
+      "download_url": "https://cdn.pangeai.com/private/organizations/GdtXwDpyof51JkHFIBISi3gqLDljI5jW/outputs/hackathon/051b5dd60e2cbdf4/grid_20m_051b5dd6.tif",
+      "media_type": "image/tiff",
+      "name": "grid_20m_051b5dd6.tif",
+      "ref": "051b5dd60e2cbdf4",
+      "url_expires_at": "2026-12-06T02:16:04.111Z"
+    }
+  ],
+  "ok": true,
+  "payload": {
+    "bands": [
+      {
+        "aggregation": "mean",
+        "layer": "elevation",
+        "unit": "m"
+      },
+      {
+        "aggregation": "mean",
+        "layer": "slope",
+        "unit": "degrees"
+      },
+      {
+        "aggregation": "class_share",
+        "layer": "wildfire:water",
+        "unit": "share"
+      },
+      {
+        "aggregation": "class_share",
+        "layer": "wildfire:WUI intermix, forest/shrubland/wetland",
+        "unit": "share"
+      },
+      {
+        "aggregation": "class_share",
+        "layer": "wildfire:WUI interface, forest/shrubland/wetland",
+        "unit": "share"
+      },
+      {
+        "aggregation": "class_share",
+        "layer": "wildfire:WUI intermix, grassland",
+        "unit": "share"
+      },
+      {
+        "aggregation": "class_share",
+        "layer": "wildfire:WUI interface, grassland",
+        "unit": "share"
+      },
+      {
+        "aggregation": "class_share",
+        "layer": "wildfire:non-WUI wildland, forest/shrubland/wetland",
+        "unit": "share"
+      },
+      {
+        "aggregation": "class_share",
+        "layer": "wildfire:non-WUI wildland, grassland",
+        "unit": "share"
+      },
+      {
+        "aggregation": "class_share",
+        "layer": "wildfire:non-WUI dense built-up",
+        "unit": "share"
+      },
+      {
+        "aggregation": "class_share",
+        "layer": "wildfire:non-WUI other land cover",
+        "unit": "share"
+      },
+      {
+        "aggregation": "zone_share",
+        "layer": "wildfire:in_zone",
+        "unit": "share"
+      },
+      {
+        "aggregation": "zone_share",
+        "layer": "flood_coast",
+        "unit": "share"
+      }
+    ],
+    "cell_m": 20,
+    "height": 524,
+    "width": 1006
+  },
+  "pending": [],
+  "retry_after_s": null,
+  "sources": [
+    {
+      "dataset_id": "tiff/dem_glo30_global_30m/dem_glo30_global_30m.vrt",
+      "layer": "elevation",
+      "licence": "Copernicus DEM GLO-30 (free use with attribution; excludes Armenia and Azerbaijan)"
+    },
+    {
+      "dataset_id": "tiff/dem_glo30_global_30m/dem_glo30_global_30m.vrt",
+      "layer": "slope",
+      "licence": "Derived from Copernicus DEM GLO-30"
+    },
+    {
+      "dataset_id": "tiff/global_wui_2020_10m/global_wui_2020_10m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2017_global_500m/burned_area_2017_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2018_global_500m/burned_area_2018_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2019_global_500m/burned_area_2019_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2020_global_500m/burned_area_2020_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2021_global_500m/burned_area_2021_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2022_global_500m/burned_area_2022_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2023_global_500m/burned_area_2023_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/burned_area_2024_global_500m/burned_area_2024_global_500m.vrt",
+      "layer": "wildfire",
+      "licence": "Global WUI 2020 (Schug et al., Zenodo 7941460), CC BY 4.0; NASA MODIS MCD64A1, CC0"
+    },
+    {
+      "dataset_id": "tiff/dem_glo30_global_30m/dem_glo30_global_30m.vrt",
+      "layer": "flood_coast",
+      "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+    },
+    {
+      "dataset_id": "tiff/jrc_surfacewater_global_30m/jrc_surfacewater_global_30m.vrt",
+      "layer": "flood_coast",
+      "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+    },
+    {
+      "dataset_id": "tiff/esa_worldcover_2021_v200_global_10m/esa_worldcover_2021_v200_global_10m.vrt",
+      "layer": "flood_coast",
+      "licence": "Derived from Copernicus GLO-30 DEM, COAST-RP (CC BY 4.0) and IPCC AR6 sea level (CC BY 4.0)"
+    },
+    {
+      "dataset_id": "geopackage/ipcc_ar6_global_sea_level.fgb",
+      "layer": "sea_level_2100",
+      "licence": "IPCC AR6 sea-level projections (Garner et al.), CC BY 4.0 with the required acknowledgement"
+    },
+    {
+      "dataset_id": "geopackage/coast_rp_storm_tide.fgb",
+      "layer": "storm_tide_rp1000",
+      "licence": "COAST-RP (4TU.ResearchData), CC BY 4.0"
+    }
+  ],
+  "summary": "13 bands, 1006 x 524 cells of 20 m over 175 km2"
+}

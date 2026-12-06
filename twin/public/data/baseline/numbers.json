@@ -77,6 +77,12 @@
     "unit": "area fraction",
     "value": 0.003339447827657266
   },
+  "hazard.flood_coast.water_level": {
+    "call_id": "636d7db8eb25ea4e",
+    "source": "check_city: payload.coastal.level_m",
+    "unit": "m",
+    "value": 2.084
+  },
   "hazard.flood_river.built_m2_in_zone": {
     "call_id": "636d7db8eb25ea4e",
     "source": "check_city: payload.hazards.0.built_m2_in_zone",
@@ -94,6 +100,12 @@
     "source": "check_city: payload.hazards.0.meets_threshold",
     "unit": "",
     "value": false
+  },
+  "hazard.flood_river.max": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.flood_river.max",
+    "unit": "m",
+    "value": 4.827000141143799
   },
   "hazard.flood_river.residents_in_zone": {
     "call_id": "636d7db8eb25ea4e",
@@ -125,6 +137,12 @@
     "unit": "",
     "value": false
   },
+  "hazard.hot_days.max": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.hot_days.max",
+    "unit": "days per year",
+    "value": 0.04986339062452316
+  },
   "hazard.hot_days.residents_in_zone": {
     "call_id": "636d7db8eb25ea4e",
     "source": "check_city: payload.hazards.6.residents_in_zone",
@@ -148,6 +166,36 @@
     "source": "check_city: payload.hazards.4.city_wide",
     "unit": "",
     "value": false
+  },
+  "hazard.landslide.class.high": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.landslide.shares.high",
+    "unit": "fraction",
+    "value": 0.038316729575478305
+  },
+  "hazard.landslide.class.low": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.landslide.shares.low",
+    "unit": "fraction",
+    "value": 0.4772450557420351
+  },
+  "hazard.landslide.class.moderate": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.landslide.shares.moderate",
+    "unit": "fraction",
+    "value": 0.44760259254481116
+  },
+  "hazard.landslide.class.very high": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.landslide.shares.very high",
+    "unit": "fraction",
+    "value": 0.0071654574297694154
+  },
+  "hazard.landslide.class.very low": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.landslide.shares.very low",
+    "unit": "fraction",
+    "value": 0.029670164707906038
   },
   "hazard.landslide.counts": {
     "call_id": "636d7db8eb25ea4e",
@@ -178,6 +226,30 @@
     "source": "check_city: payload.hazards.3.city_wide",
     "unit": "",
     "value": false
+  },
+  "hazard.liquefaction.class.high": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.liquefaction.shares.high",
+    "unit": "fraction",
+    "value": 0.009077877095273705
+  },
+  "hazard.liquefaction.class.low": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.liquefaction.shares.low",
+    "unit": "fraction",
+    "value": 0.02915821898023039
+  },
+  "hazard.liquefaction.class.moderate": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.liquefaction.shares.moderate",
+    "unit": "fraction",
+    "value": 0.21001276939233351
+  },
+  "hazard.liquefaction.class.very low": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.liquefaction.shares.very low",
+    "unit": "fraction",
+    "value": 0.7517511345321624
   },
   "hazard.liquefaction.counts": {
     "call_id": "636d7db8eb25ea4e",
@@ -215,6 +287,12 @@
     "unit": "",
     "value": true
   },
+  "hazard.quake_pga.max": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.quake_pga.max",
+    "unit": "g",
+    "value": 0.5731772780418396
+  },
   "hazard.quake_pga.residents_in_zone": {
     "call_id": "636d7db8eb25ea4e",
     "source": "check_city: payload.hazards.2.residents_in_zone",
@@ -239,6 +317,60 @@
     "unit": "",
     "value": false
   },
+  "hazard.wildfire.class.WUI interface, forest/shrubland/wetland": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wildfire.shares.WUI interface, forest/shrubland/wetland",
+    "unit": "fraction",
+    "value": 0.1004699445738194
+  },
+  "hazard.wildfire.class.WUI interface, grassland": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wildfire.shares.WUI interface, grassland",
+    "unit": "fraction",
+    "value": 0.01591580095962297
+  },
+  "hazard.wildfire.class.WUI intermix, forest/shrubland/wetland": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wildfire.shares.WUI intermix, forest/shrubland/wetland",
+    "unit": "fraction",
+    "value": 0.17972181117424937
+  },
+  "hazard.wildfire.class.WUI intermix, grassland": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wildfire.shares.WUI intermix, grassland",
+    "unit": "fraction",
+    "value": 0.0011299458876486072
+  },
+  "hazard.wildfire.class.non-WUI dense built-up": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wildfire.shares.non-WUI dense built-up",
+    "unit": "fraction",
+    "value": 0.02383676648163132
+  },
+  "hazard.wildfire.class.non-WUI other land cover": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wildfire.shares.non-WUI other land cover",
+    "unit": "fraction",
+    "value": 0.03785806792708089
+  },
+  "hazard.wildfire.class.non-WUI wildland, forest/shrubland/wetland": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wildfire.shares.non-WUI wildland, forest/shrubland/wetland",
+    "unit": "fraction",
+    "value": 0.5059358434506537
+  },
+  "hazard.wildfire.class.non-WUI wildland, grassland": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wildfire.shares.non-WUI wildland, grassland",
+    "unit": "fraction",
+    "value": 0.07688882076441117
+  },
+  "hazard.wildfire.class.water": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wildfire.shares.water",
+    "unit": "fraction",
+    "value": 0.05824299878088257
+  },
   "hazard.wildfire.counts": {
     "call_id": "636d7db8eb25ea4e",
     "source": "check_city: payload.hazards.5.meets_threshold",
@@ -256,6 +388,24 @@
     "source": "check_city: payload.hazards.5.zone_share",
     "unit": "area fraction",
     "value": 0.5447811300355868
+  },
+  "info.greenness_mean": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.greenness.mean",
+    "unit": "NDVI",
+    "value": 0.5337477237840564
+  },
+  "info.solar_pvout_mean": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.solar_pvout.mean",
+    "unit": "kWh per kWp per day",
+    "value": 4.594519827991469
+  },
+  "info.wind_speed_100m_mean": {
+    "call_id": "d9a4227f4a44c36c",
+    "source": "read_sites: payload.sites.0.values.wind_speed_100m.mean",
+    "unit": "m/s",
+    "value": 5.903843189102248
   },
   "lock.hazard_check.count": {
     "call_id": "636d7db8eb25ea4e",

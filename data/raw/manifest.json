@@ -1,1 +1,74 @@
-[]
+[
+  {
+    "path": "data/raw/buildings.geojson",
+    "call_id": "26f30003a3196c53",
+    "tool": "export_features",
+    "sha256": "3edeff8dcaa4fefda93df2d510655920365babdcd22f9b98b95a48efa0680bb9",
+    "bytes": 30462530,
+    "fetched_at": "2026-12-06T02:11:48.240782+00:00"
+  },
+  {
+    "path": "data/raw/grid_100m.tif",
+    "call_id": "33d1ea00d4d6a439",
+    "tool": "export_grid",
+    "sha256": "d5f8e67e5b822a69520bb9ff5e06e95bf0981beded81a73bb50d05a9beae369d",
+    "bytes": 211466,
+    "fetched_at": "2026-12-06T02:11:48.703262+00:00"
+  },
+  {
+    "path": "data/raw/roads.geojson",
+    "call_id": "5fecaf13b2bee44e",
+    "tool": "export_features",
+    "sha256": "82cdeb63035416abc2393d59b6e0ed884c5e6f5a9fbe8b0fdd4ffec9601f12cc",
+    "bytes": 5080573,
+    "fetched_at": "2026-12-06T02:11:38.031150+00:00"
+  },
+  {
+    "path": "data/raw/s2_scene.tif",
+    "call_id": "4a3169afb1d4b30c",
+    "tool": "find_scenes",
+    "sha256": "e6380d3c73ba512d161316f5b424dc953bbe55fadb99c2a31616ec6a7148972d",
+    "bytes": 278967110,
+    "fetched_at": "2026-12-06T02:12:44.344977+00:00"
+  },
+  {
+    "path": "data/raw/terrain_0_0.tif",
+    "call_id": "f653fd8386a59cca",
+    "tool": "export_grid",
+    "sha256": "fee2e6e455b9d371bd76da1a6076dc1bd16c514297cf8fa333e669d4de044653",
+    "bytes": 2555321,
+    "fetched_at": "2026-12-06T02:11:48.838654+00:00"
+  },
+  {
+    "path": "data/raw/terrain_0_1.tif",
+    "call_id": "94b23a5b4e7bf77b",
+    "tool": "export_grid",
+    "sha256": "4c2240a491c1ad14a298e55647c9d19b0ef6cf9b9d7fa2a5b0a40973711b8808",
+    "bytes": 2133209,
+    "fetched_at": "2026-12-06T02:11:33.908481+00:00"
+  },
+  {
+    "path": "data/raw/terrain_1_0.tif",
+    "call_id": "209eabd5d965b371",
+    "tool": "export_grid",
+    "sha256": "051b5dd60e2cbdf4eb87700ba563c90b02afafcfc4676c3cb55457f78a0497c8",
+    "bytes": 2925811,
+    "fetched_at": "2026-12-06T02:11:50.849246+00:00"
+  },
+  {
+    "path": "data/raw/terrain_1_1.tif",
+    "call_id": "3c992325c683961f",
+    "tool": "export_grid",
+    "sha256": "011cac8f927a6a717efe360cbd62faba03887c909c8f9319567fb1eb258005b2",
+    "bytes": 3091161,
+    "fetched_at": "2026-12-06T02:11:29.598686+00:00"
+  },
+  {
+    "path": "data/raw/waterways.geojson",
+    "call_id": "0004bcd7023d335b",
+    "tool": "export_features",
+    "sha256": "c14757c8e16c9d6817dbfdb11a931f7487f44aa9c24a6b3faa9f11856077531a",
+    "bytes": 827,
+    "fetched_at": "2026-12-06T02:11:49.345997+00:00"
+  }
+]
