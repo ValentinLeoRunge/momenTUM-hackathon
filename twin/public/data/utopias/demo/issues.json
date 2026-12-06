@@ -12,7 +12,7 @@
     ],
     "metric": "hazard.flood_river.residents_in_zone",
     "relocation_effect": "measurable",
-    "title": "River flood depth, 1-in-500 years"
+    "title": "River flood · 1-in-500-year"
   },
   {
     "goal": "safety",
@@ -27,7 +27,7 @@
     ],
     "metric": "hazard.flood_coast.residents_in_zone",
     "relocation_effect": "measurable",
-    "title": "Coastal flood depth: storm tide plus sea-level rise"
+    "title": "Coastal flood · 1-in-1000-year storm tide + 2100 sea level"
   },
   {
     "goal": "safety",
@@ -43,7 +43,7 @@
     ],
     "metric": "hazard.liquefaction.residents_in_zone",
     "relocation_effect": "weak",
-    "title": "Earthquake and liquefaction"
+    "title": "Earthquake + liquefaction · 1-in-475-year shaking"
   },
   {
     "goal": "safety",
@@ -58,7 +58,7 @@
     ],
     "metric": "hazard.landslide.residents_in_zone",
     "relocation_effect": "weak",
-    "title": "Landslide susceptibility"
+    "title": "Landslide · susceptibility map"
   },
   {
     "goal": "safety",
@@ -73,7 +73,7 @@
     ],
     "metric": "hazard.wildfire.residents_in_zone",
     "relocation_effect": "measurable",
-    "title": "Wildland-urban interface and recent burns"
+    "title": "Wildfire · wildland-urban edge and burns 2017–2024"
   },
   {
     "goal": "safety",
@@ -86,7 +86,7 @@
     ],
     "metric": "hazard.hot_days.residents_in_zone",
     "relocation_effect": "none",
-    "title": "Days a year above 35 C, 2041-2060"
+    "title": "Extreme heat · days above 35 °C, 2041–2060 high emissions"
   },
   {
     "goal": "quality",

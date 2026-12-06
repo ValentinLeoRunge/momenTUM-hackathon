@@ -4,6 +4,17 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from backend.geoio import BASE, CACHE, DATA, ROOT, read, save
 
+# Name each hazard by the worst case the judges re-run it under (brief: "Worst case only").
+WORST_CASE={
+    "flood_river":"River flood · 1-in-500-year",
+    "flood_coast":"Coastal flood · 1-in-1000-year storm tide + 2100 sea level",
+    "liquefaction":"Earthquake + liquefaction · 1-in-475-year shaking",
+    "quake_pga":"Earthquake + liquefaction · 1-in-475-year shaking",
+    "landslide":"Landslide · susceptibility map",
+    "wildfire":"Wildfire · wildland-urban edge and burns 2017–2024",
+    "hot_days":"Extreme heat · days above 35 °C, 2041–2060 high emissions",
+}
+
 def catalog():
     hazards=read(BASE/"hazards.json")
     layers=read(ROOT/"log/responses"/(hazards[0]["call_id"]+".json"))["payload"]["layers"]
@@ -14,7 +25,7 @@ def catalog():
         if h["comparison"].startswith("via "):continue
         related=[other["name"] for other in hazards if other["comparison"]=="via "+name]
         effect="none" if "city-wide" in h["comparison"] else "weak" if h["grain_m"]>=1000 else "measurable"
-        result.append(dict(id=name,goal="safety",title="Earthquake and liquefaction" if related else h["title"],
+        result.append(dict(id=name,goal="safety",title=WORST_CASE.get(name) or ("Earthquake and liquefaction" if related else h["title"]),
             metric="hazard."+name+".residents_in_zone",layers=related+[name],
             hint_effect_classes=["none"] if effect=="none" else ["relocate_out","house","none"],relocation_effect=effect))
     for ident,title,metric,names,hints in [
