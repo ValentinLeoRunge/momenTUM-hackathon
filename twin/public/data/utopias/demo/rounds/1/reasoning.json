@@ -1,0 +1,1931 @@
+{
+  "accepted_risks": [
+    {
+      "hazard": "quake_pga",
+      "intervention_id": "replacement_housing",
+      "reason": "The replacement sites and source block are in the mapped shaking zone. Require seismic design and emergency planning; the move does not eliminate earthquake exposure."
+    }
+  ],
+  "attempts": [
+    {
+      "locks": [],
+      "proposal": {
+        "accepted_risks": [
+          {
+            "hazard": "quake_pga",
+            "intervention_id": "replacement_housing",
+            "reason": "The replacement sites and source block are in the mapped shaking zone. Require seismic design and emergency planning; the move does not eliminate earthquake exposure."
+          }
+        ],
+        "interventions": [
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "priority",
+              "remaining"
+            ],
+            "effect_class": "relocate_out",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "b_24_8"
+              ],
+              "source": "blocks",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "clear_priority",
+            "idea_source": "planner",
+            "rationale": "Offer households in this fully wildfire-exposed priority block replacement housing before clearing homes.",
+            "residents_share": null,
+            "type": "Voluntary relocation and housing clearance"
+          },
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "safe_land",
+              "remaining",
+              "priority"
+            ],
+            "effect_class": "house",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "housing_a79253d52e630a67",
+                "housing_2fb48a5add2d2aef",
+                "housing_7f5803ece0fb4fb5",
+                "housing_3d9394b998e3b1a0",
+                "housing_86038e4335ed5b72",
+                "housing_06b8808d6df7d248",
+                "housing_6a06966217c0c826",
+                "housing_2cee45cb9706de79",
+                "housing_46525691d6b9527c"
+              ],
+              "source": "candidate",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "replacement_housing",
+            "idea_source": "suggested_site",
+            "rationale": "The combined screened capacity exceeds the source block population, and the sites are outside the mapped wildfire and landslide zones. Confirm land suitability and hazard checks before building.",
+            "residents_share": null,
+            "type": "Replacement housing"
+          },
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "priority"
+            ],
+            "effect_class": "none",
+            "geometry": {
+              "buffer_m": 20,
+              "ids": null,
+              "source": "line_buffer",
+              "wkt": "LINESTRING (-71.627618 -33.047672, -71.627618 -33.043180, -71.627698 -33.038809)"
+            },
+            "height_m": null,
+            "id": "shelter_route",
+            "idea_source": "planner",
+            "rationale": "Survey this corridor for an accessible evacuation route, maintain clear access, and identify a suitable staffed shelter near its northern end. Confirm roads, shelter availability and incident-specific routing with emergency services.",
+            "residents_share": null,
+            "type": "Evacuation route and shelter planning"
+          }
+        ],
+        "reply": {
+          "approach": "relocation",
+          "explanation": "The priority block has {f:priority.b_24_8} residents in the wildfire zone. The selected housing sites have enough screened capacity for the block, while current citywide wildfire exposure is {l:hazard.wildfire.residents_in_zone}. The route proposal also serves families who remain exposed elsewhere.",
+          "headline": "Rehouse and plan safer routes",
+          "limits": "The grading service must confirm capacity, land suitability and all hazard effects. Most exposed residents remain in place. The proposed route and shelter planning have no modelled effect on hazard exposure, and shelter or evacuation outcomes cannot be counted by this model."
+        }
+      },
+      "violations": [
+        "Housing needs positive height"
+      ]
+    },
+    {
+      "proposal": {
+        "accepted_risks": [
+          {
+            "hazard": "quake_pga",
+            "intervention_id": "replacement_housing",
+            "reason": "The replacement sites and source block are in the mapped shaking zone. Require seismic design and emergency planning; the move does not eliminate earthquake exposure."
+          }
+        ],
+        "interventions": [
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "priority",
+              "remaining"
+            ],
+            "effect_class": "relocate_out",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "b_24_8"
+              ],
+              "source": "blocks",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "clear_priority",
+            "idea_source": "planner",
+            "rationale": "Offer households in this fully wildfire-exposed priority block replacement housing before clearing homes.",
+            "residents_share": null,
+            "type": "Voluntary relocation and housing clearance"
+          },
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "safe_land",
+              "remaining",
+              "priority"
+            ],
+            "effect_class": "house",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "housing_a79253d52e630a67",
+                "housing_2fb48a5add2d2aef",
+                "housing_7f5803ece0fb4fb5",
+                "housing_3d9394b998e3b1a0",
+                "housing_86038e4335ed5b72",
+                "housing_06b8808d6df7d248",
+                "housing_6a06966217c0c826",
+                "housing_2cee45cb9706de79",
+                "housing_46525691d6b9527c"
+              ],
+              "source": "candidate",
+              "wkt": null
+            },
+            "height_m": 18,
+            "id": "replacement_housing",
+            "idea_source": "suggested_site",
+            "rationale": "The combined screened capacity exceeds the source block population, and the sites are outside the mapped wildfire and landslide zones. Confirm land suitability and hazard checks before building.",
+            "residents_share": null,
+            "type": "Replacement housing"
+          },
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "priority"
+            ],
+            "effect_class": "none",
+            "geometry": {
+              "buffer_m": 20,
+              "ids": null,
+              "source": "line_buffer",
+              "wkt": "LINESTRING (-71.627618 -33.047672, -71.627618 -33.043180, -71.627698 -33.038809)"
+            },
+            "height_m": null,
+            "id": "shelter_route",
+            "idea_source": "planner",
+            "rationale": "Survey this corridor for an accessible evacuation route, maintain clear access, and identify a suitable staffed shelter near its northern end. Confirm roads, shelter availability and incident-specific routing with emergency services.",
+            "residents_share": null,
+            "type": "Evacuation route and shelter planning"
+          }
+        ],
+        "reply": {
+          "approach": "relocation",
+          "explanation": "The priority block has {f:priority.b_24_8} residents in the wildfire zone. The selected housing sites have enough screened capacity for the block, while current citywide wildfire exposure is {l:hazard.wildfire.residents_in_zone}. The route proposal also serves families who remain exposed elsewhere.",
+          "headline": "Rehouse and plan safer routes",
+          "limits": "The grading service must confirm capacity, land suitability and all hazard effects. Most exposed residents remain in place. Route and shelter planning have no modelled effect on hazard exposure, and shelter or evacuation outcomes cannot be counted by this model."
+        }
+      },
+      "violations": []
+    }
+  ],
+  "author": "Planner (AI-written)",
+  "findings": [
+    {
+      "block_ids": [
+        "b_24_8",
+        "b_42_24",
+        "b_40_10",
+        "b_38_8",
+        "b_38_12",
+        "b_40_24",
+        "b_42_22",
+        "b_28_10",
+        "b_16_24",
+        "b_40_22",
+        "b_24_6",
+        "b_16_16",
+        "b_40_28",
+        "b_29_8",
+        "b_44_20",
+        "b_38_10",
+        "b_34_10",
+        "b_33_10",
+        "b_31_8",
+        "b_28_9",
+        "b_29_9",
+        "b_31_9",
+        "b_30_8",
+        "b_32_9",
+        "b_37_12",
+        "b_42_26",
+        "b_30_9",
+        "b_34_9",
+        "b_33_11",
+        "b_33_9"
+      ],
+      "hexes": [],
+      "id": "priority",
+      "issue": "wildfire",
+      "kind": "hotspot",
+      "metrics": {
+        "b_16_16": {
+          "call_id": "d1bb2aca7d61e45e",
+          "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3397.392811590633
+        },
+        "b_16_24": {
+          "call_id": "d1bb2aca7d61e45e",
+          "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3708.5604098733966
+        },
+        "b_24_6": {
+          "call_id": "183fde17e1ff3a8d",
+          "source_path": "payload.sites.4.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3536.6482924458296
+        },
+        "b_24_8": {
+          "call_id": "d05dfb952da6330a",
+          "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 5357.375333528701
+        },
+        "b_28_10": {
+          "call_id": "b6fdd775997c2e0c",
+          "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3813.187190383169
+        },
+        "b_28_9": {
+          "call_id": "455b2821ac0f732b",
+          "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2712.79130962976
+        },
+        "b_29_8": {
+          "call_id": "3f88d62a80fd1690",
+          "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3056.830711154076
+        },
+        "b_29_9": {
+          "call_id": "3f88d62a80fd1690",
+          "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2665.6496555864683
+        },
+        "b_30_8": {
+          "call_id": "2aaee1e464d858b6",
+          "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2618.617652228089
+        },
+        "b_30_9": {
+          "call_id": "2aaee1e464d858b6",
+          "source_path": "payload.sites.3.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2541.8612347453004
+        },
+        "b_31_8": {
+          "call_id": "ca4aa5d2bb00cffe",
+          "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2730.6508387271165
+        },
+        "b_31_9": {
+          "call_id": "ca4aa5d2bb00cffe",
+          "source_path": "payload.sites.3.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2643.4244603254797
+        },
+        "b_32_9": {
+          "call_id": "1b2e17bb94eef8fc",
+          "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2600.4094958138835
+        },
+        "b_33_10": {
+          "call_id": "1b2e17bb94eef8fc",
+          "source_path": "payload.sites.3.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2736.2147281032558
+        },
+        "b_33_11": {
+          "call_id": "1b2e17bb94eef8fc",
+          "source_path": "payload.sites.4.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2417.036850903443
+        },
+        "b_33_9": {
+          "call_id": "05d56c4791759d0e",
+          "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2416.360259828124
+        },
+        "b_34_10": {
+          "call_id": "05d56c4791759d0e",
+          "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2758.5854215532686
+        },
+        "b_34_9": {
+          "call_id": "9df98902744e8d16",
+          "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2511.4985576140466
+        },
+        "b_37_12": {
+          "call_id": "9c3bb0a3775530cd",
+          "source_path": "payload.sites.4.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2588.948861096364
+        },
+        "b_38_10": {
+          "call_id": "a15cea9bfeb3f701",
+          "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3021.240420600712
+        },
+        "b_38_12": {
+          "call_id": "a15cea9bfeb3f701",
+          "source_path": "payload.sites.2.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 4519.928757546899
+        },
+        "b_38_8": {
+          "call_id": "df2aaf62e49d2117",
+          "source_path": "payload.sites.3.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 4657.265488559423
+        },
+        "b_40_10": {
+          "call_id": "b4f0ebc28bc59ab2",
+          "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 4797.242807315125
+        },
+        "b_40_22": {
+          "call_id": "895b7d5cb3232e13",
+          "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3541.862356941993
+        },
+        "b_40_24": {
+          "call_id": "895b7d5cb3232e13",
+          "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3957.1114040843677
+        },
+        "b_40_28": {
+          "call_id": "895b7d5cb3232e13",
+          "source_path": "payload.sites.3.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3136.5147783859766
+        },
+        "b_42_22": {
+          "call_id": "03aca905bdbc20b2",
+          "source_path": "payload.sites.4.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3951.328975288952
+        },
+        "b_42_24": {
+          "call_id": "813e5e4549d95f3b",
+          "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 4916.974960959372
+        },
+        "b_42_26": {
+          "call_id": "813e5e4549d95f3b",
+          "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 2571.725249908432
+        },
+        "b_44_20": {
+          "call_id": "153f28950e2ee2a0",
+          "source_path": "payload.sites.3.exposure.wildfire.residents_in_zone",
+          "unit": "people",
+          "value": 3046.1684611100195
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Priority sites in the remaining measured area."
+    },
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "safe_land",
+      "issue": "wildfire",
+      "kind": "safe_land",
+      "metrics": {},
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Screened housing capacity is available."
+    },
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "remaining",
+      "issue": "wildfire",
+      "kind": "scarcity",
+      "metrics": {
+        "official_baseline": {
+          "call_id": "636d7db8eb25ea4e",
+          "source_path": "payload.hazards.5.residents_in_zone",
+          "unit": "people",
+          "value": 193466.7019095356
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Compare the design capacity of suggested homes with current exposure {l:hazard.wildfire.residents_in_zone}."
+    }
+  ],
+  "interventions": [
+    {
+      "addresses": [
+        "wildfire"
+      ],
+      "answers_findings": [
+        "priority",
+        "remaining"
+      ],
+      "block_ids": [
+        "b_24_8"
+      ],
+      "effect_class": "relocate_out",
+      "effects": {
+        "ledger_keys": [
+          "delta.hazard.flood_coast.residents_in_zone",
+          "delta.hazard.flood_river.residents_in_zone",
+          "delta.hazard.hot_days.residents_in_zone",
+          "delta.hazard.landslide.residents_in_zone",
+          "delta.hazard.liquefaction.residents_in_zone",
+          "delta.hazard.quake_pga.residents_in_zone",
+          "delta.hazard.wildfire.residents_in_zone",
+          "delta.population.relocated"
+        ],
+        "measurements": {
+          "area": {
+            "call_id": "b13ae4d0aef5548b",
+            "kind": "pangeai",
+            "round": 1,
+            "source_path": "payload.sites.0.area_m2",
+            "value": 835909.9829545021
+          },
+          "built_surface": {
+            "call_id": "31fcb3dadc191732",
+            "kind": "pangeai",
+            "round": 1,
+            "source_path": "payload.sites.0.values.built_surface.mean",
+            "value": 232704.0427247085
+          },
+          "cover": {
+            "bare": 0.0191,
+            "built-up": 0.8761,
+            "cropland": 0.0003,
+            "grassland": 0.0202,
+            "shrubland": 0.0157,
+            "tree cover": 0.0686
+          },
+          "greenness": {
+            "call_id": "b13ae4d0aef5548b",
+            "kind": "pangeai",
+            "round": 1,
+            "source_path": "payload.sites.0.values.greenness.mean",
+            "value": 0.2769065339457432
+          },
+          "hazards": {
+            "flood_coast": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.flood_coast.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
+                "value": 0
+              }
+            },
+            "flood_river": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.flood_river.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.flood_river.zone_share",
+                "value": 0
+              }
+            },
+            "hot_days": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.hot_days.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.hot_days.zone_share",
+                "value": 0
+              }
+            },
+            "landslide": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.landslide.residents_in_zone",
+                "value": 5357.375333528701
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.landslide.zone_share",
+                "value": 1
+              }
+            },
+            "liquefaction": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.liquefaction.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
+                "value": 0
+              }
+            },
+            "quake_pga": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.quake_pga.residents_in_zone",
+                "value": 5357.375333528701
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
+                "value": 1
+              }
+            },
+            "wildfire": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
+                "value": 5357.375333528701
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+                "value": 1
+              }
+            }
+          },
+          "outside": false,
+          "population": {
+            "call_id": "31fcb3dadc191732",
+            "kind": "pangeai",
+            "round": 1,
+            "source_path": "payload.sites.0.values.population.mean",
+            "value": 5357.375333528701
+          },
+          "receipts": [
+            "31fcb3dadc191732",
+            "b13ae4d0aef5548b"
+          ]
+        },
+        "residents_placed": null
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -71.6523220072254,
+              -33.05440919446192
+            ],
+            [
+              -71.6523220072254,
+              -33.04991761804132
+            ],
+            [
+              -71.6523220072254,
+              -33.04542604162071
+            ],
+            [
+              -71.64783043080479,
+              -33.045426041620715
+            ],
+            [
+              -71.6433388543842,
+              -33.04542604162071
+            ],
+            [
+              -71.6433388543842,
+              -33.04991761804131
+            ],
+            [
+              -71.6433388543842,
+              -33.05440919446192
+            ],
+            [
+              -71.64783043080479,
+              -33.05440919446191
+            ],
+            [
+              -71.6523220072254,
+              -33.05440919446192
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "geometry_source": {
+        "buffer_m": null,
+        "ids": [
+          "b_24_8"
+        ],
+        "source": "blocks",
+        "wkt": null
+      },
+      "grid_residents": 5357.375312810097,
+      "height_m": null,
+      "id": "clear_priority",
+      "idea_source": "planner",
+      "intervention_id": "r1-clear_priority",
+      "rationale": "Offer households in this fully wildfire-exposed priority block replacement housing before clearing homes.",
+      "residents_share": null,
+      "round": 1,
+      "scored": true,
+      "site_metrics": {
+        "built_surface.mean": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.0.values.built_surface.mean",
+          "value": 232704.0427247085
+        },
+        "flood_coast.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
+          "value": 0
+        },
+        "flood_river.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.0.exposure.flood_river.zone_share",
+          "value": 0
+        },
+        "hot_days.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.0.exposure.hot_days.zone_share",
+          "value": 0
+        },
+        "landslide.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.0.exposure.landslide.zone_share",
+          "value": 1
+        },
+        "liquefaction.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
+          "value": 0
+        },
+        "population.mean": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.0.values.population.mean",
+          "value": 5357.375333528701
+        },
+        "quake_pga.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
+          "value": 1
+        },
+        "wildfire.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+          "value": 1
+        }
+      },
+      "type": "Voluntary relocation and housing clearance"
+    },
+    {
+      "addresses": [
+        "wildfire"
+      ],
+      "answers_findings": [
+        "safe_land",
+        "remaining",
+        "priority"
+      ],
+      "block_ids": [],
+      "built_m2": 252762.13197779495,
+      "capacity": 5674.106803129332,
+      "effect_class": "house",
+      "effects": {
+        "ledger_keys": [
+          "delta.hazard.flood_coast.residents_in_zone",
+          "delta.hazard.flood_river.residents_in_zone",
+          "delta.hazard.hot_days.residents_in_zone",
+          "delta.hazard.landslide.residents_in_zone",
+          "delta.hazard.liquefaction.residents_in_zone",
+          "delta.hazard.quake_pga.residents_in_zone",
+          "delta.hazard.wildfire.residents_in_zone",
+          "delta.population.placed"
+        ],
+        "measurements": {
+          "area": {
+            "call_id": "b13ae4d0aef5548b",
+            "kind": "pangeai",
+            "round": 1,
+            "source_path": "payload.sites.1.area_m2",
+            "value": 526160.4837608933
+          },
+          "built_surface": {
+            "call_id": "31fcb3dadc191732",
+            "kind": "pangeai",
+            "round": 1,
+            "source_path": "payload.sites.1.values.built_surface.mean",
+            "value": 0
+          },
+          "cover": {
+            "bare": 0.0012698412698412698,
+            "cropland": 0.25825396825396824,
+            "grassland": 0.6117460317460317,
+            "shrubland": 0.0033333333333333335,
+            "tree cover": 0.1253968253968254
+          },
+          "greenness": {
+            "call_id": "b13ae4d0aef5548b",
+            "kind": "pangeai",
+            "round": 1,
+            "source_path": "payload.sites.1.values.greenness.mean",
+            "value": 0.511728764540883
+          },
+          "hazards": {
+            "flood_coast": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.flood_coast.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.flood_coast.zone_share",
+                "value": 0
+              }
+            },
+            "flood_river": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.flood_river.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.flood_river.zone_share",
+                "value": 0.16380952380952382
+              }
+            },
+            "hot_days": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.hot_days.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.hot_days.zone_share",
+                "value": 0
+              }
+            },
+            "landslide": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.landslide.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.landslide.zone_share",
+                "value": 0
+              }
+            },
+            "liquefaction": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.liquefaction.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.liquefaction.zone_share",
+                "value": 0
+              }
+            },
+            "quake_pga": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.quake_pga.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.quake_pga.zone_share",
+                "value": 1
+              }
+            },
+            "wildfire": {
+              "people": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.wildfire.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "31fcb3dadc191732",
+                "kind": "pangeai",
+                "round": 1,
+                "source_path": "payload.sites.1.exposure.wildfire.zone_share",
+                "value": 0
+              }
+            }
+          },
+          "outside": false,
+          "population": {
+            "call_id": "31fcb3dadc191732",
+            "kind": "pangeai",
+            "round": 1,
+            "source_path": "payload.sites.1.values.population.mean",
+            "value": 0
+          },
+          "receipts": [
+            "31fcb3dadc191732",
+            "b13ae4d0aef5548b"
+          ]
+        },
+        "residents_placed": 5357.375333528701
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              [
+                -71.54003259671045,
+                -33.14064746173739
+              ],
+              [
+                -71.53913428142633,
+                -33.140647461737395
+              ],
+              [
+                -71.53913428142633,
+                -33.14154577702152
+              ],
+              [
+                -71.54003259671045,
+                -33.1415457770215
+              ],
+              [
+                -71.54003259671045,
+                -33.14244409230562
+              ],
+              [
+                -71.54093091199458,
+                -33.14244409230563
+              ],
+              [
+                -71.54093091199458,
+                -33.141545777021506
+              ],
+              [
+                -71.5418292272787,
+                -33.14154577702151
+              ],
+              [
+                -71.5418292272787,
+                -33.14064746173738
+              ],
+              [
+                -71.5418292272787,
+                -33.139749146453276
+              ],
+              [
+                -71.54093091199458,
+                -33.13974914645328
+              ],
+              [
+                -71.54093091199458,
+                -33.13885083116916
+              ],
+              [
+                -71.54003259671045,
+                -33.138850831169165
+              ],
+              [
+                -71.54003259671045,
+                -33.139749146453276
+              ],
+              [
+                -71.54003259671045,
+                -33.14064746173739
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -71.52206629102807,
+                -33.13346093946443
+              ],
+              [
+                -71.52116797574394,
+                -33.133460939464435
+              ],
+              [
+                -71.52116797574394,
+                -33.132562624180316
+              ],
+              [
+                -71.52116797574394,
+                -33.1316643088962
+              ],
+              [
+                -71.52116797574394,
+                -33.13076599361208
+              ],
+              [
+                -71.52026966045982,
+                -33.13076599361209
+              ],
+              [
+                -71.52026966045982,
+                -33.129867678327955
+              ],
+              [
+                -71.5193713451757,
+                -33.12986767832796
+              ],
+              [
+                -71.5193713451757,
+                -33.13076599361208
+              ],
+              [
+                -71.5193713451757,
+                -33.13166430889619
+              ],
+              [
+                -71.51847302989158,
+                -33.13166430889619
+              ],
+              [
+                -71.51847302989158,
+                -33.13256262418031
+              ],
+              [
+                -71.5193713451757,
+                -33.13256262418031
+              ],
+              [
+                -71.5193713451757,
+                -33.13346093946442
+              ],
+              [
+                -71.51847302989158,
+                -33.133460939464435
+              ],
+              [
+                -71.51847302989158,
+                -33.13435925474856
+              ],
+              [
+                -71.5193713451757,
+                -33.13435925474855
+              ],
+              [
+                -71.5193713451757,
+                -33.13525757003267
+              ],
+              [
+                -71.5193713451757,
+                -33.1361558853168
+              ],
+              [
+                -71.5193713451757,
+                -33.137054200600915
+              ],
+              [
+                -71.5193713451757,
+                -33.13795251588502
+              ],
+              [
+                -71.5193713451757,
+                -33.13885083116916
+              ],
+              [
+                -71.52026966045982,
+                -33.13885083116915
+              ],
+              [
+                -71.52116797574394,
+                -33.13885083116915
+              ],
+              [
+                -71.52116797574394,
+                -33.137952515885026
+              ],
+              [
+                -71.52206629102807,
+                -33.137952515885026
+              ],
+              [
+                -71.52206629102807,
+                -33.13885083116915
+              ],
+              [
+                -71.52296460631219,
+                -33.13885083116915
+              ],
+              [
+                -71.5238629215963,
+                -33.13885083116915
+              ],
+              [
+                -71.52476123688042,
+                -33.13885083116915
+              ],
+              [
+                -71.52565955216454,
+                -33.13885083116915
+              ],
+              [
+                -71.52565955216454,
+                -33.13795251588503
+              ],
+              [
+                -71.52476123688042,
+                -33.137952515885026
+              ],
+              [
+                -71.52476123688042,
+                -33.137054200600915
+              ],
+              [
+                -71.5238629215963,
+                -33.13705420060092
+              ],
+              [
+                -71.5238629215963,
+                -33.13615588531679
+              ],
+              [
+                -71.52296460631219,
+                -33.13615588531679
+              ],
+              [
+                -71.52296460631219,
+                -33.13525757003267
+              ],
+              [
+                -71.52206629102807,
+                -33.13525757003267
+              ],
+              [
+                -71.52206629102807,
+                -33.13435925474855
+              ],
+              [
+                -71.52206629102807,
+                -33.13346093946443
+              ]
+            ],
+            [
+              [
+                -71.52296460631219,
+                -33.137054200600915
+              ],
+              [
+                -71.52206629102807,
+                -33.13705420060091
+              ],
+              [
+                -71.52206629102807,
+                -33.13615588531679
+              ],
+              [
+                -71.52296460631219,
+                -33.13615588531679
+              ],
+              [
+                -71.52296460631219,
+                -33.137054200600915
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -71.51577808403923,
+                -33.127172732475586
+              ],
+              [
+                -71.51487976875511,
+                -33.12717273247559
+              ],
+              [
+                -71.51487976875511,
+                -33.128071047759704
+              ],
+              [
+                -71.51577808403923,
+                -33.12807104775971
+              ],
+              [
+                -71.51577808403923,
+                -33.128969363043836
+              ],
+              [
+                -71.51667639932334,
+                -33.128969363043836
+              ],
+              [
+                -71.51667639932334,
+                -33.128071047759704
+              ],
+              [
+                -71.51757471460746,
+                -33.12807104775972
+              ],
+              [
+                -71.51757471460746,
+                -33.12717273247561
+              ],
+              [
+                -71.51757471460746,
+                -33.12627441719148
+              ],
+              [
+                -71.51667639932334,
+                -33.12627441719148
+              ],
+              [
+                -71.51667639932334,
+                -33.12537610190736
+              ],
+              [
+                -71.51577808403923,
+                -33.12537610190736
+              ],
+              [
+                -71.51577808403923,
+                -33.126274417191475
+              ],
+              [
+                -71.51577808403923,
+                -33.127172732475586
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -71.53015112858513,
+                -33.10471485037261
+              ],
+              [
+                -71.53015112858513,
+                -33.10561316565674
+              ],
+              [
+                -71.52925281330101,
+                -33.105613165656735
+              ],
+              [
+                -71.52925281330101,
+                -33.10651148094085
+              ],
+              [
+                -71.5283544980169,
+                -33.10651148094085
+              ],
+              [
+                -71.5283544980169,
+                -33.10740979622497
+              ],
+              [
+                -71.52925281330101,
+                -33.10740979622497
+              ],
+              [
+                -71.52925281330101,
+                -33.10830811150909
+              ],
+              [
+                -71.53015112858513,
+                -33.10830811150909
+              ],
+              [
+                -71.53015112858513,
+                -33.10920642679322
+              ],
+              [
+                -71.53104944386925,
+                -33.10920642679321
+              ],
+              [
+                -71.53104944386925,
+                -33.10830811150909
+              ],
+              [
+                -71.53194775915338,
+                -33.10830811150909
+              ],
+              [
+                -71.53194775915338,
+                -33.10740979622497
+              ],
+              [
+                -71.53194775915338,
+                -33.10651148094085
+              ],
+              [
+                -71.53194775915338,
+                -33.105613165656735
+              ],
+              [
+                -71.53194775915338,
+                -33.104714850372616
+              ],
+              [
+                -71.53194775915338,
+                -33.103816535088484
+              ],
+              [
+                -71.53104944386925,
+                -33.10381653508849
+              ],
+              [
+                -71.53104944386925,
+                -33.10471485037261
+              ],
+              [
+                -71.53015112858513,
+                -33.10471485037261
+              ]
+            ]
+          ]
+        ],
+        "type": "MultiPolygon"
+      },
+      "geometry_source": {
+        "buffer_m": null,
+        "ids": [
+          "housing_a79253d52e630a67",
+          "housing_2fb48a5add2d2aef",
+          "housing_7f5803ece0fb4fb5",
+          "housing_3d9394b998e3b1a0",
+          "housing_86038e4335ed5b72",
+          "housing_06b8808d6df7d248",
+          "housing_6a06966217c0c826",
+          "housing_2cee45cb9706de79",
+          "housing_46525691d6b9527c"
+        ],
+        "source": "candidate",
+        "wkt": null
+      },
+      "height_m": 18,
+      "id": "replacement_housing",
+      "idea_source": "suggested_site",
+      "intervention_id": "r1-replacement_housing",
+      "rationale": "The combined screened capacity exceeds the source block population, and the sites are outside the mapped wildfire and landslide zones. Confirm land suitability and hazard checks before building.",
+      "residents": 5357.375333528701,
+      "residents_share": null,
+      "round": 1,
+      "scored": true,
+      "site_metrics": {
+        "built_surface.mean": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.1.values.built_surface.mean",
+          "value": 0
+        },
+        "flood_coast.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.1.exposure.flood_coast.zone_share",
+          "value": 0
+        },
+        "flood_river.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.1.exposure.flood_river.zone_share",
+          "value": 0.16380952380952382
+        },
+        "hot_days.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.1.exposure.hot_days.zone_share",
+          "value": 0
+        },
+        "landslide.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.1.exposure.landslide.zone_share",
+          "value": 0
+        },
+        "liquefaction.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.1.exposure.liquefaction.zone_share",
+          "value": 0
+        },
+        "population.mean": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.1.values.population.mean",
+          "value": 0
+        },
+        "quake_pga.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.1.exposure.quake_pga.zone_share",
+          "value": 1
+        },
+        "wildfire.zone_share": {
+          "call_id": "31fcb3dadc191732",
+          "kind": "pangeai",
+          "round": 1,
+          "source_path": "payload.sites.1.exposure.wildfire.zone_share",
+          "value": 0
+        }
+      },
+      "type": "Replacement housing",
+      "zone_shares": {
+        "flood_coast": 0,
+        "flood_river": 0.16380952380952382,
+        "hot_days": 0,
+        "landslide": 0,
+        "liquefaction": 0,
+        "quake_pga": 1,
+        "wildfire": 0
+      }
+    },
+    {
+      "addresses": [
+        "wildfire"
+      ],
+      "answers_findings": [
+        "priority"
+      ],
+      "block_ids": [],
+      "effect_class": "none",
+      "effects": {
+        "ledger_keys": [],
+        "measurements": {},
+        "residents_placed": null
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -71.62789697802395,
+              -33.03874258802269
+            ],
+            [
+              -71.6278516576571,
+              -33.038683508050724
+            ],
+            [
+              -71.62778294439963,
+              -33.038643533072786
+            ],
+            [
+              -71.62770129919242,
+              -33.03862874888997
+            ],
+            [
+              -71.6276191517104,
+              -33.038641406251045
+            ],
+            [
+              -71.62754900809679,
+              -33.03867957820154
+            ],
+            [
+              -71.62750154705506,
+              -33.03873745343699
+            ],
+            [
+              -71.62748399412826,
+              -33.0388062210043
+            ],
+            [
+              -71.6274039835264,
+              -33.043177221397144
+            ],
+            [
+              -71.6274039580964,
+              -33.04317999954443
+            ],
+            [
+              -71.62740394721469,
+              -33.047672000087765
+            ],
+            [
+              -71.6274202409846,
+              -33.04774098732581
+            ],
+            [
+              -71.62746664184286,
+              -33.047799471879195
+            ],
+            [
+              -71.62753608570313,
+              -33.0478385499756
+            ],
+            [
+              -71.62761800033553,
+              -33.047852272302656
+            ],
+            [
+              -71.62769991491122,
+              -33.04783854975225
+            ],
+            [
+              -71.62776935861334,
+              -33.0477994714732
+            ],
+            [
+              -71.62781575924396,
+              -33.0477409868084
+            ],
+            [
+              -71.6278320527594,
+              -33.04767199954441
+            ],
+            [
+              -71.62783204187858,
+              -33.04318138924361
+            ],
+            [
+              -71.62791200585932,
+              -33.03881177862743
+            ],
+            [
+              -71.62789697802395,
+              -33.03874258802269
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "geometry_source": {
+        "buffer_m": 20,
+        "ids": null,
+        "source": "line_buffer",
+        "wkt": "LINESTRING (-71.627618 -33.047672, -71.627618 -33.043180, -71.627698 -33.038809)"
+      },
+      "height_m": null,
+      "id": "shelter_route",
+      "idea_source": "planner",
+      "intervention_id": "r1-shelter_route",
+      "rationale": "Survey this corridor for an accessible evacuation route, maintain clear access, and identify a suitable staffed shelter near its northern end. Confirm roads, shelter availability and incident-specific routing with emergency services.",
+      "residents_share": null,
+      "round": 1,
+      "scored": false,
+      "site_metrics": {},
+      "type": "Evacuation route and shelter planning"
+    }
+  ],
+  "locks": [
+    {
+      "call_ids": [],
+      "detail": "Resolved polygons are valid and their land uses are compatible",
+      "lock": "geometry",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "31fcb3dadc191732",
+        "b13ae4d0aef5548b"
+      ],
+      "detail": "All measured sites passed the toolkit boundary check",
+      "lock": "inside",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "31fcb3dadc191732",
+        "636d7db8eb25ea4e",
+        "b13ae4d0aef5548b"
+      ],
+      "detail": "Across accepted rounds and this proposal, 5357.38 placed and 5357.38 moved",
+      "lock": "everyone_stays",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "31fcb3dadc191732",
+        "b13ae4d0aef5548b"
+      ],
+      "detail": "Accepted housing exposure: r1-replacement_housing in quake_pga (zone share 1): The replacement sites and source block are in the mapped shaking zone. Require seismic design and emergency planning; the move does not eliminate earthquake exposure.",
+      "lock": "safe_housing",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "31fcb3dadc191732",
+        "636d7db8eb25ea4e",
+        "b13ae4d0aef5548b"
+      ],
+      "detail": "Exposure stayed level or fell for every required hazard versus the previous round",
+      "lock": "no_worse",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "31fcb3dadc191732",
+        "636d7db8eb25ea4e",
+        "b13ae4d0aef5548b"
+      ],
+      "detail": "wildfire exposure reduction versus the previous round: 5357.38 residents",
+      "lock": "goal_met",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "31fcb3dadc191732",
+        "636d7db8eb25ea4e",
+        "b13ae4d0aef5548b"
+      ],
+      "detail": "The city retains 264393 residents",
+      "lock": "challenge",
+      "status": "pass"
+    }
+  ],
+  "planner_log": [
+    {
+      "attempt": 1,
+      "duration_s": 23.452,
+      "errors": [],
+      "input_sha256s": {
+        "block_index": "37552cf58974b9c78b4c6829b464fe8662887906ee2cc6b7b031acefbd689c1f",
+        "candidates": "0a66d0e5af53e88e96cf05a8f28daac4a811ed72b27ce505a27dce22d2bbb1c2",
+        "earlier_headlines": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "evidence_keys": "12c9d905cbbba96a64caab8b3da5f07f6bf5984b8c7982357b5ea23e8264aecc",
+        "findings": "db93fc4e326cfbb55b3441f9835c55140c1de206d2c71fc218316fa290bef824",
+        "issue": "f7988b9cb24bca153cccad124dc75238b422ab3c399944636f2bfecc311d0679",
+        "ledger": "7f7015450efb0069702a14f8484811911b0e7221c5a82be9f58b7a77c2d72443",
+        "request": "529ffd56956c62a0de5054bc2d1cdebc6665d56a94919254461dd0d1420d68c5",
+        "suggested_capacity_design_input": "9c5c54c95d032e6da21cf2e9f7f3a777b2c4f5421b527b3be98b6d1c1efe3f69"
+      },
+      "model": "gpt-6.1-terra",
+      "prompt_sha1": "a46a2e9a8e4c2981d7a6e1b6f3f8f702da1c4500",
+      "provider": "openai",
+      "raw_output": {
+        "accepted_risks": [
+          {
+            "hazard": "quake_pga",
+            "intervention_id": "replacement_housing",
+            "reason": "The replacement sites and source block are in the mapped shaking zone. Require seismic design and emergency planning; the move does not eliminate earthquake exposure."
+          }
+        ],
+        "interventions": [
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "priority",
+              "remaining"
+            ],
+            "effect_class": "relocate_out",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "b_24_8"
+              ],
+              "source": "blocks",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "clear_priority",
+            "idea_source": "planner",
+            "rationale": "Offer households in this fully wildfire-exposed priority block replacement housing before clearing homes.",
+            "residents_share": null,
+            "type": "Voluntary relocation and housing clearance"
+          },
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "safe_land",
+              "remaining",
+              "priority"
+            ],
+            "effect_class": "house",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "housing_a79253d52e630a67",
+                "housing_2fb48a5add2d2aef",
+                "housing_7f5803ece0fb4fb5",
+                "housing_3d9394b998e3b1a0",
+                "housing_86038e4335ed5b72",
+                "housing_06b8808d6df7d248",
+                "housing_6a06966217c0c826",
+                "housing_2cee45cb9706de79",
+                "housing_46525691d6b9527c"
+              ],
+              "source": "candidate",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "replacement_housing",
+            "idea_source": "suggested_site",
+            "rationale": "The combined screened capacity exceeds the source block population, and the sites are outside the mapped wildfire and landslide zones. Confirm land suitability and hazard checks before building.",
+            "residents_share": null,
+            "type": "Replacement housing"
+          },
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "priority"
+            ],
+            "effect_class": "none",
+            "geometry": {
+              "buffer_m": 20,
+              "ids": null,
+              "source": "line_buffer",
+              "wkt": "LINESTRING (-71.627618 -33.047672, -71.627618 -33.043180, -71.627698 -33.038809)"
+            },
+            "height_m": null,
+            "id": "shelter_route",
+            "idea_source": "planner",
+            "rationale": "Survey this corridor for an accessible evacuation route, maintain clear access, and identify a suitable staffed shelter near its northern end. Confirm roads, shelter availability and incident-specific routing with emergency services.",
+            "residents_share": null,
+            "type": "Evacuation route and shelter planning"
+          }
+        ],
+        "reply": {
+          "approach": "relocation",
+          "explanation": "The priority block has {f:priority.b_24_8} residents in the wildfire zone. The selected housing sites have enough screened capacity for the block, while current citywide wildfire exposure is {l:hazard.wildfire.residents_in_zone}. The route proposal also serves families who remain exposed elsewhere.",
+          "headline": "Rehouse and plan safer routes",
+          "limits": "The grading service must confirm capacity, land suitability and all hazard effects. Most exposed residents remain in place. The proposed route and shelter planning have no modelled effect on hazard exposure, and shelter or evacuation outcomes cannot be counted by this model."
+        }
+      },
+      "round": 1,
+      "time": "2026-12-06T06:37:01.063799+00:00",
+      "valid": true
+    },
+    {
+      "attempt": 2,
+      "duration_s": 11.762,
+      "errors": [],
+      "input_sha256s": {
+        "block_index": "37552cf58974b9c78b4c6829b464fe8662887906ee2cc6b7b031acefbd689c1f",
+        "candidates": "0a66d0e5af53e88e96cf05a8f28daac4a811ed72b27ce505a27dce22d2bbb1c2",
+        "earlier_headlines": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "evidence_keys": "12c9d905cbbba96a64caab8b3da5f07f6bf5984b8c7982357b5ea23e8264aecc",
+        "findings": "db93fc4e326cfbb55b3441f9835c55140c1de206d2c71fc218316fa290bef824",
+        "issue": "f7988b9cb24bca153cccad124dc75238b422ab3c399944636f2bfecc311d0679",
+        "ledger": "7f7015450efb0069702a14f8484811911b0e7221c5a82be9f58b7a77c2d72443",
+        "repair": "a3695359c196eb7fb9a96d1eda2746cdb1baa310baf8c814cb800f4e7442ba34",
+        "request": "529ffd56956c62a0de5054bc2d1cdebc6665d56a94919254461dd0d1420d68c5",
+        "suggested_capacity_design_input": "9c5c54c95d032e6da21cf2e9f7f3a777b2c4f5421b527b3be98b6d1c1efe3f69"
+      },
+      "model": "gpt-6.1-terra",
+      "prompt_sha1": "a46a2e9a8e4c2981d7a6e1b6f3f8f702da1c4500",
+      "provider": "openai",
+      "raw_output": {
+        "accepted_risks": [
+          {
+            "hazard": "quake_pga",
+            "intervention_id": "replacement_housing",
+            "reason": "The replacement sites and source block are in the mapped shaking zone. Require seismic design and emergency planning; the move does not eliminate earthquake exposure."
+          }
+        ],
+        "interventions": [
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "priority",
+              "remaining"
+            ],
+            "effect_class": "relocate_out",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "b_24_8"
+              ],
+              "source": "blocks",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "clear_priority",
+            "idea_source": "planner",
+            "rationale": "Offer households in this fully wildfire-exposed priority block replacement housing before clearing homes.",
+            "residents_share": null,
+            "type": "Voluntary relocation and housing clearance"
+          },
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "safe_land",
+              "remaining",
+              "priority"
+            ],
+            "effect_class": "house",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "housing_a79253d52e630a67",
+                "housing_2fb48a5add2d2aef",
+                "housing_7f5803ece0fb4fb5",
+                "housing_3d9394b998e3b1a0",
+                "housing_86038e4335ed5b72",
+                "housing_06b8808d6df7d248",
+                "housing_6a06966217c0c826",
+                "housing_2cee45cb9706de79",
+                "housing_46525691d6b9527c"
+              ],
+              "source": "candidate",
+              "wkt": null
+            },
+            "height_m": 18,
+            "id": "replacement_housing",
+            "idea_source": "suggested_site",
+            "rationale": "The combined screened capacity exceeds the source block population, and the sites are outside the mapped wildfire and landslide zones. Confirm land suitability and hazard checks before building.",
+            "residents_share": null,
+            "type": "Replacement housing"
+          },
+          {
+            "addresses": [
+              "wildfire"
+            ],
+            "answers_findings": [
+              "priority"
+            ],
+            "effect_class": "none",
+            "geometry": {
+              "buffer_m": 20,
+              "ids": null,
+              "source": "line_buffer",
+              "wkt": "LINESTRING (-71.627618 -33.047672, -71.627618 -33.043180, -71.627698 -33.038809)"
+            },
+            "height_m": null,
+            "id": "shelter_route",
+            "idea_source": "planner",
+            "rationale": "Survey this corridor for an accessible evacuation route, maintain clear access, and identify a suitable staffed shelter near its northern end. Confirm roads, shelter availability and incident-specific routing with emergency services.",
+            "residents_share": null,
+            "type": "Evacuation route and shelter planning"
+          }
+        ],
+        "reply": {
+          "approach": "relocation",
+          "explanation": "The priority block has {f:priority.b_24_8} residents in the wildfire zone. The selected housing sites have enough screened capacity for the block, while current citywide wildfire exposure is {l:hazard.wildfire.residents_in_zone}. The route proposal also serves families who remain exposed elsewhere.",
+          "headline": "Rehouse and plan safer routes",
+          "limits": "The grading service must confirm capacity, land suitability and all hazard effects. Most exposed residents remain in place. Route and shelter planning have no modelled effect on hazard exposure, and shelter or evacuation outcomes cannot be counted by this model."
+        }
+      },
+      "round": 1,
+      "time": "2026-12-06T06:37:24.547768+00:00",
+      "valid": true
+    }
+  ],
+  "receipts": {
+    "draft_ref": "806c82b44685077a",
+    "draft_save_call_ids": [
+      "cb76dd248ecba65d"
+    ],
+    "echo_call_ids": [
+      "88c8b62f739848e8"
+    ],
+    "grade_call_ids": [
+      "31fcb3dadc191732",
+      "b13ae4d0aef5548b"
+    ],
+    "save_call_ids": [
+      "a5921b1a9b6b37b9"
+    ],
+    "state_ref": "3b908ce3f9154108"
+  },
+  "reply": {
+    "approach": "relocation",
+    "explanation": "The priority block has {f:priority.b_24_8} residents in the wildfire zone. The selected housing sites have enough screened capacity for the block, while current citywide wildfire exposure is {l:hazard.wildfire.residents_in_zone}. The route proposal also serves families who remain exposed elsewhere.",
+    "headline": "Rehouse and plan safer routes",
+    "limits": "The grading service must confirm capacity, land suitability and all hazard effects. Most exposed residents remain in place. Route and shelter planning have no modelled effect on hazard exposure, and shelter or evacuation outcomes cannot be counted by this model."
+  },
+  "request": {
+    "constraints": {
+      "keep_historic_core": false,
+      "max_relocated_share": null
+    },
+    "goal": "safety",
+    "issue": "wildfire",
+    "text": "Protect exposed families and give them safer routes to shelter."
+  }
+}

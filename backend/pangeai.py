@@ -129,12 +129,14 @@ class PangeAI:
             aid=aid or (body.get("analysis") or {}).get("id")
         if rid and not re.fullmatch(r"[\w-]+",rid):raise ValueError("Invalid PangeAI receipt ID")
         name=(rid or ("attempt-"+uuid.uuid4().hex))+".json"
-        row=dict(time=utc(),started_at=started,tool=tool,args=args,args_hash=fingerprint(args),mode=self.mode,
-                 call_id=rid,analysis_id=aid,key_numbers={},files=list(files),rerun=rerun,pending=bool(body.get("pending")),
-                 response=name,duration_s=round(duration,3))
         self.responses.mkdir(parents=True,exist_ok=True)
         with self.log.open("a") as log:
             fcntl.flock(log,fcntl.LOCK_EX)
+            if rerun and rid and (self.responses/name).exists():
+                name=f"{rid}-rerun-{uuid.uuid4().hex}.json"
+            row=dict(time=utc(),started_at=started,tool=tool,args=args,args_hash=fingerprint(args),mode=self.mode,
+                     call_id=rid,analysis_id=aid,key_numbers={},files=list(files),rerun=rerun,pending=bool(body.get("pending")),
+                     response=name,duration_s=round(duration,3))
             atomic(self.responses/name,redact(body))
             print(json.dumps(row,ensure_ascii=False),file=log,flush=True)
 

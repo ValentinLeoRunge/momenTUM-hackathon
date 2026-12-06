@@ -1,0 +1,18 @@
+- goal: safety
+  issue: $largest
+  text: Move the most exposed homes to safe ground nearby, and protect what cannot move.
+- goal: safety
+  issue: $second
+  text: Protect exposed families and give them safer routes to shelter.
+- goal: safety
+  issue: null
+  text: The cerros with a single road out are death traps in a fire. Fix that.
+- goal: quality
+  issue: green
+  text: Turn the cleared slopes into parks that also slow fire and runoff.
+- goal: quality
+  issue: solar
+  text: Put solar where it works best without taking safe housing land.
+- goal: quality
+  issue: solar
+  text: Site solar on a screened energy candidate with a clear setback from the municipal boundary. Keep the array on land with above-average solar yield and outside the residential sites.

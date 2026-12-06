@@ -57,3 +57,15 @@ The hazard cards derive the original resident share from the official exposed po
 Map markers sit above the terrain and group on screen when zoomed out. Change cards and popups read the same round reasoning and evidence. Live jobs use polling for stage times and relay status. The chat independently checks the saved round feedback for a late analyst reply.
 
 The browser tests replay two synthetic accepted rounds, a rejected job, the relay, and a late analyst reply. The QA images use those fixtures and the baseline terrain and hazard overlays. Clearances and new slabs switch as soon as the accepted variant loads. Build animation and historical round scrubbing remain optional follow-ups.
+
+## C7 live demo
+
+The demo records exact request positions and resumes its own draft so a local chat session can keep its working city. A failed request advances the queue and keeps its rejection in the run report. The fixture command stores its synthetic receipts and city under the ignored work directory.
+
+The first and second hazard choices come from the official ranking. The first selection is regional earthquake shaking. Liquefaction supplies the local comparison and the official count is zero, so the selected quake request failed its improvement lock. The wildfire round met the counting-hazard comparison. It reduced modeled wildfire and landslide exposure and shifted some residents into the noncounting river-flood zone. The housing site retains the recorded regional shaking risk. See the demo report for the exact changes and lock details.
+
+The recorded solar attempt included polygons the toolkit scored outside the official boundary. The recovery request reused the accepted state and screened energy candidates with a 35 m interior setback. The final site passed the official boundary check and its measured mean exceeded the official city mean. The energy ledger records site area and toolkit yield in their measured units.
+
+PangeAI refused analyst follow-ups because the earlier chat was waiting on an answer. The accepted rounds use toolkit feedback and planner reasoning. The receipt audit reproduced ten values from ten different receipts at data version `2026-12-02b`. A full final-state readback also matched all housing residents and feature IDs.
+
+The saved `demo` is the default in static replay. The repository published workflow artifacts in earlier runs, and the GitHub Pages endpoint and settings API both returned HTTP 404 with the available collaborator credential during C7 verification.

@@ -17,14 +17,15 @@ def valid_slug(slug):
     return slug
 
 class Store:
-    def __init__(self,root=UTOPIAS,work=None,responses=RESPONSES,call_log=None):
+    def __init__(self,root=UTOPIAS,work=None,responses=RESPONSES,call_log=None,draft=None):
         self.root=Path(root)
         self.work=Path(work or ROOT/"log/utopia-work")
         self.responses=Path(responses)
         self.call_log=Path(call_log) if call_log else self.responses.parent/"calls.jsonl"
         self.root.mkdir(parents=True,exist_ok=True)
         self.work.mkdir(parents=True,exist_ok=True)
-        self.draft=self.root/"_draft"
+        self.draft=Path(draft) if draft else self.root/"_draft"
+        self.draft.parent.mkdir(parents=True,exist_ok=True)
     @contextlib.contextmanager
     def lease(self):
         with (self.work/"write.lock").open("a") as f:
@@ -147,29 +148,35 @@ class Store:
         head=state["head"]
         if not head or meta["slug"]!=slug or meta["rounds"]!=head or meta["head_state_ref"]!=state["rounds"][head-1]["state_ref"]:
             raise ValueError(f"{slug}: metadata differs from the accepted head")
-    def save(self,name,slug=None,*,model="",version=""):
+    def save(self,name,slug=None,*,model="",version="",replace_existing=False):
         if not name.strip() or len(name)>100:raise ValueError("Choose a name of up to 100 characters")
         if not self.state()["head"]:raise ValueError("Accept a round before saving")
         normalized=unicodedata.normalize("NFKD",name).encode("ascii","ignore").decode().lower()
         base=valid_slug(slug if slug is not None else re.sub(r"[^a-z0-9]+","-",normalized)[:75].strip("-") or "utopia")
         candidate=base;i=2
-        while (self.root/candidate).exists():
+        target=self.root/candidate
+        old_meta=load(target/"meta.json") if replace_existing and slug and target.exists() else None
+        while (self.root/candidate).exists() and old_meta is None:
             if slug:raise ValueError("Utopia slug already exists")
             suffix=f"-{i}"
             candidate=base[:80-len(suffix)].rstrip("-_")+suffix
             i+=1
-        with self.staging() as folder:
+        target=self.root/candidate
+        with self.staging() as folder,self.staging() as rollback:
+            if old_meta:shutil.copytree(target,rollback,dirs_exist_ok=True)
             shutil.copytree(self.draft,folder,dirs_exist_ok=True)
             state=self.state();head=state["head"]
-            meta=dict(name=name,slug=candidate,created_utc=datetime.now(timezone.utc).isoformat(),rounds=head,
+            created=old_meta["created_utc"] if old_meta else datetime.now(timezone.utc).isoformat()
+            meta=dict(name=name,slug=candidate,created_utc=created,rounds=head,
                       head_state_ref=state["rounds"][head-1]["state_ref"],data_version=version,planner_model=model)
             write(folder/"meta.json",meta)
             self.validate_saved(folder,candidate)
-            self.replace(folder,self.root/candidate)
-        try:write(self.root/"index.json",self.index())
-        except OSError:
-            shutil.rmtree(self.root/candidate)
-            raise
+            self.replace(folder,target)
+            try:write(self.root/"index.json",self.index())
+            except OSError:
+                if old_meta:self.replace(rollback,target)
+                else:shutil.rmtree(target)
+                raise
         return meta
     def load_named(self,slug):
         folder=self.root/valid_slug(slug)

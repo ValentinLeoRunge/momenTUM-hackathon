@@ -1,12 +1,18 @@
 import {expect,type Page} from '@playwright/test'
 import {resolve} from 'node:path'
 export const qa=(name:string)=>resolve('../docs/qa',name+'.png')
-export async function load(page:Page){
+export async function load(page:Page,world:'original'|'default'='original'){
   const errors:string[]=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await page.goto('./')
   await page.waitForFunction(()=>!!(window as any).__twin?.ready,undefined,{timeout:90000})
+  if(world==='original'){
+    await page.evaluate(()=>{
+      const twin=(window as any).__twin
+      if(twin.world!=='original')twin.setWorld('original')
+    })
+  }
   return errors
 }
 export async function numbersMatch(page:Page){

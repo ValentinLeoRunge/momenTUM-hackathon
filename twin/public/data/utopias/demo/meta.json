@@ -1,0 +1,9 @@
+{
+  "created_utc": "2026-12-06T06:39:49.107592+00:00",
+  "data_version": "2026-12-02b",
+  "head_state_ref": "368a6db92de5190c",
+  "name": "Valparaíso 2100 — demo",
+  "planner_model": "gpt-6.1-terra",
+  "rounds": 4,
+  "slug": "demo"
+}

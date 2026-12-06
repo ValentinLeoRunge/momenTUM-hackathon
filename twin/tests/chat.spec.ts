@@ -4,7 +4,7 @@ import {buildingData,capture,checkSources,expectedBuildings,expectedStages,openC
 
 test('accepts free text, compares sourced values, and saves and restores the exact city',async({page})=>{
   const fixture=await routeCity(page,'live')
-  const errors=await load(page)
+  const errors=await load(page,'default')
   await expect(page.locator('#chat-mode')).toHaveText('Live')
   await openChat(page)
   const send=page.locator('#send')
@@ -95,7 +95,7 @@ test('accepts free text, compares sourced values, and saves and restores the exa
 
 test('replays the demo and other saved utopias with the same map and thread',async({page})=>{
   await routeCity(page,'replay')
-  const errors=await load(page)
+  const errors=await load(page,'default')
   await expect(page.locator('#chat-mode')).toHaveText('Replay')
   await expect(page.locator('#city-picker')).toHaveValue('demo')
   expect(await world(page)).toBe('utopia')

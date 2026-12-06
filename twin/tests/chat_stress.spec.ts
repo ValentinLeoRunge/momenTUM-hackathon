@@ -5,7 +5,7 @@ import {buildingData,expectedBuildings,routeCity} from './chat-fixture'
 for(const [width,height] of [[1280,720],[1920,1080]])test('keeps map and switches consistent during rapid city changes at '+width,async({page})=>{
   await page.setViewportSize({width,height})
   await routeCity(page,'replay')
-  const errors=await load(page)
+  const errors=await load(page,'default')
   await page.evaluate(async()=>{
     const t=(window as any).__twin
     const ids=Array.from(document.querySelectorAll<HTMLElement>('.toggle'),e=>e.dataset.hazard!)

@@ -31,7 +31,7 @@ async def propose(context, round_no, attempt, *, mode=None, fixture=None, audit=
             if not fixture:
                 fixture="valid_quality" if context["request"]["goal"]=="quality" else "valid_safety" if context["request"]["issue"] else "valid_novel"
             log.update(provider="fixture",model="mock")
-            plan=load(FIXTURES/"proposals"/(fixture+".json"))
+            plan=fixture if isinstance(fixture,dict) else load(FIXTURES/"proposals"/(fixture+".json"))
         else:
             data=json.dumps(context,ensure_ascii=False,separators=(",",":"))
             async with httpx.AsyncClient(timeout=120) as client:

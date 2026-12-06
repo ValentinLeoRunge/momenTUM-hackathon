@@ -1,0 +1,751 @@
+{
+  "accepted_risks": [],
+  "attempts": [
+    {
+      "locks": [
+        {
+          "call_ids": [],
+          "detail": "Resolved polygons are valid and their land uses are compatible",
+          "lock": "geometry",
+          "status": "pass"
+        },
+        {
+          "call_ids": [],
+          "detail": "All measured sites passed the toolkit boundary check",
+          "lock": "inside",
+          "status": "pass"
+        },
+        {
+          "call_ids": [
+            "31fcb3dadc191732",
+            "636d7db8eb25ea4e"
+          ],
+          "detail": "Across accepted rounds and this proposal, 5357.38 placed and 5357.38 moved",
+          "lock": "everyone_stays",
+          "status": "pass"
+        },
+        {
+          "call_ids": [],
+          "detail": "No housing exceeds the counting-hazard threshold",
+          "lock": "safe_housing",
+          "status": "pass"
+        },
+        {
+          "call_ids": [
+            "31fcb3dadc191732",
+            "636d7db8eb25ea4e"
+          ],
+          "detail": "Exposure stayed level or fell for every required hazard versus the previous round",
+          "lock": "no_worse",
+          "status": "pass"
+        },
+        {
+          "call_ids": [
+            "31fcb3dadc191732",
+            "636d7db8eb25ea4e"
+          ],
+          "detail": "A selected scored issue requires an improvement",
+          "lock": "goal_met",
+          "status": "fail"
+        }
+      ],
+      "proposal": {
+        "accepted_risks": [],
+        "interventions": [
+          {
+            "addresses": [
+              "solar"
+            ],
+            "answers_findings": [
+              "priority"
+            ],
+            "effect_class": "none",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "energy_b_47_42"
+              ],
+              "source": "candidate",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "solar_screen",
+            "idea_source": "planner",
+            "rationale": "Survey the municipal boundary and residential land around this priority energy candidate. Mark an interior setback and identify a compact array footprint only after confirming that its solar yield exceeds the city mean.",
+            "residents_share": null,
+            "type": "Solar site survey and setback layout"
+          }
+        ],
+        "reply": {
+          "approach": "unscored_only",
+          "explanation": "The priority candidate has a measured solar resource, but the supplied information does not establish its distance from the municipal boundary or its yield relative to the city mean. This is a site investigation, not a committed array.",
+          "headline": "Screen a solar site",
+          "limits": "Measured exposure does not change, and existing hazard exposure remains. Solar generation and a change in the scored solar metric cannot be counted from this design alone."
+        }
+      },
+      "violations": [
+        "goal_met: A selected scored issue requires an improvement"
+      ]
+    },
+    {
+      "proposal": {
+        "accepted_risks": [],
+        "interventions": [
+          {
+            "addresses": [
+              "solar"
+            ],
+            "answers_findings": [
+              "priority"
+            ],
+            "effect_class": "energy_site",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "energy_b_47_42"
+              ],
+              "source": "candidate",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "solar_array",
+            "idea_source": "planner",
+            "rationale": "Site a compact array within the highest-reading priority candidate, at least fifty metres inside the municipal boundary and outside residential sites. Confirm the boundary and site suitability before construction.",
+            "residents_share": null,
+            "type": "Setback solar array"
+          }
+        ],
+        "reply": {
+          "approach": "quality",
+          "explanation": "The selected energy candidate has the highest solar resource reading among the priority sites. The array targets improved solar siting potential without moving residents.",
+          "headline": "Set back a solar array",
+          "limits": "The supplied data do not establish the boundary setback or confirm that the reading exceeds the city mean; verify both before permitting. The site has mapped landslide exposure. Solar resource potential is not electricity produced."
+        }
+      },
+      "violations": []
+    }
+  ],
+  "author": "Planner (AI-written)",
+  "findings": [
+    {
+      "block_ids": [
+        "b_47_42",
+        "b_59_44",
+        "b_60_44",
+        "b_71_44",
+        "b_72_44"
+      ],
+      "hexes": [],
+      "id": "priority",
+      "issue": "solar",
+      "kind": "siting",
+      "metrics": {
+        "b_47_42": {
+          "call_id": "cae8cecb0f12c456",
+          "source_path": "payload.sites.3.values.solar_pvout.mean",
+          "unit": "kWh/kWp/day",
+          "value": 4.694889997464297
+        },
+        "b_59_44": {
+          "call_id": "2d645791fbb02b9e",
+          "source_path": "payload.sites.2.values.solar_pvout.mean",
+          "unit": "kWh/kWp/day",
+          "value": 4.693547327332999
+        },
+        "b_60_44": {
+          "call_id": "e28ad39a2a33c6f7",
+          "source_path": "payload.sites.2.values.solar_pvout.mean",
+          "unit": "kWh/kWp/day",
+          "value": 4.6890300672397585
+        },
+        "b_71_44": {
+          "call_id": "8f4e64345b170c8c",
+          "source_path": "payload.sites.3.values.solar_pvout.mean",
+          "unit": "kWh/kWp/day",
+          "value": 4.685999870300293
+        },
+        "b_72_44": {
+          "call_id": "8f4e64345b170c8c",
+          "source_path": "payload.sites.4.values.solar_pvout.mean",
+          "unit": "kWh/kWp/day",
+          "value": 4.685999870300293
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Priority sites in the remaining measured area."
+    },
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "safe_land",
+      "issue": "solar",
+      "kind": "safe_land",
+      "metrics": {},
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Screened housing capacity is available."
+    }
+  ],
+  "interventions": [
+    {
+      "addresses": [
+        "solar"
+      ],
+      "answers_findings": [
+        "priority"
+      ],
+      "block_ids": [],
+      "effect_class": "energy_site",
+      "effects": {
+        "ledger_keys": [
+          "delta.energy.r4-solar_array.solar_pvout",
+          "delta.energy.r4-solar_array.area"
+        ],
+        "measurements": {
+          "area": {
+            "call_id": "12e0a119e33a9874",
+            "kind": "pangeai",
+            "round": 4,
+            "source_path": "payload.sites.0.area_m2",
+            "value": 66693.04081073694
+          },
+          "built_surface": {
+            "call_id": "12e0a119e33a9874",
+            "kind": "pangeai",
+            "round": 4,
+            "source_path": "payload.sites.0.values.built_surface.mean",
+            "value": 0
+          },
+          "cover": {
+            "grassland": 0.20153061224489796,
+            "shrubland": 0.08418367346938775,
+            "tree cover": 0.7142857142857143
+          },
+          "greenness": {
+            "call_id": "aee30eaa4d1a6c95",
+            "kind": "pangeai",
+            "round": 4,
+            "source_path": "payload.sites.0.values.greenness.mean",
+            "value": 0.6900095403896813
+          },
+          "hazards": {
+            "flood_coast": {
+              "people": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.flood_coast.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
+                "value": 0
+              }
+            },
+            "flood_river": {
+              "people": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.flood_river.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.flood_river.zone_share",
+                "value": 0
+              }
+            },
+            "hot_days": {
+              "people": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.hot_days.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.hot_days.zone_share",
+                "value": 0
+              }
+            },
+            "landslide": {
+              "people": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.landslide.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.landslide.zone_share",
+                "value": 0.7551020408163265
+              }
+            },
+            "liquefaction": {
+              "people": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.liquefaction.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
+                "value": 0
+              }
+            },
+            "quake_pga": {
+              "people": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.quake_pga.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
+                "value": 1
+              }
+            },
+            "wildfire": {
+              "people": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.wildfire.residents_in_zone",
+                "value": 0
+              },
+              "share": {
+                "call_id": "12e0a119e33a9874",
+                "kind": "pangeai",
+                "round": 4,
+                "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+                "value": 0
+              }
+            }
+          },
+          "outside": false,
+          "population": {
+            "call_id": "12e0a119e33a9874",
+            "kind": "pangeai",
+            "round": 4,
+            "source_path": "payload.sites.0.values.population.mean",
+            "value": 0
+          },
+          "receipts": [
+            "12e0a119e33a9874",
+            "aee30eaa4d1a6c95"
+          ],
+          "solar_pvout": {
+            "call_id": "aee30eaa4d1a6c95",
+            "kind": "pangeai",
+            "round": 4,
+            "source_path": "payload.sites.0.values.solar_pvout.mean",
+            "value": 4.696257858484372
+          }
+        },
+        "residents_placed": null
+      },
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              -71.5460165540757,
+              -33.20050204744758
+            ],
+            [
+              -71.54603899036786,
+              -33.200477671561764
+            ],
+            [
+              -71.5460641488478,
+              -33.20045525258603
+            ],
+            [
+              -71.54609178938796,
+              -33.20043500449858
+            ],
+            [
+              -71.54612164817121,
+              -33.20041712055734
+            ],
+            [
+              -71.546995946808,
+              -33.19994582203868
+            ],
+            [
+              -71.54704019081102,
+              -33.19992536440299
+            ],
+            [
+              -71.54786638884615,
+              -33.19960216554303
+            ],
+            [
+              -71.54786733033185,
+              -33.19960179857119
+            ],
+            [
+              -71.54823222723354,
+              -33.199460083512164
+            ],
+            [
+              -71.54848552527089,
+              -33.19917710546715
+            ],
+            [
+              -71.54859749943755,
+              -33.19894923493183
+            ],
+            [
+              -71.54854382797753,
+              -33.19845512899912
+            ],
+            [
+              -71.54489942396552,
+              -33.19845513010619
+            ],
+            [
+              -71.54489943637238,
+              -33.20144818896292
+            ],
+            [
+              -71.54583124496857,
+              -33.20084145522948
+            ],
+            [
+              -71.54598067661408,
+              -33.20055572286739
+            ],
+            [
+              -71.54599705411752,
+              -33.20052814758732
+            ],
+            [
+              -71.5460165540757,
+              -33.20050204744758
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "geometry_source": {
+        "buffer_m": null,
+        "ids": [
+          "energy_b_47_42"
+        ],
+        "source": "candidate",
+        "wkt": null
+      },
+      "height_m": null,
+      "id": "solar_array",
+      "idea_source": "planner",
+      "intervention_id": "r4-solar_array",
+      "rationale": "Site a compact array within the highest-reading priority candidate, at least fifty metres inside the municipal boundary and outside residential sites. Confirm the boundary and site suitability before construction.",
+      "residents_share": null,
+      "round": 4,
+      "scored": false,
+      "site_metrics": {
+        "built_surface.mean": {
+          "call_id": "12e0a119e33a9874",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.values.built_surface.mean",
+          "value": 0
+        },
+        "flood_coast.zone_share": {
+          "call_id": "12e0a119e33a9874",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.exposure.flood_coast.zone_share",
+          "value": 0
+        },
+        "flood_river.zone_share": {
+          "call_id": "12e0a119e33a9874",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.exposure.flood_river.zone_share",
+          "value": 0
+        },
+        "hot_days.zone_share": {
+          "call_id": "12e0a119e33a9874",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.exposure.hot_days.zone_share",
+          "value": 0
+        },
+        "landslide.zone_share": {
+          "call_id": "12e0a119e33a9874",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.exposure.landslide.zone_share",
+          "value": 0.7551020408163265
+        },
+        "liquefaction.zone_share": {
+          "call_id": "12e0a119e33a9874",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.exposure.liquefaction.zone_share",
+          "value": 0
+        },
+        "population.mean": {
+          "call_id": "12e0a119e33a9874",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.values.population.mean",
+          "value": 0
+        },
+        "quake_pga.zone_share": {
+          "call_id": "12e0a119e33a9874",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.exposure.quake_pga.zone_share",
+          "value": 1
+        },
+        "solar_pvout.mean": {
+          "call_id": "aee30eaa4d1a6c95",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.values.solar_pvout.mean",
+          "value": 4.696257858484372
+        },
+        "wildfire.zone_share": {
+          "call_id": "12e0a119e33a9874",
+          "kind": "pangeai",
+          "round": 4,
+          "source_path": "payload.sites.0.exposure.wildfire.zone_share",
+          "value": 0
+        }
+      },
+      "type": "Setback solar array"
+    }
+  ],
+  "locks": [
+    {
+      "call_ids": [],
+      "detail": "Resolved polygons are valid and their land uses are compatible",
+      "lock": "geometry",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "12e0a119e33a9874",
+        "aee30eaa4d1a6c95"
+      ],
+      "detail": "All measured sites passed the toolkit boundary check",
+      "lock": "inside",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "31fcb3dadc191732",
+        "636d7db8eb25ea4e"
+      ],
+      "detail": "Across accepted rounds and this proposal, 5357.38 placed and 5357.38 moved",
+      "lock": "everyone_stays",
+      "status": "pass"
+    },
+    {
+      "call_ids": [],
+      "detail": "No housing exceeds the counting-hazard threshold",
+      "lock": "safe_housing",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "31fcb3dadc191732",
+        "636d7db8eb25ea4e"
+      ],
+      "detail": "Exposure stayed level or fell for every required hazard versus the previous round",
+      "lock": "no_worse",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "12e0a119e33a9874",
+        "31fcb3dadc191732",
+        "636d7db8eb25ea4e",
+        "aee30eaa4d1a6c95",
+        "d9a4227f4a44c36c"
+      ],
+      "detail": "Highest new solar_pvout mean 4.69626, city mean 4.59452",
+      "lock": "goal_met",
+      "status": "pass"
+    },
+    {
+      "call_ids": [
+        "31fcb3dadc191732",
+        "636d7db8eb25ea4e"
+      ],
+      "detail": "The city retains 264393 residents",
+      "lock": "challenge",
+      "status": "pass"
+    }
+  ],
+  "planner_log": [
+    {
+      "attempt": 1,
+      "duration_s": 15.229,
+      "errors": [],
+      "input_sha256s": {
+        "block_index": "fe113a9cd503f8a28f5b32efd15ff471811042c7ebd43039d6464c9ca0268f86",
+        "candidates": "2391f31590a19f3ce483aa9523eae13cd4945cba1ac240fd538fb58ce07c9f68",
+        "earlier_headlines": "0fb6dcf80985d4948f47939e87784b5992b94e28b7b62a2190e1056043f7179b",
+        "evidence_keys": "12c9d905cbbba96a64caab8b3da5f07f6bf5984b8c7982357b5ea23e8264aecc",
+        "findings": "0cd66764a8774bf80f4041bc6d949fc583e353ef0957d8e2a55b61506acd3646",
+        "issue": "f462aa741ca498a59d855dbc39f1a658965eba2944840d01bb7715e1fd362136",
+        "ledger": "47e9fdc8fbe7dc422e036596425e20fb20ab80ce1ef9be388ae202a4bbc48b86",
+        "request": "b51c4463e2fc84df052b2ef53f5032460292379ee620b8770f14bd087138bd2f",
+        "suggested_capacity_design_input": "722501f95bb2b3e0dc1f85c40cd481d9ae6e557d7d467064db88909675036898"
+      },
+      "model": "gpt-6.1-terra",
+      "prompt_sha1": "e0dce259f7560491f3cde679d6d0b5e5bdad94fc",
+      "provider": "openai",
+      "raw_output": {
+        "accepted_risks": [],
+        "interventions": [
+          {
+            "addresses": [
+              "solar"
+            ],
+            "answers_findings": [
+              "priority"
+            ],
+            "effect_class": "none",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "energy_b_47_42"
+              ],
+              "source": "candidate",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "solar_screen",
+            "idea_source": "planner",
+            "rationale": "Survey the municipal boundary and residential land around this priority energy candidate. Mark an interior setback and identify a compact array footprint only after confirming that its solar yield exceeds the city mean.",
+            "residents_share": null,
+            "type": "Solar site survey and setback layout"
+          }
+        ],
+        "reply": {
+          "approach": "unscored_only",
+          "explanation": "The priority candidate has a measured solar resource, but the supplied information does not establish its distance from the municipal boundary or its yield relative to the city mean. This is a site investigation, not a committed array.",
+          "headline": "Screen a solar site",
+          "limits": "Measured exposure does not change, and existing hazard exposure remains. Solar generation and a change in the scored solar metric cannot be counted from this design alone."
+        }
+      },
+      "round": 4,
+      "time": "2026-12-06T06:41:36.388239+00:00",
+      "valid": true
+    },
+    {
+      "attempt": 2,
+      "duration_s": 13.393,
+      "errors": [],
+      "input_sha256s": {
+        "block_index": "fe113a9cd503f8a28f5b32efd15ff471811042c7ebd43039d6464c9ca0268f86",
+        "candidates": "2391f31590a19f3ce483aa9523eae13cd4945cba1ac240fd538fb58ce07c9f68",
+        "earlier_headlines": "0fb6dcf80985d4948f47939e87784b5992b94e28b7b62a2190e1056043f7179b",
+        "evidence_keys": "12c9d905cbbba96a64caab8b3da5f07f6bf5984b8c7982357b5ea23e8264aecc",
+        "findings": "0cd66764a8774bf80f4041bc6d949fc583e353ef0957d8e2a55b61506acd3646",
+        "issue": "f462aa741ca498a59d855dbc39f1a658965eba2944840d01bb7715e1fd362136",
+        "ledger": "47e9fdc8fbe7dc422e036596425e20fb20ab80ce1ef9be388ae202a4bbc48b86",
+        "repair": "b0e70c903454a01514a91ff8c4cf4c92c7f64b13171e60f64f87948a1599087e",
+        "request": "b51c4463e2fc84df052b2ef53f5032460292379ee620b8770f14bd087138bd2f",
+        "suggested_capacity_design_input": "722501f95bb2b3e0dc1f85c40cd481d9ae6e557d7d467064db88909675036898"
+      },
+      "model": "gpt-6.1-terra",
+      "prompt_sha1": "e0dce259f7560491f3cde679d6d0b5e5bdad94fc",
+      "provider": "openai",
+      "raw_output": {
+        "accepted_risks": [],
+        "interventions": [
+          {
+            "addresses": [
+              "solar"
+            ],
+            "answers_findings": [
+              "priority"
+            ],
+            "effect_class": "energy_site",
+            "geometry": {
+              "buffer_m": null,
+              "ids": [
+                "energy_b_47_42"
+              ],
+              "source": "candidate",
+              "wkt": null
+            },
+            "height_m": null,
+            "id": "solar_array",
+            "idea_source": "planner",
+            "rationale": "Site a compact array within the highest-reading priority candidate, at least fifty metres inside the municipal boundary and outside residential sites. Confirm the boundary and site suitability before construction.",
+            "residents_share": null,
+            "type": "Setback solar array"
+          }
+        ],
+        "reply": {
+          "approach": "quality",
+          "explanation": "The selected energy candidate has the highest solar resource reading among the priority sites. The array targets improved solar siting potential without moving residents.",
+          "headline": "Set back a solar array",
+          "limits": "The supplied data do not establish the boundary setback or confirm that the reading exceeds the city mean; verify both before permitting. The site has mapped landslide exposure. Solar resource potential is not electricity produced."
+        }
+      },
+      "round": 4,
+      "time": "2026-12-06T06:41:51.635786+00:00",
+      "valid": true
+    }
+  ],
+  "receipts": {
+    "draft_ref": "96d22c930019fb95",
+    "draft_save_call_ids": [
+      "b8ef7ef595d0cd5d"
+    ],
+    "echo_call_ids": [
+      "5dab43b7692812d5"
+    ],
+    "grade_call_ids": [
+      "12e0a119e33a9874",
+      "aee30eaa4d1a6c95"
+    ],
+    "save_call_ids": [
+      "e5273c424145dee0"
+    ],
+    "state_ref": "368a6db92de5190c"
+  },
+  "reply": {
+    "approach": "quality",
+    "explanation": "The selected energy candidate has the highest solar resource reading among the priority sites. The array targets improved solar siting potential without moving residents.",
+    "headline": "Set back a solar array",
+    "limits": "The supplied data do not establish the boundary setback or confirm that the reading exceeds the city mean; verify both before permitting. The site has mapped landslide exposure. Solar resource potential is not electricity produced."
+  },
+  "request": {
+    "constraints": {
+      "keep_historic_core": false,
+      "max_relocated_share": null
+    },
+    "goal": "quality",
+    "issue": "solar",
+    "text": "Site solar on a screened energy candidate with a clear setback from the municipal boundary. Keep the array on land with above-average solar yield and outside the residential sites."
+  }
+}

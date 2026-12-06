@@ -11,7 +11,7 @@ from shapely import prepare, union_all
 from shapely.geometry import LineString, box, shape
 
 from .cache import load_cache
-from .geoio import BASE, DATA, LL_TO_M, boundary, feature, metric, read
+from .geoio import BASE, DATA, LL_TO_M, boundary, feature, lonlat, metric, read
 
 
 NEIGHBORS = ((-1, 0), (0, -1), (0, 1), (1, 0))
@@ -188,8 +188,12 @@ def _block_sites(blocks, cache, occupied, city, issue, hazards):
         footprint = _value(m, "built_surface.mean")
         water = _value(m, "land_cover.shares.water") or 0
         if potential is not None and footprint is not None and footprint < 1 and any(cover) and water == 0:
-            candidates["energy"].append(_site("energy", ident, geom, potential, block_id=ident,
-                                              resource=energy, basis="block_mean", evidence=m[energy + ".mean"]))
+            # The toolkit checks the full municipal ref against the final polygon.
+            # Keep the energy layout inside the screened block and away from its edges.
+            interior = metric(geom).buffer(-35)
+            if not interior.is_empty and interior.area >= 100:
+                candidates["energy"].append(_site("energy", ident, lonlat(interior), potential, block_id=ident,
+                                                  resource=energy, basis="block_mean", evidence=m[energy + ".mean"]))
     return [f for kind, sites in candidates.items()
             for f in sorted(sites, key=lambda s: (-s["properties"]["score"], s["id"]))[:LIMITS[kind]]]
 

@@ -16,7 +16,7 @@ test('projected map markers share the resolved cards and link to their chat entr
   page.setDefaultTimeout(10_000)
   await page.setViewportSize({width:1440,height:900})
   await routeCity(page,'replay')
-  const errors=await load(page)
+  const errors=await load(page,'default')
   const cluster=page.locator('.change-cluster').first()
   await expect(cluster).toBeVisible()
   await cluster.click()

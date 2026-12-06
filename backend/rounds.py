@@ -109,7 +109,8 @@ async def measure(client,features,no,audit=None):
                 row=data.setdefault(sid,{"hazards":{},"receipts":[],"outside":False})
                 row["receipts"].append(rid)
                 row["outside"] |= s.get("outside_boundary") is not False
-                row["area"]=value(s.get("area_m2"),"area_m2")
+                if "area" not in row and (area:=value(s.get("area_m2"),"area_m2")):
+                    row["area"]=area
                 for key in ("population","built_surface","greenness","solar_pvout","wind_speed_100m"):
                     v=value((s.get("values",{}).get(key) or {}).get("mean"),f"values.{key}.mean")
                     if v:row[key]=v
@@ -281,7 +282,7 @@ def grade(features, measurements, plan, req, previous, no, *, existing=()):
         honest = (re.search(quantity + r"[^.!?]{0,90}" + unchanged, disclosure)
                   or re.search(unchanged + r"[^.!?]{0,90}" + quantity, disclosure)
                   or re.search(r"no (?:measured |modelled |modeled )?" + quantity + r"\w* (?:will )?(?:moves?|changes?|falls?|improves?)", disclosure))
-        improved = not scored_goal and reply["approach"] == "unscored_only" and honest
+        improved = (not scored_goal or req["issue"] is None) and reply["approach"] == "unscored_only" and honest
         detail = ("The reply explains the unmodelled design's unchanged counts" if improved else
                   "A selected scored issue requires an improvement" if scored_goal and req["issue"] else
                   "The reply must explicitly disclose that measured counts stay unchanged")
@@ -329,7 +330,8 @@ def rebuild(folder,state,features,ledger,issues,numbers):
     write(folder/"diff.json",diff)
     write(folder/"overlays.json",{"source":"../../baseline/overlays/index.json"})
 
-async def run_round(store,client,req,stage,*,planner_mode="live",analyst=False,context_override=None):
+async def run_round(store,client,req,stage,*,planner_mode="live",analyst=False,context_override=None,
+                    planner_fixture=None,site_screen=None):
     validate(req,SCHEMA)
     with store.lease():
         state=store.state();existing=active_features(store);no=state["head"]+1
@@ -357,9 +359,12 @@ async def run_round(store,client,req,stage,*,planner_mode="live",analyst=False,c
             stamp_measurements(features,measures)
             stage("locks")
             return measures,snapshot,locks
+        fixture_options={}
+        if planner_fixture is not None:fixture_options["fixtures"]=planner_fixture
+        if site_screen is not None:fixture_options["screen"]=site_screen
         outcome=await plan_city_round(client,req,state,existing,previous,NUMBERS,
             (cache,blocks,candidates,city,issues),headlines=headlines,analyst=analyst,store=store,stage=stage,
-            planner_mode=planner_mode,grade=verify)
+            planner_mode=planner_mode,grade=verify,**fixture_options)
         reasoning=outcome["reasoning"]
         if outcome["status"]=="failed":
             from uuid import uuid4

@@ -1,0 +1,65 @@
+{
+  "analyst_status": "failed",
+  "based_on_round": 2,
+  "findings": [
+    {
+      "block_ids": [
+        "b_30_4",
+        "b_-1856_-1496",
+        "b_-1860_-1496",
+        "b_-1808_-1486",
+        "b_30_6"
+      ],
+      "hexes": [],
+      "id": "priority",
+      "issue": "green",
+      "kind": "quality_gap",
+      "metrics": {
+        "b_-1808_-1486": {
+          "call_id": "de01b80ae8ae1f78",
+          "source_path": "payload.sites.2.values.greenness.mean",
+          "unit": "NDVI",
+          "value": 0.10805805888415668
+        },
+        "b_-1856_-1496": {
+          "call_id": "98159b6238844566",
+          "source_path": "payload.sites.4.values.greenness.mean",
+          "unit": "NDVI",
+          "value": 0.04827869701088239
+        },
+        "b_-1860_-1496": {
+          "call_id": "affa4361ce5fa3fa",
+          "source_path": "payload.sites.4.values.greenness.mean",
+          "unit": "NDVI",
+          "value": 0.07507085801660257
+        },
+        "b_30_4": {
+          "call_id": "2aaee1e464d858b6",
+          "source_path": "payload.sites.0.values.greenness.mean",
+          "unit": "NDVI",
+          "value": 0.04791403466238704
+        },
+        "b_30_6": {
+          "call_id": "2aaee1e464d858b6",
+          "source_path": "payload.sites.1.values.greenness.mean",
+          "unit": "NDVI",
+          "value": 0.11541368013149475
+        }
+      },
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Priority sites in the remaining measured area."
+    },
+    {
+      "block_ids": [],
+      "hexes": [],
+      "id": "safe_land",
+      "issue": "green",
+      "kind": "safe_land",
+      "metrics": {},
+      "place_names": [],
+      "source": "toolkit",
+      "text": "Screened housing capacity is available."
+    }
+  ]
+}
