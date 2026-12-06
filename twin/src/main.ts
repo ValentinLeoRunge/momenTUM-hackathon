@@ -34,11 +34,14 @@ async function start(){
   map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right')
   const loaded=new Promise<void>(resolve=>map.once('load',()=>resolve()))
   const buildings=await readBuildings(base+'buildings.geojson.gz')
-  // The overview frames the dense city: the middle 90% of buildings, not the rural extent or the wide plane.
+  // The overview frames the city with some land around it: the box of the middle 90% of buildings,
+  // widened 1.75x about its centre (between the dense core and the rural mainland extent).
   const firsts=buildings.features.flatMap(f=>{const g=f.geometry;return g.type==='Polygon'?[g.coordinates[0][0]]:g.type==='MultiPolygon'?[g.coordinates[0][0][0]]:[]})
   const xs=firsts.map(c=>c[0]).sort((a,b)=>a-b),ys=firsts.map(c=>c[1]).sort((a,b)=>a-b)
   const q=(v:number[],p:number)=>v[Math.min(v.length-1,Math.floor(v.length*p))]
-  const tile=(firsts.length?[[q(xs,.05),q(ys,.05)],[q(xs,.95),q(ys,.95)]]:bounds) as LngLatBoundsLike
+  const widen=(lo:number,hi:number)=>[(lo+hi)/2-(hi-lo)*.875,(lo+hi)/2+(hi-lo)*.875]
+  const [x0,x1]=widen(q(xs,.05),q(xs,.95)),[y0,y1]=widen(q(ys,.05),q(ys,.95))
+  const tile=(firsts.length?[[x0,y0],[x1,y1]]:bounds) as LngLatBoundsLike
   await loaded
   map.setTerrain({source:'dem',exaggeration:1.3})
   map.addSource('footprints',{type:'geojson',data:buildings,maxzoom:16,buffer:16,tolerance:.2})
