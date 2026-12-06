@@ -16,7 +16,7 @@ Validation completed:
 - Saved-state validation and receipt/manifest audit passed.
 - All scored ledger values match the previous Round 6; working draft matches the named saved city.
 
-Rendered views: [Western](microcommunity-western.png), [Central](microcommunity-central.png), [Northeastern](microcommunity-northeastern-terraces.png), [Southern](microcommunity-southern-terraces.png).
+Rendered views: [Western](screenshots/microcommunity-western.png), [Central](screenshots/microcommunity-central.png), [Northeastern](screenshots/microcommunity-northeastern-terraces.png), [Southern](screenshots/microcommunity-southern-terraces.png).
 
 The new programs are design choices. Demand, route grades/times, crowding, engineering, backup duration and the capacity needed for future growth remain unvalidated. New service-yard loads do not imply additional protected-refuge capacity.
 

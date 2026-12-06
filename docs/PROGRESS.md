@@ -6,7 +6,7 @@
 | 2. Boundary and lock | DONE with preview exception | [Decision](decisions.md). Official receipt `636d7db8eb25ea4e` passes both locks |
 | 3. Raw data | DONE | [Manifest](../data/raw/manifest.json). The population and seven exposure totals reconcile against mainland check_city |
 | 4. Web assets | DONE with size exception | Deterministic regeneration, heights, terrain decoding, colours and overlay coverage pass |
-| 5. Terrain, buildings and deployment | Local implementation verified, Pages blocked | [Overview](qa/overview.png). GitHub builds and uploads the artifact |
+| 5. Terrain, buildings and deployment | Local implementation verified, Pages blocked | [Overview](qa/screenshots/overview.png). GitHub builds and uploads the artifact |
 | 6. Hazard switches | DONE | Six controls, building selection, receipts, all-on/off and two viewport stress tests pass |
 | 7. Re-runs and live verification | Re-runs verified, public URL pending | [Five exact repeats and the official lock repeat](qa/rerun.md) |
 
@@ -39,13 +39,13 @@ Live planner setup requires the chosen provider’s key in the local ignored `.e
 
 C1 — DONE — All seven contracts and the two-round fixture are committed. Receipt checks, 20 Python tests, the baseline diff check, the production build and four Chromium specs passed. Live execution awaits the local planner key under section 0.1(b) of the plan.
 
-C3 — DONE — Both page series cover all 199 blocks. The largest absolute difference from official counting-hazard exposure is 0.0022%. Fifteen suggested housing sites provide design capacity for 9,456 additional residents. The optional analyst brief awaits area approval. Receipt, Python, baseline, production build and all four Chromium checks passed. [Consistency](qa/feedback_consistency.md) · [Hotspots](qa/feedback_hotspots.png) · [Site rules](qa/site_rules.md).
+C3 — DONE — Both page series cover all 199 blocks. The largest absolute difference from official counting-hazard exposure is 0.0022%. Fifteen suggested housing sites provide design capacity for 9,456 additional residents. The optional analyst brief awaits area approval. Receipt, Python, baseline, production build and all four Chromium checks passed. [Consistency](qa/feedback_consistency.md) · [Hotspots](qa/screenshots/feedback_hotspots.png) · [Site rules](qa/site_rules.md).
 
 C4 — DONE — Round feedback, analyst timeouts and late results, proposal repairs, geometry resolution and allocation passed fixture checks. The real wildfire request produced two locally valid design measures in 8.177 seconds. The planner log retains the initial unsupported-temperature error and successful retry. The final regression passed 51 Python and four Chromium tests, including the production build and baseline integrity check. [Planner evidence](../log/planner.jsonl).
 
-C5 — DONE — Fixture rounds verified all seven locks, the PangeAI append chain and final readback, the ledger audit, Undo, and saved-city round trips. Deterministic variant assets and the original baseline passed their checks. The regression gate passed 68 Python tests, the production build and four Chromium tests. [Inspected preview](qa/utopia_preview.png) · [C5 decisions and limits](decisions.md#c5-grading-and-storage).
+C5 — DONE — Fixture rounds verified all seven locks, the PangeAI append chain and final readback, the ledger audit, Undo, and saved-city round trips. Deterministic variant assets and the original baseline passed their checks. The regression gate passed 68 Python tests, the production build and four Chromium tests. [Inspected preview](qa/screenshots/utopia_preview.png) · [C5 decisions and limits](decisions.md#c5-grading-and-storage).
 
-C6 — DONE — Live chat and saved replay share the same change cards, 3D markers and receipt disclosures. The regression gate passed 68 Python tests, the production build and nine Chromium tests. Live chat used recorded fixtures, including a late analyst answer and a rejected round. Both desktop stress scenarios passed. [Chat](qa/chat_thread.png) · [Markers](qa/utopia_markers.png) · [Popup](qa/marker_popup.png) · [All hazards](qa/utopia_all_hazards.png).
+C6 — DONE — Live chat and saved replay share the same change cards, 3D markers and receipt disclosures. The regression gate passed 68 Python tests, the production build and nine Chromium tests. Live chat used recorded fixtures, including a late analyst answer and a rejected round. Both desktop stress scenarios passed. [Chat](qa/screenshots/chat_thread.png) · [Markers](qa/screenshots/utopia_markers.png) · [Popup](qa/screenshots/marker_popup.png) · [All hazards](qa/screenshots/utopia_all_hazards.png).
 
 ## C7 live demo and deployment
 
@@ -53,10 +53,10 @@ Four of six live requests passed all seven locks. The quake request and the firs
 
 | Round | Change | PangeAI state ref | Save receipt | Grading receipts | Locks |
 |---|---|---|---|---|---|
-| 1 | Wildfire relocation | `3b908ce3f9154108` | `a5921b1a9b6b37b9` | `31fcb3dadc191732`, `b13ae4d0aef5548b` | [7 passed](../twin/public/data/utopias/demo/rounds/1/reasoning.json) |
-| 2 | Hillside escape routes | `77671e9e8f8163e4` | `2b7c0a5cc850f62d` | Design only | [7 passed](../twin/public/data/utopias/demo/rounds/2/reasoning.json) |
-| 3 | Green conversion | `95e57151dee0ec30` | `c50a44f79054a29a` | `52fa93b53b0f386f`, `80f4cfc7ab6e7cf7` | [7 passed](../twin/public/data/utopias/demo/rounds/3/reasoning.json) |
-| 4 | Solar siting | `368a6db92de5190c` | `e5273c424145dee0` | `12e0a119e33a9874`, `aee30eaa4d1a6c95` | [7 passed](../twin/public/data/utopias/demo/rounds/4/reasoning.json) |
+| 1 | Wildfire relocation | `3b908ce3f9154108` | `a5921b1a9b6b37b9` | `31fcb3dadc191732`, `b13ae4d0aef5548b` | [7 passed](https://github.com/ValentinLeoRunge/momenTUM-hackathon/blob/44840b4f6ff7c1a0ee8b084656014a1d461cdf7f/twin/public/data/utopias/demo/rounds/1/reasoning.json) |
+| 2 | Hillside escape routes | `77671e9e8f8163e4` | `2b7c0a5cc850f62d` | Design only | [7 passed](https://github.com/ValentinLeoRunge/momenTUM-hackathon/blob/44840b4f6ff7c1a0ee8b084656014a1d461cdf7f/twin/public/data/utopias/demo/rounds/2/reasoning.json) |
+| 3 | Green conversion | `95e57151dee0ec30` | `c50a44f79054a29a` | `52fa93b53b0f386f`, `80f4cfc7ab6e7cf7` | [7 passed](https://github.com/ValentinLeoRunge/momenTUM-hackathon/blob/44840b4f6ff7c1a0ee8b084656014a1d461cdf7f/twin/public/data/utopias/demo/rounds/3/reasoning.json) |
+| 4 | Solar siting | `368a6db92de5190c` | `e5273c424145dee0` | `12e0a119e33a9874`, `aee30eaa4d1a6c95` | [7 passed](https://github.com/ValentinLeoRunge/momenTUM-hackathon/blob/44840b4f6ff7c1a0ee8b084656014a1d461cdf7f/twin/public/data/utopias/demo/rounds/4/reasoning.json) |
 
 | Metric | Original | Demo |
 |---|---:|---:|

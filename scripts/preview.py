@@ -16,4 +16,4 @@ for i,k in enumerate(['satellite',*idx]):
     y=i//2*(sat.height+26)
     canvas.paste(panel,(x,y))
     draw.text((x+8,y+sat.height+4),k,fill=idx.get(k,{}).get('color','white'))
-canvas.save('docs/qa/overlays_preview.png')
+canvas.save('docs/qa/screenshots/overlays_preview.png')
