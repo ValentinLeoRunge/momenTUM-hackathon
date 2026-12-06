@@ -43,7 +43,7 @@ export function controls(map:CityMap,layers:Hazard[],index:Record<string,Overlay
         section.append(row(currentLedger?'Original share of residents':'Share of residents',share))
       }
       if(currentLedger){
-        for(const [key,label] of [[residentKey,'Utopia residents in zone'],[prefix+'share','Utopia share of residents']]){
+        for(const [key,label] of [[residentKey,'Utopia residents in zone'],[prefix+'share','Utopia share of residents'],[prefix+'built_m2_in_zone','Utopia built-up area in zone (m²)']]){
           if(currentLedger[key])section.append(row(label,ledgerValue(key,currentLedger[key],currentLedger)))
         }
         if(currentLedger[residentKey]&&Number.isFinite(original)){
