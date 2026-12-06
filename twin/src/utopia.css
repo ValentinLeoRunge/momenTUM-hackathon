@@ -88,12 +88,12 @@
 @media(max-width:600px){
   .city-tools{gap:4px}.mode{padding:3px 7px;font-size:10px}.segmented button{font-size:11px;padding:4px 7px}
   button.primary{height:30px;padding:0 10px;font-size:11px}button.primary svg{display:none}
-  #city-picker{max-width:84px;font-size:11px;height:30px}
+  #city-picker,#round-view{max-width:84px;font-size:11px;height:30px}
   #chat-panel{top:8px;right:8px;bottom:8px;left:8px;width:auto;border-radius:0}
 }
 @media(max-width:440px){
   .atlas{display:none}header{gap:6px;padding:0 8px}.brand .name{font-size:16px}
-  #city-picker{max-width:96px;padding-right:22px;background-position:right 6px center}
+  #city-picker,#round-view{max-width:96px;padding-right:22px;background-position:right 6px center}
   /* Icon-only chat button: the label wrapped onto two lines and pushed the header past the screen. */
   button.primary{width:34px;padding:0;justify-content:center}button.primary svg{display:block}button.primary .label{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 }

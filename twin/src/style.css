@@ -35,7 +35,7 @@ header{height:var(--header);display:flex;align-items:center;gap:16px;padding:0 2
 .segmented button{border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:550;padding:6px 12px;border-radius:0;white-space:nowrap}
 .segmented button:hover:not(:disabled){color:var(--text)}
 .segmented button[aria-pressed=true]{background:var(--panel);color:var(--text);box-shadow:0 1px 3px rgba(16,32,38,.12)}
-#city-picker{max-width:200px;height:36px;padding:0 30px 0 12px;border:1px solid var(--line-strong);border-radius:0;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2366747a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--text);font-size:13px;appearance:none}
+#city-picker,#round-view{max-width:200px;height:36px;padding:0 30px 0 12px;border:1px solid var(--line-strong);border-radius:0;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2366747a' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;color:var(--text);font-size:13px;appearance:none}
 button.primary{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border:0;border-radius:0;background:var(--text);color:#fff;font-size:13px;font-weight:600;box-shadow:0 4px 12px rgba(18,26,29,.18)}
 button.primary:hover{background:#25333a}
 body.chat-open button.primary{background:var(--accent)}

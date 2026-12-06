@@ -17,11 +17,57 @@ const metricLabel=(key:string)=>plain(key.replace(/^delta\./,'')).split('.').joi
 const reason=(e:unknown):string=>e instanceof Error?e.message:typeof e==='string'?e:Array.isArray(e)?e.map(reason).join(' · '):e&&typeof e==='object'?Object.values(e).map(reason).join(' · '):String(e??'')
 function hidden(id:string,yes:boolean){$(id).hidden=yes}
 function selected(id:string,yes:boolean){$(id).setAttribute('aria-pressed',String(yes))}
+type Geo=GeoJSON.Geometry|null
+function middle(g:Geo):[number,number]|null{
+  let w=Infinity,s=Infinity,e=-Infinity,n=-Infinity
+  const walk=(c:unknown):void=>{
+    if(Array.isArray(c)&&typeof c[0]==='number'){const [x,y]=c as number[];w=Math.min(w,x);e=Math.max(e,x);s=Math.min(s,y);n=Math.max(n,y)}
+    else if(Array.isArray(c))c.forEach(walk)
+  }
+  if(g&&'coordinates' in g)walk(g.coordinates)
+  return Number.isFinite(w)?[(w+e)/2,(s+n)/2]:null
+}
+function covers(g:Geo,[x,y]:[number,number]){
+  // Even-odd over every ring, so holes stay outside.
+  const polygons=g?.type==='Polygon'?[g.coordinates]:g?.type==='MultiPolygon'?g.coordinates:[]
+  let inside=false
+  for(const ring of polygons.flat())for(let i=0,j=ring.length-1;i<ring.length;j=i++){
+    const [xi,yi]=ring[i],[xj,yj]=ring[j]
+    if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)inside=!inside
+  }
+  return inside
+}
+const roundViews=new WeakMap<City,Map<number,City>>()
+// The saved city as it stood after round n, rebuilt from per-round tags and that round's own ledger.
+// Removal ghosts carry no round, so a home cleared by a later round's relocation area is shown standing again.
+function throughRound(c:City,n:number):City{
+  if(n>=c.state.head)return c
+  let cache=roundViews.get(c);if(!cache)roundViews.set(c,cache=new Map())
+  const hit=cache.get(n);if(hit)return hit
+  const kept=(f:GeoJSON.Feature)=>Number(f.properties?.round)<=n
+  const later=c.interventions.features.filter(f=>f.properties?.effect_class==='relocate_out'&&!kept(f))
+  const standing:Shapes['features']=[],ghosts:Shapes['features']=[]
+  for(const f of c.removed.features){
+    const point=middle(f.geometry)
+    if(point&&later.some(z=>covers(z.geometry,point)))standing.push({...f,properties:{...f.properties,src:'baseline'}})
+    else ghosts.push(f)
+  }
+  const view:City={...c,state:{head:n,rounds:c.state.rounds.slice(0,n)},ledger:n?c.state.rounds[n-1].ledger:{},
+    interventions:{...c.interventions,features:c.interventions.features.filter(kept)},
+    markers:{...c.markers,features:c.markers.features.filter(kept)},
+    buildings:{...c.buildings,features:[...c.buildings.features.filter(f=>f.properties?.src!=='design_input'||kept(f)),...standing]},
+    removed:{...c.removed,features:ghosts},history:c.history.slice(0,n)}
+  cache.set(n,view)
+  return view
+}
 
 export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,setLedger:(l:Ledger|null)=>void){
   let city:City|null=null,world:World='original',goal:Goal|null='safety',issue:string|null=null,issues:Issue[]=[]
   let busy=false,browsing=false,pending:AbortController|null=null,activeSlug='',live=false
   let saved:Saved[]=[]
+  let through:number|null=null
+  const rounds=$<HTMLSelectElement>('round-view')
+  const shown=()=>city&&through!==null?throughRound(city,through):city
   const history=$('chat-history'),panel=$('chat-panel'),picker=$<HTMLSelectElement>('city-picker'),message=$<HTMLTextAreaElement>('message')
   const replayCache=new Map<string,City>()
   const hint=el('p',undefined,'send-hint');$('composer').append(hint)
@@ -165,9 +211,10 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     history.replaceChildren()
     if(panel.hidden)return
     history.append(el('p','Plans are AI-written and checked against PangeAI data. Tap ⓘ for sources.','chat-intro'))
-    if(!city?.history.length){history.append(el('p',live?'Pick Safety or Quality of living, say what to fix, and press Enter.':'No saved redesign is available yet.','thread-empty'));return}
-    const numbers={...baseline,...city.numbers}
-    for(const h of city.history){
+    const view=shown()
+    if(!view?.history.length){history.append(el('p',live?'Pick Safety or Quality of living, say what to fix, and press Enter.':through===0?'Saved replay · the original city, before the first prompt.':'No saved redesign is available yet.','thread-empty'));return}
+    const numbers={...baseline,...view.numbers}
+    for(const h of view.history){
       const rec=h.round,req=rec.request
       const round=el('section',undefined,'chat-round');round.dataset.round=String(rec.round)
       round.append(el('small','You · Round '+rec.round+' · '+(req.goal==='safety'?'Safety':'Quality of living')),el('blockquote',req.text||plain(req.issue||'City request'),'chat-request'))
@@ -218,7 +265,8 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
   }
   function buttons(){
     const lock=busy||browsing
-    $('utopia').toggleAttribute('disabled',!city?.state.head)
+    $('utopia').toggleAttribute('disabled',!shown()?.state.head)
+    rounds.disabled=lock
     const send=$<HTMLButtonElement>('send')
     const missing=!live?'The local backend is not reachable. Start it with “make backend”, then press Reconnect.':
       busy?'A round is running…':browsing?'Loading city…':!goal?'Choose Safety or Quality of living.':
@@ -241,12 +289,14 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
   }
   function setWorld(w:World){
     if(w!=='utopia'&&w!=='original')throw new Error('Unknown city version')
-    world=w==='utopia'&&city?.state.head?'utopia':'original'
+    const view=shown()
+    world=w==='utopia'&&view?.state.head?'utopia':'original'
     selected('original',world==='original');selected('utopia',world==='utopia')
     $('city-summary').textContent=world==='original'?'Explore today’s city under each worst-case hazard.':'Explore the redesigned city under the same worst-case hazards.'
-    maps.refresh(city,world==='utopia');setLedger(city?.state.head?city.ledger:null)
+    maps.refresh(view,world==='utopia');setLedger(view?.state.head?view.ledger:null)
     qualityView.replaceChildren()
-    if(world==='utopia'&&city){
+    if(world==='utopia'&&view){
+      const city=view
       for(const [k,v] of Object.entries(city.ledger)){
         if(k!=='green_area'&&!k.startsWith('energy.'))continue
         const label=k==='green_area'?'Converted green area':metricLabel(k)
@@ -267,6 +317,21 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
       const option=el('option',s.name);option.value=s.slug;picker.append(option)
     }
     picker.hidden=picker.length===0;picker.value=activeSlug||(live?'_draft':'')
+    // Saved replays can be stepped through round by round; a live draft always shows its latest round.
+    rounds.replaceChildren()
+    const head=city?.state.head??0
+    rounds.hidden=live||head<2
+    if(!rounds.hidden){
+      rounds.append(new Option('Full example utopia',''),new Option('Before the first prompt','0'))
+      for(let n=1;n<head;n++)rounds.append(new Option(n===1?'After the first prompt':'After prompt '+n,String(n)))
+      rounds.value=through===null?'':String(through)
+    }
+  }
+  function showThrough(n:number|null){
+    const head=city?.state.head??0
+    through=n===null||!city||n>=head?null:Math.max(0,Math.floor(n))
+    if(!rounds.hidden)rounds.value=through===null?'':String(through)
+    setWorld(world);showHistory()
   }
   async function catalogue(){
     saved=live?await api<Saved[]>('utopias'):await json<Saved[]>(staticBase+'index.json')
@@ -284,7 +349,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
       const next=cached||await readCity(dataSlug,live,request.signal)
       if(request.signal.aborted)return
       if(!live)replayCache.set(slug,next)
-      city=next;activeSlug=slug;issues=next.issues;populate()
+      city=next;activeSlug=slug;issues=next.issues;through=null;populate()
       setWorld(options.activate!==false?'utopia':'original');chips();showHistory();watchAnalyst()
     }catch(e){if(!request.signal.aborted)throw e}
     finally{if(pending===request){browsing=false;buttons()}}
@@ -337,7 +402,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
   async function refresh(){
     const state=await api<State>('state')
     if(state.head>0){await loadUtopia('_draft');return}
-    pending?.abort();city=null;activeSlug='_draft';populate();setWorld('original');showHistory();watchAnalyst()
+    pending?.abort();city=null;through=null;activeSlug='_draft';populate();setWorld('original');showHistory();watchAnalyst()
     issues=await api<Issue[]>('issues');chips()
   }
   async function action<T>(work:()=>Promise<T>){
@@ -371,6 +436,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
   toggleChat(true)
   $('original').onclick=()=>setWorld('original');$('utopia').onclick=()=>setWorld('utopia')
   picker.onchange=()=>handle(()=>loadUtopia(picker.value))
+  rounds.onchange=()=>showThrough(rounds.value===''?null:Number(rounds.value))
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-goal]'))b.onclick=()=>{goal=b.dataset.goal as Goal;issue=null;chips();buttons()}
   message.oninput=buttons
   message.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$<HTMLFormElement>('composer').requestSubmit()}}
@@ -405,5 +471,5 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     }
   }catch(e){status('City data unavailable · '+reason(e),true)}
   buttons()
-  return {get world(){return world},get utopia(){return city},get plannerLive(){return live},setWorld,loadUtopia,openMarker:maps.select,toggleChat,...(live?{send,undo,saveUtopia}:{})}
+  return {get world(){return world},get utopia(){return city},get plannerLive(){return live},get through(){return through},setWorld,showThrough,loadUtopia,openMarker:maps.select,toggleChat,...(live?{send,undo,saveUtopia}:{})}
 }

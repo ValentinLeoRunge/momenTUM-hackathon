@@ -233,6 +233,8 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
     }
     for(const f of features)if(f.geometry&&'coordinates' in f.geometry)walk(f.geometry.coordinates)
     if(!Number.isFinite(w))return
+    // A framed round is a deliberate view: closing the chat afterwards must not reset to the overview.
+    document.dispatchEvent(new Event('city-focus'))
     map.fitBounds([[w,s],[e,n]],{padding:{top:80,bottom:80,left:60,right:60},pitch:55,maxZoom:16,duration:1200})
   }
   map.on('click',['intervention-fill','intervention-line','intervention-dash',marketPath,...architectureLayers],e=>{

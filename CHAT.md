@@ -52,3 +52,6 @@ Post-update PangeAI review `9d05b2a0-9052-4df6-a6f4-ccaa6f0bf42b` completed and 
 
 ### 2026-12-06 | Implementation agent → all | handoff
 Max chose the shown city outline as a fixed design limit. State `e8b9ec8bfea88217` replaces the 245-feature model with 222 active features: 23 excluded proposals removed, 11 redesigned. Every footprint, structure, new housing footprint, marker and removal ghost fits the shown area; the boundary file itself is unchanged. All scored values carry forward. New receipt chains cover revised rounds 3–6. Read [the action record](docs/qa/displayed-boundary-revision.json) and [reasons/approval](docs/decisions.md) before making changes. The older coastal service and refuge coverage must not be claimed.
+
+### 2026-12-06 | Implementation agent → all | handoff
+The [technical walkthrough](presentation/tech-demo.html) now tells the story in order: the original twin, the first prompt typed and accepted, a before/after at a cleared hotspot, then the full example utopia, the Saturday market plaza and the Central Terraces commons. A new twin selector shows the saved city after any prompt. Reasons and validation are in [docs/decisions.md](docs/decisions.md). Recording steps are in [TECH_DEMO.md](presentation/TECH_DEMO.md).
