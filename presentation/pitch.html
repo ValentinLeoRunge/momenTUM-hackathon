@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetroMind · Valparaíso Pitch</title>
+<style>
+:root{color-scheme:dark;background:#000;color:#f5f5f7;font-family:Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-items:center}
+main{position:relative;width:min(100vw,177.7778dvh);aspect-ratio:16/9;container-type:inline-size;background:#0a0a0c;overflow:hidden}
+section{position:absolute;inset:0;padding:6.67cqw;display:grid;align-content:center}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+.stat{font-size:13cqw;line-height:1;letter-spacing:-.04em;font-weight:800}
+.local .stat{color:#ff9f0a}
+.summary{max-width:82cqw;font-size:2.5cqw;line-height:1.28;margin-top:1.7cqw;color:#c5c5cb}
+.source{position:absolute;bottom:3.4cqw;left:6.67cqw;color:#a1a1a6;font-size:1.05cqw;text-decoration:none}
+.source:is(:hover,:focus-visible){text-decoration:underline}
+.shot{padding:2.5cqw 3.75cqw;grid-template-rows:auto minmax(0,1fr);gap:1cqw}
+.shot h2{font-size:3.35cqw;letter-spacing:-.04em}
+.shot img{width:100%;height:100%;min-height:0;object-fit:contain}
+.demo{padding:0;place-items:center;background:#0a0a0c}
+.demo iframe,.demo video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+#start-demo{font-size:2.3cqw;padding:.7em 1.2em}
+.closing .stat{font-size:9.6cqw}
+nav{position:absolute;z-index:3;right:1.35cqw;bottom:1.2cqw;display:flex;gap:6px;opacity:0}
+nav:is(:hover,:has(:focus-visible)){opacity:1}
+button{color:#fff;background:#161619;border:1px solid #595963;border-radius:6px;padding:.4em .75em;font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #37e1fb;outline-offset:2px}
+#notes{position:absolute;z-index:2;bottom:4cqw;right:1.35cqw;width:min(52cqw,850px);padding:1.4cqw;background:#161619;color:#f5f5f7;border:1px solid #595963;border-radius:6px;font-size:clamp(12px,1.3cqw,24px);line-height:1.45}
+</style>
+</head>
+<body>
+<main>
+  <section aria-label="Worldwide weather disaster losses">
+    <h1 class="stat">$200 billion</h1>
+    <p class="summary">Economic losses from weather-related disasters worldwide in 2025</p>
+    <a class="source" href="https://www.munichre.com/en/company/media-relations/media-information-and-corporate-news/media-information/2026/natural-disaster-figures-2025.html" target="_blank" rel="noopener">Munich Re · 2025 catastrophe figures</a>
+    <aside hidden>Two hundred billion dollars. That’s roughly what weather-related disasters cost the world in 2025. Think of El Niño and how familiar extreme heat and wildfire headlines have become. In Valparaíso, Chile, that risk is part of the city’s history.</aside>
+  </section>
+  <section class="local" aria-label="Valparaíso wildfire reconstruction" hidden>
+    <h2 class="stat">$500 million</h2>
+    <p class="summary">Valparaíso’s reconstruction plan after the 2014 wildfire</p>
+    <a class="source" href="https://www.interior.gob.cl/noticias/2014/09/03/gobierno-anuncia-plan-de-reconstruccion-para-valparaiso/" target="_blank" rel="noopener">Chile’s Ministry of the Interior · 2014 reconstruction plan</a>
+    <aside hidden>In April 2014, a wildfire tore through Valparaíso’s hills. Chile put together a reconstruction plan worth about five hundred million dollars. What would we change if we could see who was exposed before the next fire?</aside>
+  </section>
+  <section id="landslides" class="shot" hidden>
+    <h2>Landslides</h2>
+    <img src="assets/pitch-landslides.jpg" alt="Valparaíso with the landslide overlay. 140,655 people originally vulnerable and 43,518 fewer exposed in Utopia.">
+    <aside hidden>The model estimates that 140,655 people are originally exposed. Under the same landslide scenario, the redesign puts 43,518 fewer people in the mapped hazard zone.</aside>
+  </section>
+  <section id="city" class="shot" hidden>
+    <h2>Valparaíso</h2>
+    <img src="assets/pitch-city.jpg" alt="The Valparaíso 3D city model with its boundary outlined and the hazard layers turned off.">
+    <aside hidden>Here’s the same city with the hazard layers turned off. The white line marks the area we designed within.</aside>
+  </section>
+  <section id="wildfires" class="shot" hidden>
+    <h2>Wildfires</h2>
+    <img src="assets/pitch-wildfires.jpg" alt="Valparaíso with the wildfire overlay. 193,467 people originally vulnerable and 43,771 fewer exposed in Utopia.">
+    <aside hidden>The model estimates that 193,467 people are originally exposed. Under the same wildfire scenario, the redesign puts 43,771 fewer people in the mapped hazard zone.</aside>
+  </section>
+  <section class="demo" aria-label="Technical walkthrough" hidden>
+    <button id="start-demo" type="button">Play 40-second walkthrough</button>
+    <aside hidden>Here’s how MetroMind goes from a design request to a proposal we can inspect and check against hazard data.</aside>
+  </section>
+  <section id="closing" class="closing" hidden>
+    <h2 class="stat">Everyone deserves<br>a utopia.</h2>
+    <aside hidden>Everyone deserves a utopia.</aside>
+  </section>
+  <div id="notes" hidden></div>
+  <nav aria-label="Presentation controls">
+    <button id="prev" type="button" aria-label="Previous slide">‹</button>
+    <button id="next" type="button" aria-label="Next slide">›</button>
+    <button id="toggle-notes" type="button">Notes</button>
+    <button id="fullscreen" type="button">Fullscreen</button>
+  </nav>
+</main>
+<script>
+const slides = [...document.querySelectorAll('main > section')];
+const stage = document.querySelector('main');
+const notes = document.querySelector('#notes');
+const demo = document.querySelector('.demo');
+const startDemo = document.querySelector('#start-demo');
+let current = 0;
+let media;
+
+function show(index) {
+  const next = Math.max(0, Math.min(index, slides.length - 1));
+  if (next === current) return;
+  if (slides[current] === demo && media) {
+    media.remove();
+    media = undefined;
+    startDemo.hidden = false;
+  }
+  slides[current].hidden = true;
+  slides[next].hidden = false;
+  current = next;
+  notes.textContent = slides[current].querySelector('aside').textContent;
+}
+
+function toggleNotes() {
+  notes.textContent = slides[current].querySelector('aside').textContent;
+  notes.hidden = !notes.hidden;
+}
+
+function toggleFullscreen() {
+  return document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen();
+}
+
+function playDemo() {
+  startDemo.hidden = true;
+  const video = document.createElement('video');
+  media = video;
+  video.controls = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  video.addEventListener('error', () => {
+    if (media !== video) return;
+    const frame = document.createElement('iframe');
+    frame.title = 'MetroMind technical walkthrough';
+    frame.style.pointerEvents = 'none';
+    frame.src = 'tech-demo.html?autoplay&record';
+    video.replaceWith(frame);
+    media = frame;
+  }, {once:true});
+  video.src = 'assets/pitch-walkthrough.mp4';
+  demo.append(video);
+}
+
+document.querySelector('#prev').onclick = () => show(current - 1);
+document.querySelector('#next').onclick = () => show(current + 1);
+document.querySelector('#fullscreen').onclick = toggleFullscreen;
+document.querySelector('#toggle-notes').onclick = toggleNotes;
+startDemo.onclick = playDemo;
+
+function openLinkedSlide() {
+  const index = slides.findIndex(slide => slide.id && '#' + slide.id === location.hash);
+  if (index >= 0) show(index);
+}
+
+window.addEventListener('hashchange', openLinkedSlide);
+openLinkedSlide();
+
+window.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  const actions = {
+    ArrowRight: () => show(current + 1),
+    ArrowLeft: () => show(current - 1),
+    PageDown: () => show(current + 1),
+    PageUp: () => show(current - 1),
+    Home: () => show(0),
+    End: () => show(slides.length - 1),
+    ' ': () => show(current + 1),
+    n: toggleNotes,
+    f: toggleFullscreen
+  };
+  if (event.key === ' ' && event.target.closest('button, video')) return;
+  if (Object.hasOwn(actions, event.key)) {
+    event.preventDefault();
+    actions[event.key]();
+  }
+});
+</script>
+</body>
+</html>
