@@ -17,12 +17,18 @@ h1,h2,p{margin:0}
 .summary{max-width:82cqw;font-size:2.5cqw;line-height:1.28;margin-top:1.7cqw;color:#c5c5cb}
 .source{position:absolute;bottom:3.4cqw;left:6.67cqw;color:#a1a1a6;font-size:1.05cqw;text-decoration:none}
 .source:is(:hover,:focus-visible){text-decoration:underline}
-.impact h2{font-size:4.4cqw;line-height:1.1;letter-spacing:-.04em}
-.impact dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3cqw;margin:4.2cqw 0 0}
-.impact dl div{display:grid;gap:.6cqw}
-.impact .injuries{padding-inline-start:1cqw;text-align:center}
-.impact dt{grid-row:2;color:#c5c5cb;font-size:2.1cqw}
-.impact dd{grid-row:1;margin:0;font-size:7.5cqw;line-height:1;letter-spacing:-.04em;font-weight:800}
+.comparison h2{font-size:4.4cqw;line-height:1.1;letter-spacing:-.04em}
+.photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5cqw;margin-top:2.2cqw}
+.photo-pair figure{margin:0}
+.photo-pair img{display:block;width:100%;aspect-ratio:1.55;object-fit:cover}
+.photo-pair figcaption{margin-top:.8cqw;font-size:1.65cqw;color:#c5c5cb}
+.local dl{display:flex;gap:6cqw;margin:3.5cqw 0 0}
+.local dl div{display:grid;gap:.35cqw}
+.local dt{grid-row:2;font-size:1.6cqw;color:#c5c5cb}
+.local dd{grid-row:1;margin:0;font-size:3.8cqw;line-height:1;font-weight:700;letter-spacing:-.04em}
+.local .source{display:flex;gap:1.6cqw}
+.local .source a{color:inherit;text-decoration:none}
+.local .source a:is(:hover,:focus-visible){text-decoration:underline}
 .shot{padding:2.5cqw 3.75cqw;grid-template-rows:auto minmax(0,1fr);gap:1cqw}
 .shot h2{font-size:3.35cqw;letter-spacing:-.04em}
 .shot img{width:100%;height:100%;min-height:0;object-fit:contain}
@@ -45,20 +51,32 @@ button:focus-visible{outline:2px solid #37e1fb;outline-offset:2px}
     <a class="source" href="https://www.munichre.com/en/company/media-relations/media-information-and-corporate-news/media-information/2026/natural-disaster-figures-2025.html" target="_blank" rel="noopener">Munich Re · 2025 catastrophe figures</a>
     <aside hidden>Two hundred billion dollars. That’s roughly what weather-related disasters cost the world in 2025. Think of El Niño and how familiar extreme heat and wildfire headlines have become. In Valparaíso, Chile, that risk is part of the city’s history.</aside>
   </section>
-  <section class="local" aria-label="Valparaíso wildfire reconstruction" hidden>
+  <section id="2014-wildfire" class="local" aria-label="Valparaíso wildfire reconstruction and impact" hidden>
     <h2 class="stat">$500 million</h2>
     <p class="summary">Valparaíso’s reconstruction plan after the 2014 wildfire</p>
-    <a class="source" href="https://www.interior.gob.cl/noticias/2014/09/03/gobierno-anuncia-plan-de-reconstruccion-para-valparaiso/" target="_blank" rel="noopener">Chile’s Ministry of the Interior · 2014 reconstruction plan</a>
-    <aside hidden>In April 2014, a wildfire tore through Valparaíso’s hills. Chile put together a reconstruction plan worth about five hundred million dollars.</aside>
-  </section>
-  <section id="2014-wildfire" class="impact" hidden>
-    <h2>The human toll of Valparaíso’s 2014 wildfire</h2>
     <dl>
-      <div class="injuries"><dt>People injured</dt><dd>500+</dd></div>
+      <div><dt>People injured</dt><dd>500+</dd></div>
       <div><dt>Homes destroyed</dt><dd>2,900+</dd></div>
     </dl>
-    <a class="source" href="https://www.minvu.gob.cl/reconstruccion/incendio-valparaiso-2014/" target="_blank" rel="noopener">Chile’s Ministry of Housing and Urban Development</a>
-    <aside hidden>More than five hundred people were injured and more than twenty-nine hundred homes were destroyed. What would we change if we could see who was exposed before the next fire?</aside>
+    <div class="source">
+      <a href="https://www.interior.gob.cl/noticias/2014/09/03/gobierno-anuncia-plan-de-reconstruccion-para-valparaiso/" target="_blank" rel="noopener">Reconstruction plan · Ministry of the Interior</a>
+      <a href="https://www.minvu.gob.cl/reconstruccion/incendio-valparaiso-2014/" target="_blank" rel="noopener">Fire impact · Housing Ministry</a>
+    </div>
+    <aside hidden>Chile announced a US$510 million reconstruction plan after the April 2014 wildfire in Valparaíso. The fire injured more than 500 people and destroyed more than 2,900 homes.</aside>
+  </section>
+  <section id="valparaiso-photos" class="comparison" aria-labelledby="photos-title" hidden>
+    <h2 id="photos-title">Valparaíso, Chile</h2>
+    <div class="photo-pair">
+      <figure>
+        <img src="assets/pitch-valparaiso-day.png" alt="Colorful homes cover a hillside above Valparaíso Bay on a clear day.">
+        <figcaption>An ordinary day</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/pitch-valparaiso-fire.png" alt="Orange smoke hangs over the city, obscuring the hills behind the buildings.">
+        <figcaption>During the April 2014 wildfire</figcaption>
+      </figure>
+    </div>
+    <aside hidden>Look at the homes on these hills. On a clear day, it’s easy to miss how vulnerable a whole neighborhood can be to fire.</aside>
   </section>
   <section id="landslides" class="shot" hidden>
     <h2>Landslides</h2>
