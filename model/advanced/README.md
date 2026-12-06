@@ -37,10 +37,10 @@ On the **same clear pixels of the original RGB holdout**, building AP improved *
 
 ## From imagery to hazard finds
 
-1. **Score only held-out pixels.** Each pixel is scored by the single fold model that used neither that block's imagery nor its labels for fitting or calibration. The rasters store the mean and standard deviation of eight Monte Carlo dropout draws of that model. This measures within-model disagreement, not disagreement across models trained on the same block, a confidence interval, or evidence of safety. The metrics table reports deterministic fold predictions before this dropout screening.
+1. **Score only held-out pixels.** Each pixel is scored by the single fold model that used neither that block's imagery nor its labels for fitting or calibration. The rasters store the mean and spread of eight dropout passes. Calibrated scores can saturate, so a small spread does not tell us how likely the prediction is to be right. We retain it as an internal screen, not as a per-find uncertainty estimate. The metrics table reports deterministic fold predictions before this screen.
 2. **Detect change.** On paired clear imagery, combine a predicted transition from vegetation or bare ground to built-up, or from vegetation to bare ground near development, with NDVI/NDBI corroboration and water exclusion. Pair the dropout settings between dates. These evidence scores are **not probabilities** or proof of active construction. Seasons, shadows or earthworks can mimic development, and the exact date of any change is unknown.
-3. **Group only eligible cells.** Every contributing 10 m pixel must have score **≥0.9** and dropout SD **<0.1**; a find needs **≥30** eligible pixels. For change only, connect nearby support by temporarily dilating it by two pixels, then discard the added cells. One find can therefore be a MultiPolygon, with no unsupported gaps filled and no upper size cutoff. Chips expand to show the entire find. A vegetated open space in a built-up area may be a ravine or slope, not a park. Populated built-up is a proxy, not a judgement of habitability.
-4. **Intersect hazards and inspect evidence.** Require local hazard overlap and rank by mean score × zoned fraction × a documented editorial priority, not comparable hazard severity. Wildfire covers **61.7%** of the mainland grid, landslide **46.4%**, and quake shaking almost all of it; overlap alone is not strong evidence. See [receipts](results/receipts.json) for the coverage counts and method. The shortlist favors spatial, category and hazard diversity only among finds that pass every gate. Neither the masks nor the polygon edges are parcel surveys.
+3. **Screen and group eligible land pixels.** Exclude water flagged by either scene's classification or spectral indices, or by the checked-in land-cover export. Each 10 m pixel still needs a score **≥0.9** and dropout spread **<0.1**, and a find needs **≥30** eligible pixels. Group nearby building or change support by dilating by two pixels and then removing all added cells. For populated areas, clip to low-vegetation image support and reject connected components that touch a validation tile margin. For vegetated open space, require nearby developed support on all four sides. These outlines are not parcel or neighbourhood boundaries; open space is not verified park use, and built-up is not proof of habitability.
+4. **Intersect hazards and inspect evidence.** Require local hazard overlap, prefer qualifying flood and landslide zones as primary, and rank by mean score × zoned fraction × a documented editorial priority, not comparable hazard severity. Wildfire covers **61.7%** of the mainland grid, landslide **46.4%**, and quake shaking almost all of it; overlap alone is not strong evidence. The shortlist reserves space for buildings and limits vegetated open-space entries without easing the gates. See [receipts](results/receipts.json) for coverage counts and the selection rules.
 
 Inputs and every output-number group are linked to processing steps and source files in [receipts.json](results/receipts.json), including each imagery asset URL, acquisition date, scale/offset and crop checksum. Hazard metadata and licence notes also live in the [baseline catalogue](../../docs/layers.md).
 
@@ -59,10 +59,17 @@ python -m pytest -q tests/test_satellite.py tests/test_advanced_satellite.py
 
 On Linux, use `--extra-index-url https://download.pytorch.org/whl/cpu` for the CPU wheel. `train` ranges the needed crop from public COGs and downloads the checksum-verified SSL4EO weights into ignored `cache/`; `publish` ranges the historical crop. The included four fold checkpoints let you run only `publish` to regenerate the final products without training or downloading pretrained weights. No PangeAI credentials or external label sources are used. If missing, the original public RGB scene is automatically fetched and checked against its receipt to recreate the reference grid.
 
+To run just the two satellite test suites without installing Python on your Mac or Linux host, start Docker and run these commands from the repository root. Docker provides Python 3.12 and mounts the checkout read-only:
+
+```sh
+docker build -f model/advanced/Dockerfile -t momentum-satellite-tests .
+docker run --rm -v "$PWD:/repo:ro" momentum-satellite-tests
+```
+
 | Included file | What it is |
 |---|---|
 | `results/fold-{1,2,3,4}.pt` | Trained state dictionaries and fitted calibration coefficients |
 | [`results/metrics.json`](results/metrics.json), [`results/diagnostics.png`](results/diagnostics.png) | Spatial validation, calibration, baseline comparison, learning curves and confusion figure |
-| [`results/segmentation.tif`](results/segmentation.tif), [`results/change.tif`](results/change.tif) | GeoTIFF means and uncertainty; stored as uint16 with scale `0.0001`, nodata `65535` |
+| [`results/segmentation.tif`](results/segmentation.tif), [`results/change.tif`](results/change.tif) | GeoTIFF score means and dropout screen values; stored as uint16 with scale `0.0001`, nodata `65535` |
 | [`results/finds.geojson`](results/finds.geojson), `results/chips/`, [`results/judge.html`](results/judge.html) | Polygon inspection data, three-panel thumbnails and interactive offline atlas |
 | [`results/receipts.json`](results/receipts.json) | PangeAI, Sentinel and training provenance and numeric processing steps |

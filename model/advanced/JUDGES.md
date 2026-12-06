@@ -2,126 +2,126 @@
 
 Sample only the [submitted GeoJSON](results/finds.geojson). The [offline atlas](results/judge.html) shows the same finds. Download the HTML and open it in a browser for the interactive layers.
 
-Each chip shows April 2019, May 2026, then May 2026 with the primary hazard in orange and the model support outlined. Change may be disconnected where intervening cells fail the quality gates.
+Each chip shows April 2019, May 2026, then May 2026 with the primary hazard in orange and the model support outlined. Building and change clusters may be disconnected where intervening cells fail the quality gates. Populated outlines follow low-vegetation image support and do not touch the validation tile margins; they are not administrative neighbourhood boundaries.
 
-Every outlined pixel is held out from its scoring model, scores at least 0.9, and has dropout standard deviation below 0.1. Each find contains at least 30 eligible pixels. Scores are against weak labels or are uncalibrated change evidence; they do not certify park use, active construction or habitability.
+Every outlined pixel is held out from its scoring model and scores at least 0.9. Each find contains at least 30 eligible pixels. Scores are against weak labels or are uncalibrated change evidence; they do not certify park use, active construction or habitability.
 
-## region-01 · Vegetated open space in built-up areas
+## region-01 · Populated built-up area
 
-- **Location:** -33.10196, -71.66679
-- **Primary hazard:** flood coast — 1-in-1000-year storm tide on 2100 sea level (SSP5-8.5, 83rd percentile)
-- **Held-out score:** 0.963 · **Dropout SD:** 0.001 · **Support:** 31 pixels
+- **Location:** -33.05976, -71.59865
+- **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
+- **Held-out score:** 1.000 · **Support:** 93 pixels
 
-![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-01.png)
+![Populated built-up area: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-01.png)
 
 ## region-02 · Populated built-up area
 
-- **Location:** -33.06592, -71.59085
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 5,476 pixels
+- **Location:** -33.09951, -71.66361
+- **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
+- **Held-out score:** 0.999 · **Support:** 57 pixels
 
 ![Populated built-up area: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-02.png)
 
-## region-03 · Populated built-up area
+## region-03 · Vegetated open space in built-up areas
 
-- **Location:** -33.04841, -71.60062
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 5,476 pixels
+- **Location:** -33.11515, -71.66580
+- **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
+- **Held-out score:** 0.999 · **Support:** 116 pixels
 
-![Populated built-up area: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-03.png)
+![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-03.png)
 
-## region-04 · Populated built-up area
+## region-04 · Vegetated open space in built-up areas
 
-- **Location:** -33.04845, -71.60868
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 2,262 pixels
+- **Location:** -33.06465, -71.58053
+- **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
+- **Held-out score:** 0.998 · **Support:** 45 pixels
 
-![Populated built-up area: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-04.png)
+![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-04.png)
 
-## region-05 · Vegetated open space in built-up areas
-
-- **Location:** -33.10952, -71.67157
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 148 pixels
-
-![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-05.png)
-
-## region-06 · Vegetated open space in built-up areas
-
-- **Location:** -33.06524, -71.59988
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 484 pixels
-
-![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-06.png)
-
-## region-07 · Vegetated open space in built-up areas
-
-- **Location:** -33.05476, -71.56788
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 32 pixels
-
-![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-07.png)
-
-## region-08 · Vegetated open space in built-up areas
-
-- **Location:** -33.07395, -71.58857
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 292 pixels
-
-![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-08.png)
-
-## region-09 · Vegetated open space in built-up areas
-
-- **Location:** -33.05597, -71.56631
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 39 pixels
-
-![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-09.png)
-
-## region-10 · Vegetated open space in built-up areas
-
-- **Location:** -33.05701, -71.57255
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 143 pixels
-
-![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-10.png)
-
-## region-11 · Vegetated open space in built-up areas
-
-- **Location:** -33.13291, -71.57165
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 1.000 · **Dropout SD:** 0.000 · **Support:** 118 pixels
-
-![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-11.png)
-
-## region-12 · New built surface candidate
+## region-05 · New built surface candidate
 
 - **Location:** -33.06605, -71.60831
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 0.996 · **Dropout SD:** 0.002 · **Support:** 103 pixels
-
-![New built surface candidate: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-12.png)
-
-## region-13 · Building cluster
-
-- **Location:** -33.13626, -71.56200
-- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
-- **Held-out score:** 0.970 · **Dropout SD:** 0.001 · **Support:** 30 pixels
-
-![Building cluster: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-13.png)
-
-## region-14 · Populated built-up area
-
-- **Location:** -33.04613, -71.58663
 - **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
-- **Held-out score:** 0.977 · **Dropout SD:** 0.006 · **Support:** 234 pixels
+- **Held-out score:** 0.996 · **Support:** 103 pixels
 
-![Populated built-up area: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-14.png)
+![New built surface candidate: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-05.png)
 
-## region-15 · New built surface candidate
+## region-06 · Populated built-up area
 
-- **Location:** -33.07497, -71.61302
+- **Location:** -33.05076, -71.59362
 - **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
-- **Held-out score:** 0.964 · **Dropout SD:** 0.020 · **Support:** 336 pixels
+- **Held-out score:** 0.993 · **Support:** 43 pixels
 
-![New built surface candidate: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-15.png)
+![Populated built-up area: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-06.png)
+
+## region-07 · New built surface candidate
+
+- **Location:** -33.06481, -71.56817
+- **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
+- **Held-out score:** 0.988 · **Support:** 185 pixels
+
+![New built surface candidate: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-07.png)
+
+## region-08 · Building cluster
+
+- **Location:** -33.05460, -71.61263
+- **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
+- **Held-out score:** 0.933 · **Support:** 33 pixels
+
+![Building cluster: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-08.png)
+
+## region-09 · Building cluster
+
+- **Location:** -33.05824, -71.60888
+- **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
+- **Held-out score:** 0.928 · **Support:** 38 pixels
+
+![Building cluster: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-09.png)
+
+## region-10 · Building cluster
+
+- **Location:** -33.03742, -71.58707
+- **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
+- **Held-out score:** 0.925 · **Support:** 30 pixels
+
+![Building cluster: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-10.png)
+
+## region-11 · Building cluster
+
+- **Location:** -33.05709, -71.59712
+- **Primary hazard:** landslide — landslide is moderate or above (codes 3, 4, 5)
+- **Held-out score:** 0.914 · **Support:** 36 pixels
+
+![Building cluster: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-11.png)
+
+## region-12 · Populated built-up area
+
+- **Location:** -33.10934, -71.66750
+- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
+- **Held-out score:** 1.000 · **Support:** 32 pixels
+
+![Populated built-up area: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-12.png)
+
+## region-13 · Vegetated open space in built-up areas
+
+- **Location:** -33.05756, -71.57016
+- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
+- **Held-out score:** 1.000 · **Support:** 69 pixels
+
+![Vegetated open space in built-up areas: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-13.png)
+
+## region-14 · New built surface candidate
+
+- **Location:** -33.11752, -71.58551
+- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
+- **Held-out score:** 0.990 · **Support:** 510 pixels
+
+![New built surface candidate: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-14.png)
+
+## region-15 · Building cluster
+
+- **Location:** -33.11838, -71.58286
+- **Primary hazard:** wildfire — WUI 2020, and any burn 2017-2024
+- **Held-out score:** 0.912 · **Support:** 34 pixels
+
+![Building cluster: 2019, 2026, and 2026 with the fitted polygon and hazard](results/chips/region-15.png)

@@ -70,6 +70,36 @@ def test_change_joins_nearby_large_support_without_adding_cells():
     np.testing.assert_array_equal(labels > 0, eligible)
 
 
+def test_water_blocks_all_find_classes_and_ndvi_clips_settlement():
+    grid = (100, 100)
+    bands = np.zeros((10, *grid), np.float32)
+    scl = np.full(grid, 5, dtype=np.uint8)
+    scl[50, 51] = 6
+    bands[1, 51, 50] = .2
+    bands[1, 50, 49] = .2
+    bands[8, 50, 49] = .3
+    held = np.ones(grid, bool)
+    water = publish.scene_water(bands, scl, held)
+    assert water[50, 51] and water[51, 50] and not water[50, 49]
+    mean = np.zeros((5, *grid), np.float32)
+    mean[0] = 1
+    changes = np.ones((2, *grid), np.float32)
+    ndvi = np.zeros(grid, dtype=np.float32)
+    ndvi[50, 50] = .8
+    candidates = publish.candidate_maps(mean, mean, changes, changes, held, held, water, ndvi)
+    assert all(not use[water].any() for _, _, use in candidates.values())
+    assert candidates['building'][2][50, 50]
+    assert not candidates['populated_built_area'][2][50, 50]
+
+
+def test_open_space_requires_developed_support_on_each_side():
+    built = np.ones((100, 100), bool)
+    built[46:54, 46:54] = False
+    assert publish.surrounded_by_development(built)[50, 50]
+    built[:50, :] = False
+    assert not publish.surrounded_by_development(built)[50, 50]
+
+
 def test_advanced_artifacts_are_aligned_and_receipted():
     output = train.OUTPUT
     doc = base.read_json(output / 'receipts.json')
@@ -80,6 +110,7 @@ def test_advanced_artifacts_are_aligned_and_receipted():
     finds = base.read_json(output / 'finds.geojson')['features']
     assert 0 < len(finds) == doc['counts']['polygons'] <= publish.FIND_LIMIT
     assert set(doc['counts']['by_class']) <= set(publish.STYLES)
+    assert all(doc['counts']['by_class'].get(name, 0) <= cap for name, cap in publish.CLASS_LIMITS.items())
     for i in range(1, train.N_FOLDS + 1):
         bundle = torch.load(output / f'fold-{i}.pt', weights_only=True, map_location='cpu')
         SentinelUNet().load_state_dict(bundle['state'])
@@ -96,6 +127,8 @@ def test_advanced_artifacts_are_aligned_and_receipted():
         _, core, _ = train.block_grid(seg.shape)
         assert not np.any(valid & ~core)
         zones = base.hazard_bands(valid, seg.transform, seg.crs)
+        with rasterio.open(base.LAND) as land:
+            water = base.warp_band(land, 'land_cover:water', valid, seg.transform, seg.crs) >= publish.WATER_SHARE
         city = shape(transform_geom('EPSG:4326', seg.crs,
                                     base.read_json(base.RAW / 'boundary_mainland.geojson')['geometry']))
         scores = dict(zip(seg.descriptions, seg.read()))
@@ -111,8 +144,14 @@ def test_advanced_artifacts_are_aligned_and_receipted():
             assert pixels.sum() == p['native_pixels'] >= 30
             assert p['held_out'] is True
             assert p['primary_scenario'] != 'the map'
-            assert p['score_mean'] >= .9 and p['uncertainty_std'] < .1
+            assert p['score_mean'] >= .9
+            assert 'uncertainty_std' not in p
+            assert not water[pixels].any()
             kind = p['class_name']
+            if kind == 'populated_built_area':
+                yy, xx = np.nonzero(pixels)
+                assert not publish.touches_block_margin((slice(yy.min(), yy.max() + 1),
+                                                         slice(xx.min(), xx.max() + 1)))
             band = 'vegetated_land' if kind == publish.OPEN_SPACE else kind
             assert np.all((temporal if kind in publish.TRANSITIONS else valid)[pixels])
             assert np.all(scores[band][pixels] >= .9 * publish.SCALE)

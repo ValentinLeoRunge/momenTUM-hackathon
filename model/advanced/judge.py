@@ -68,11 +68,12 @@ def judge_markdown(output, features):
              'Sample only the [submitted GeoJSON](results/finds.geojson). The [offline atlas](results/judge.html) '
              'shows the same finds. Download the HTML and open it in a browser for the interactive layers.', '',
              'Each chip shows April 2019, May 2026, then May 2026 with the primary hazard in orange and the '
-             'model support outlined. Change may be disconnected where intervening cells fail the quality gates.', '',
-             'Every outlined pixel is held out from its scoring model, scores at least 0.9, and has dropout '
-             'standard deviation below 0.1. Each find contains at least 30 eligible pixels. Scores are against '
-             'weak labels or are uncalibrated change evidence; they do not certify park use, active construction '
-             'or habitability.', '']
+             'model support outlined. Building and change clusters may be disconnected where intervening cells '
+             'fail the quality gates. Populated outlines follow low-vegetation image support and do not touch the '
+             'validation tile margins; they are not administrative neighbourhood boundaries.', '',
+             'Every outlined pixel is held out from its scoring model and scores at least 0.9. Each find '
+             'contains at least 30 eligible pixels. Scores are against weak labels or are uncalibrated change '
+             'evidence; they do not certify park use, active construction or habitability.', '']
     if not features:
         lines.extend(['No finds met the submission gates.', ''])
     for f in features:
@@ -82,7 +83,7 @@ def judge_markdown(output, features):
         lines.extend([f"## {f['id']} · {title}", '',
                       f"- **Location:** {p['latitude']:.5f}, {p['longitude']:.5f}",
                       f"- **Primary hazard:** {hazard} — {p['primary_scenario']}",
-                      f"- **Held-out score:** {p['score_mean']:.3f} · **Dropout SD:** {p['uncertainty_std']:.3f}"
+                      f"- **Held-out score:** {p['score_mean']:.3f}"
                       f" · **Support:** {p['native_pixels']:,} pixels",
                       '', f"![{title}: 2019, 2026, and 2026 with the fitted polygon and hazard]"
                       f"(results/{p['chip']})", ''])
