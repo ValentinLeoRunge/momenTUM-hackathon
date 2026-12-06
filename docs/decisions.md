@@ -35,3 +35,15 @@ OpenAI Responses model `gpt-6.1-terra` accepts the proposal contract through str
 R12. Clamp design heights to 6–60 m. Check the population of a freely drawn clearance by intersecting its polygon with the nominal 100 m grid and distributing each cell's residents by intersected area. Use R5 for preliminary housing capacity and R6 for allocated footprint. The toolkit supplies the final moved total. Deterministic largest-remainder allocation preserves fractional GHSL residents and respects each site's capacity.
 
 The live wildfire request used 199 real block records. The model returned two interventions in 8.177 seconds. Both passed the local geometry and proposal checks. The answer disclosed that its proposed measures leave measured wildfire exposure unchanged. This was a planner check and produced no accepted city state. [Planner log](../log/planner.jsonl)
+
+## C5 grading and storage
+
+The C2 probes returned extensive population totals in `values.population.mean` with `payload.total_units.population = people`. They also confirmed appended-site paging and the echo of a housing population. The grading path therefore uses `read_sites` totals and the state readback starts at the previous feature count. Probe receipts are `53c108d64bc8bbf4` and `899b83ddb86e9351`.
+
+Provisional housing uses the C4 screening-grid population and capacity. Final housing uses the toolkit total for the clearance and the R6 footprint ratio. A failed lock returns its evidence to the planner. If final readback differs, the backend resubmits once from the same parent ref and advances the local head only on a matching echo.
+
+Exposure, green area and sited energy readings point to the original receipts. Resident shares and threshold changes recompute from the ledger. Green area is reported as the polygon area converted. Energy readings retain the toolkit units for each site.
+
+New slabs use the measured elevation raster. The checkout contains `terrain_20m.tif` and the 100 m screening raster for fallback coverage. Undo keeps the archived rounds and rebuilds the active files from the earlier head. Saved utopias share the original overlays. The full set of 82,699 baseline footprints with variant properties measured 37.94 MB of GeoJSON and 5.01 MB in the gzip asset, above the 30 MB raw target inherited from phase one. The browser asset uses gzip.
+
+The inspected C5 preview uses Valparaíso footprints and synthetic intervention geometries. Live round verification belongs to the C7 demo.

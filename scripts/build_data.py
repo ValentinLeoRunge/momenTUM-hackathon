@@ -153,4 +153,31 @@ def build():
             if not g.is_empty and g.geom_type in ('LineString','MultiLineString'):
                 kept.append(dict(type='Feature',id=f['id'],properties={'class':f['properties'].get('class')},geometry=mapping(g)))
         compact(out/(kind+'.geojson'),dict(type='FeatureCollection',features=kept))
-if __name__=='__main__': build()
+if __name__=='__main__':
+    import argparse,sys
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--variant',choices=['baseline','utopia'],default='baseline')
+    parser.add_argument('--utopia')
+    args=parser.parse_args()
+    if args.variant=='baseline':
+        build()
+    else:
+        import shutil
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+        from backend.files import load
+        from backend.ledger import baseline
+        from backend.rounds import rebuild
+        from backend.store import Store,valid_slug
+        store=Store()
+        slug=args.utopia if args.utopia=='_draft' else valid_slug(args.utopia)
+        folder=store.root/slug
+        with store.lease(),store.staging() as staged:
+            shutil.copytree(folder,staged,dirs_exist_ok=True)
+            state=load(staged/'state.json')
+            head=state['head']
+            features=[f for f in load(staged/'interventions.geojson')['features']
+                      if f['properties']['round']<=head]
+            ledger=state['rounds'][head-1]['ledger'] if head else baseline()
+            rebuild(staged,state,features,ledger,load(staged/'issues.json'),load(staged/'numbers.json'))
+            store.validate(staged)
+            store.replace(staged,folder)

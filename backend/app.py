@@ -50,7 +50,8 @@ def mutate(fn):
     try:
         with store.lease():return fn()
     except RuntimeError as exc:raise HTTPException(409,str(exc)) from exc
-    except (ValueError,OSError) as exc:raise HTTPException(400,str(exc)) from exc
+    except (ValueError,OSError,KeyError,IndexError,jsonschema.ValidationError) as exc:
+        raise HTTPException(400,str(exc)) from exc
 
 @app.post("/api/undo")
 def previous_round():
@@ -81,3 +82,7 @@ def city_file(slug:str,name:str):
     file=(folder/name).resolve()
     if not file.is_relative_to(folder.resolve()) or not file.is_file():raise HTTPException(404,"Unknown artifact")
     return FileResponse(file,headers={"Cache-Control":"no-store"})
+
+@app.delete("/api/utopias/{slug}")
+def delete_named(slug:str):
+    return mutate(lambda:store.delete(slug))

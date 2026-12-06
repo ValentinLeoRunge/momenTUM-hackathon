@@ -189,6 +189,21 @@
                       "factors"
                     ]
                   }
+                },
+                "formula": {
+                  "enum": [
+                    "resident_share",
+                    "challenge_threshold",
+                    "threshold_change"
+                  ]
+                },
+                "inputs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 2,
+                  "maxItems": 3
                 }
               },
               "required": [
@@ -209,6 +224,36 @@
             "enum": [
               "accepted"
             ]
+          },
+          "parent_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "draft_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "draft_save_call_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "grade_call_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "echo_call_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": [

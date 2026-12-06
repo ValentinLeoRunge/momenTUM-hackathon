@@ -5,13 +5,13 @@ import numpy as np
 import shapely
 import rasterio
 from shapely.affinity import translate
-from shapely.geometry import shape,box,Point,mapping
+from shapely.geometry import shape,box
 from .geoio import BASE,ROOT,read,save,collection,feature,metric,lonlat
 from .geometry import parts
 
 def slabs(block,target):
     area=metric(block)
-    if not 0<target<=area.area*1.000001:raise ValueError('Planned footprint must fit the housing block')
+    if not 0<target<=area.area:raise ValueError('Planned footprint must fit the housing block')
     xmin,ymin,xmax,ymax=area.bounds
     # Use parallel slabs separated by twelve metres. Fewer strips leave room for larger footprints.
     count=max(1,min(64,int((xmax-xmin)/26)))
@@ -53,11 +53,21 @@ def build_variant(folder,features,baseline_dir=None,terrain_path=None):
             for i,slab in enumerate(slabs(g,props['built_m2'])):
                 new.append(feature(f"{ident}-slab-{i}",slab,dict(src='design_input',round=props['round'],intervention_id=ident,h=props['height_m'],h_src='design_input',ground_m=None,**{'z_'+k:int(float(v)>=.5) for k,v in tags.items()})))
     if new:
-        with rasterio.open(terrain_path or ROOT/'data/raw/terrain_20m.tif') as ds:
-            samples=ds.sample([shape(f['geometry']).centroid.coords[0] for f in new],indexes=1,masked=True)
-            for f,v in zip(new,samples):
-                if np.ma.is_masked(v[0]) or not np.isfinite(v[0]):raise ValueError('No terrain measurement at housing site')
-                f['properties']['ground_m']=round(float(v[0]),1)
+        best=ROOT/'data/derived/terrain_best.tif'
+        sources=[terrain_path] if terrain_path else [
+            best,ROOT/'data/raw/terrain_20m.tif',ROOT/'data/derived/mainland_screening_100m.tif']
+        pending=new.copy()
+        for source in sources:
+            if not pending or not Path(source).is_file():continue
+            with rasterio.open(source) as ds:
+                band=ds.descriptions.index('elevation')+1 if 'elevation' in ds.descriptions else 1
+                coords=[shape(f['geometry']).representative_point().coords[0] for f in pending]
+                samples=ds.sample(coords,indexes=band,masked=True)
+                for f,v in zip(pending,samples):
+                    if not np.ma.is_masked(v[0]) and np.isfinite(v[0]):
+                        f['properties']['ground_m']=round(float(v[0]),1)
+            pending=[f for f in pending if f['properties']['ground_m'] is None]
+        if pending:raise ValueError('No terrain measurement at housing site')
     existing=read(base/'buildings.geojson')['features']
     all_count=len(existing)
     if clears:

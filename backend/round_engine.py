@@ -95,7 +95,8 @@ def local_proposal(plan,number,previous,existing,candidates,blocks,city,feedback
             if p["capacity"]<=0:raise ValueError("No housing capacity")
             capacity+=p["capacity"]
         elif category=="relocate_out":
-            moved+=screen(g)["population"]
+            p["grid_residents"]=screen(g)["population"]
+            moved+=p["grid_residents"]
         elif category=="green":
             remaining=g
             for f in existing:
@@ -123,7 +124,7 @@ async def design_round(ctx,number,check,*,mode=None,fixtures=None,grade=None,sta
             features=check(plan)
             result=await grade(features,plan) if grade else None
         except (ValueError,KeyError,TypeError,ValidationError) as exc:
-            attempts.append({"proposal":plan,"violations":[str(exc)]})
+            attempts.append({"proposal":plan,"violations":[str(exc)],"locks":getattr(exc,"locks",[])})
             ctx["repair"]={"prior_proposal":plan,"violation":str(exc)}
             if attempt<3:stage("repair",str(exc))
             continue

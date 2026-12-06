@@ -19,4 +19,10 @@ for item in json.loads(manifest.read_text()):
         errors.append(str(path))
 if errors:
     raise SystemExit('\n'.join(errors))
+# Verify variant number paths and every ledger factor through the same validator as save.
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from backend.store import Store
+store=Store()
+for meta in store.index():store.validate_saved(store.root/meta['slug'],meta['slug'])
 print('Receipt and manifest checks passed')

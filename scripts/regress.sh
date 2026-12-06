@@ -6,7 +6,7 @@ python3 scripts/check_receipts.py
 python3 scripts/cache_blocks.py --offline
 pytest -q -n auto --dist loadfile tests/
 git diff --exit-code HEAD -- twin/public/data/baseline/
-if [[ -f scripts/check_ledger.py ]]; then python3 scripts/check_ledger.py --all; fi
+python3 scripts/check_ledger.py --all
 cd twin
 npm run build
 # Includes the baseline specs and any phase-two specs present.

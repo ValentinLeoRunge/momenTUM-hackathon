@@ -72,6 +72,21 @@
             "factors"
           ]
         }
+      },
+      "formula": {
+        "enum": [
+          "resident_share",
+          "challenge_threshold",
+          "threshold_change"
+        ]
+      },
+      "inputs": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "minItems": 2,
+        "maxItems": 3
       }
     },
     "required": [

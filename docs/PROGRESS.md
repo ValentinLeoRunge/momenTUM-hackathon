@@ -31,7 +31,7 @@ A separate Chromium smoke run also passed at the Pages subpath `/momenTUM-hackat
 | C2 | Backend, PangeAI client and probes | Client and probe receipts available; phase closeout pending |
 | C3 | City cache and issue catalogue | DONE |
 | C4 | Feedback, planner and geometry | DONE |
-| C5 | Ledger, locks and saved cities | Pending |
+| C5 | Ledger, locks and saved cities | DONE |
 | C6 | Chat and map changes | Pending |
 | C7 | Real demo, re-runs and public deployment | Pending |
 
@@ -42,3 +42,5 @@ C1 — DONE — All seven contracts and the two-round fixture are committed. Rec
 C3 — DONE — Both page series cover all 199 blocks. The largest absolute difference from official counting-hazard exposure is 0.0022%. Fifteen suggested housing sites provide design capacity for 9,456 additional residents. The optional analyst brief awaits area approval. Receipt, Python, baseline, production build and all four Chromium checks passed. [Consistency](qa/feedback_consistency.md) · [Hotspots](qa/feedback_hotspots.png) · [Site rules](qa/site_rules.md).
 
 C4 — DONE — Round feedback, analyst timeouts and late results, proposal repairs, geometry resolution and allocation passed fixture checks. The real wildfire request produced two locally valid design measures in 8.177 seconds. The planner log retains the initial unsupported-temperature error and successful retry. The final regression passed 51 Python and four Chromium tests, including the production build and baseline integrity check. [Planner evidence](../log/planner.jsonl).
+
+C5 — DONE — Fixture rounds verified all seven locks, the PangeAI append chain and final readback, the ledger audit, Undo, and saved-city round trips. Deterministic variant assets and the original baseline passed their checks. The regression gate passed 68 Python tests, the production build and four Chromium tests. [Inspected preview](qa/utopia_preview.png) · [C5 decisions and limits](decisions.md#c5-grading-and-storage).
