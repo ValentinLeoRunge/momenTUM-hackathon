@@ -17,3 +17,7 @@ log/.started-C*
 log/relay/
 log/planner-fixture.jsonl
 log/utopia-work/
+
+# Local IDE and Claude Code folders
+.idea/
+.claude/
