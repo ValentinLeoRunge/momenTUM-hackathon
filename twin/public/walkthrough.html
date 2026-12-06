@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PromptCity · Walkthrough</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0}
+  html,body{height:100%;background:#000;overflow:hidden;font-family:'Inter',system-ui,sans-serif;color:#fff}
+  #twin{position:fixed;inset:0;width:100%;height:100%;border:0}
+  /* Full-screen title cards */
+  #title{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(1200px 700px at 15% 0%,rgba(55,225,251,.16),transparent 60%),radial-gradient(1000px 700px at 100% 100%,rgba(172,200,147,.14),transparent 60%),#0A0B0B;
+    opacity:0;pointer-events:none;transition:opacity .7s ease;padding:0 8vw;cursor:pointer}
+  #title.on{opacity:1;pointer-events:auto}
+  #title .eyebrow{font-size:clamp(14px,1.3vw,22px);letter-spacing:.22em;text-transform:uppercase;color:#9aa4a6;margin-bottom:2.2vh;font-weight:600}
+  #title h1{font-size:clamp(44px,6.4vw,124px);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+  #title p.sub{margin-top:3vh;font-size:clamp(18px,1.8vw,32px);color:#c8ced0;font-weight:400;max-width:1100px;line-height:1.35}
+  em{font-style:normal;background:linear-gradient(90deg,#37E1FB,#ACC893);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* Caption card over the twin */
+  #cap{position:fixed;left:50%;bottom:4.5vh;transform:translate(-50%,16px);max-width:min(1100px,86vw);
+    background:rgba(10,11,11,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px 30px 20px;box-shadow:0 18px 50px rgba(0,0,0,.45);
+    opacity:0;transition:opacity .45s ease,transform .45s ease;pointer-events:none;text-align:center}
+  #cap.on{opacity:1;transform:translate(-50%,0)}
+  #cap small{display:block;font-size:clamp(12px,.95vw,16px);letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#37E1FB;margin-bottom:6px}
+  #cap p{font-size:clamp(20px,2vw,36px);font-weight:650;letter-spacing:-.015em;line-height:1.2}
+  #cap span.note{display:block;margin-top:8px;font-size:clamp(13px,1vw,18px);font-weight:400;color:#b9c0c2}
+  /* Navigation: tiny, and hidden entirely with H for a clean recording */
+  #nav{position:fixed;right:18px;bottom:14px;display:flex;gap:8px;align-items:center;font-size:12px;color:#ccc;z-index:5}
+  #nav button{background:rgba(10,11,11,.7);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;width:34px;height:34px;font-size:16px;cursor:pointer}
+  #nav span{background:rgba(10,11,11,.7);padding:6px 10px;border-radius:999px}
+  body.clean #nav{display:none}
+  #wait{position:fixed;left:50%;top:62%;transform:translateX(-50%);font-size:14px;color:#9aa4a6;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<iframe id="twin" src="./" title="PromptCity twin"></iframe>
+<div id="title"><p class="eyebrow"></p><h1></h1><p class="sub"></p></div>
+<div id="cap"><small></small><p></p><span class="note"></span></div>
+<div id="nav"><button id="prev" aria-label="Back">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div>
+<p id="wait">Loading the twin…</p>
+<script>
+/*
+  Click-through walkthrough of the PromptCity twin, made to be screen-recorded.
+  → / Space / PageDown / click the caption = next step · ← / PageUp = back · H = hide these controls · F = full screen.
+  Every step sets the whole state (city version, hazards, chat, camera), so stepping back works too.
+  Numbers: 264,393 / 193,467 / 140,655 / 264,362 from data/baseline/numbers.json (check_city 636d7db8eb25ea4e);
+  43,771 and 43,518 fewer = baseline minus utopias/current-best/ledger.json (same as the "What we improved" slide).
+*/
+const frame=document.getElementById('twin')
+let tw=null,doc=null,i=0,pending=null
+const EDGE={center:[-71.6070,-33.0495],zoom:15.1,pitch:64,bearing:-18}
+
+const steps=[
+  {title:{eyebrow:'Valparaíso · Chile',h:'Everyone deserves a <em>Utopia.</em>'}},
+  {k:'Valparaíso today',c:'264,393 people on steep hills above the Pacific.',
+    run(){base('original');tw.goTo('overview')}},
+  {k:'The Earth’s turn · Wildfire',c:'<em>193,467</em> people live where wildfire meets homes.',n:'PangeAI worst case: wildland-urban interface and burns 2017–2024. Red = exposed buildings.',
+    run(){base('original',['wildfire']);tw.goTo('overview')}},
+  {k:'The Earth’s turn · Landslide',c:'<em>140,655</em> live on ground that can slide.',
+    run(){base('original',['wildfire','landslide']);fly(EDGE,3200)}},
+  {title:{eyebrow:'Meet',h:'<em>PromptCity</em>',sub:'Redesign a city in plain words. Claude plans it, PangeAI’s Earth data checks it.'}},
+  {k:'01 · Ask',c:'Say what to change, in <em>plain words.</em>',n:'Round 1 of our current best, replayed from the saved run.',
+    run(){base('original',[],true);tw.goTo('overview');chatTo(1,'blockquote')}},
+  {k:'01 · Plan and check',c:'Claude plans it. <em>PangeAI checks it</em> against every worst case.',n:'Every number opens to its receipt.',
+    run(){base('original',[],true);tw.goTo('overview');chatTo(1,'.round-result',true)}},
+  {k:'01 · Accepted',c:'The round is accepted, and the city <em>changes.</em>',
+    run(){base('original',[],true);tw.goTo('overview');after(()=>{const b=q('section.chat-round[data-round="1"] .change-link');b?.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>b?.click(),700)},300)}},
+  {k:'02 · Same worst case',c:'Today: the wildland edge is full of homes at risk.',
+    run(){base('original',['wildfire']);fly(EDGE,1800)}},
+  {k:'02 · Utopia',c:'<em>43,771</em> fewer people in the fire zone. Everyone stays.',n:'43,518 fewer on ground that can slide. 264,393 residents before, 264,393 after.',
+    run(){base('original',['wildfire']);fly(EDGE,0);after(()=>tw.setWorld('utopia'),500)}},
+  {k:'03 · Safety',c:'Fire water and rockfall barriers where fire meets the hills.',
+    run(){base('utopia');fly({center:[-71.5855,-33.0462],zoom:16.6,pitch:60,bearing:-30},3000,()=>tw.openMarker('r2-north-cistern',2,false))}},
+  {k:'03 · Safety',c:'Cable cars lift people <em>out of the ravines.</em>',
+    run(){base('utopia');fly({center:[-71.6060,-33.0560],zoom:15.9,pitch:62,bearing:-10},3000,()=>tw.openMarker('r3-cable-3',3,false))}},
+  {k:'03 · Safety',c:'Clean-air refuges, close to the people who need them.',
+    run(){base('utopia');fly({center:[-71.6095,-33.0540],zoom:16.8,pitch:58,bearing:15},2500,()=>tw.openMarker('r3-refuge-3',3,false))}},
+  {k:'04 · Living quality',c:'A Saturday market on the Western Terrace.',
+    run(){base('utopia');fly({center:[-71.6057,-33.0880],zoom:15.6,pitch:55,bearing:35},3200,()=>tw.openMarker('r5-west-terrace-market',5,false))}},
+  {k:'04 · Living quality',c:'Cleared ravines become <em>green parks.</em>',
+    run(){base('utopia');fly({center:[-71.6000,-33.0575],zoom:15.8,pitch:62,bearing:-15},3200,()=>tw.openMarker('r3-ravine-04',3,false))}},
+  {k:'04 · Living quality',c:'Gardens and stepped homes: <em>better living quality.</em>',
+    run(){base('utopia');fly({center:[-71.6012,-33.0885],zoom:15.4,pitch:55,bearing:-20},3200,()=>tw.openMarker('r4-terrace-13',4,false))}},
+  {k:'The Earth’s turn, again',c:'Every worst case on. <em>The new city still stands.</em>',n:'Honest limit: quake shaking still reaches 264,362 people. Relocation can’t change that, so we build seismic-safe.',
+    run(){base('utopia');tw.setAll(true);tw.goTo('overview')}},
+  {title:{eyebrow:'PromptCity · Powered by PangeAI',h:'Everyone deserves a <em>Utopia.</em>',sub:'Valparaíso is the first city.'}},
+]
+
+function q(s){return doc.querySelector(s)}
+function closePopups(){doc.querySelectorAll('.maplibregl-popup-close-button').forEach(b=>b.click())}
+function after(f,ms){const t=setTimeout(f,ms);pending=t}
+function base(world,hazards=[],chat=false){
+  closePopups();tw.map.stop()
+  if(tw.world!==world)tw.setWorld(world)
+  tw.setAll(false);for(const h of hazards)tw.setHazard(h,true)
+  if(!q('#chat-panel').hidden!==chat)tw.toggleChat(chat)
+}
+function fly(cam,ms,done){
+  if(ms===0){tw.map.jumpTo(cam);done&&after(done,200);return}
+  tw.map.flyTo({...cam,duration:ms,essential:true})
+  if(done){const id=i;tw.map.once('moveend',()=>{if(id===i)setTimeout(done,150)})}
+}
+function chatTo(round,sel,open){
+  after(()=>{
+    const r=q(`section.chat-round[data-round="${round}"]`);if(!r)return
+    const d=r.querySelector('details.round-result');if(d)d.open=!!open
+    ;(r.querySelector(sel)||r).scrollIntoView({block:'start',behavior:'smooth'})
+  },350)
+}
+function show(n){
+  i=Math.max(0,Math.min(steps.length-1,n));clearTimeout(pending)
+  const s=steps[i],t=document.getElementById('title'),c=document.getElementById('cap')
+  document.getElementById('count').textContent=(i+1)+' / '+steps.length
+  if(s.title){
+    t.querySelector('.eyebrow').textContent=s.title.eyebrow||''
+    t.querySelector('h1').innerHTML=s.title.h
+    t.querySelector('.sub').innerHTML=s.title.sub||''
+    t.classList.add('on');c.classList.remove('on')
+    return
+  }
+  t.classList.remove('on')
+  c.classList.remove('on')
+  setTimeout(()=>{
+    c.querySelector('small').textContent=s.k
+    c.querySelector('p').innerHTML=s.c
+    c.querySelector('.note').textContent=s.n||'';c.querySelector('.note').hidden=!s.n
+    c.classList.add('on')
+  },220)
+  if(tw)s.run()
+}
+const next=()=>show(i+1),prev=()=>show(i-1)
+function keys(e){
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='h'||e.key==='H')document.body.classList.toggle('clean')
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else return
+  e.stopPropagation()
+}
+document.addEventListener('keydown',keys)
+document.getElementById('next').onclick=next
+document.getElementById('prev').onclick=prev
+document.getElementById('title').onclick=next
+show(0)
+// Poll rather than wait for the frame's load event, which can fire before this script listens.
+const poll=setInterval(()=>{
+  const w=frame.contentWindow,t=w&&w.__twin
+  if(!(t&&t.ready&&t.utopia))return
+  clearInterval(poll);tw=t;doc=frame.contentDocument
+  // Keys pressed while the twin has focus (after clicking the map) still drive the walkthrough;
+  // capture them before the twin's own 1-4 bookmark keys.
+  doc.addEventListener('keydown',keys,true)
+  // Recording polish: no replay-mode backend warning, no bottom prompt bar under the captions.
+  const css=doc.createElement('style');css.textContent='#composer .send-hint,#composer .text-button,#replay-help,#chat-cta{display:none!important}';doc.head.append(css)
+  document.getElementById('wait').remove()
+  if(!steps[i].title)steps[i].run()
+},250)
+</script>
+</body>
+</html>
