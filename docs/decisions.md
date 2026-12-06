@@ -11,3 +11,5 @@ Official scoring boundary `3f0ba727d07dd132` (receipt `636d7db8eb25ea4e`) includ
 | landslide | 140,655 |
 | wildfire | 193,467 |
 | hot_days | 0 |
+
+The input scene supplies the dim surrounding map. All overlays and building tags are clipped to the mainland preview. Bookmarks point to the most populated qualifying grid cells in distinct mapped areas, with a western-sector view. They use descriptive labels because the export does not establish named neighborhood boundaries. Coastal shading uses the returned zone fraction. The offshore water level is available from the city receipt; the export contains no per-cell coastal depth.

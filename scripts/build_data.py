@@ -69,7 +69,15 @@ def build():
         rgb=np.stack([warp(scene,i,bounds,w,h,Resampling.bilinear) for i in (1,2,3)],axis=-1)
         rgb[~mask(w,h)]*=.5
         Image.fromarray(rgb.astype('uint8')).save(out/'satellite.jpg',quality=80)
-        write(out/'satellite.json',dict(coordinates=coords,call_id=ids['s2_scene']))
+        # The full scene supplies a muted geographic backdrop beyond the detailed extent.
+        context_bounds=transform_bounds(scene.crs,3857,*scene.bounds)
+        cx0,cy0,cx1,cy1=context_bounds
+        w_context=1700
+        h_context=round(w_context*(cy1-cy0)/(cx1-cx0))
+        context=np.stack([warp(scene,i,context_bounds,w_context,h_context,Resampling.bilinear) for i in (1,2,3)],axis=-1)
+        Image.fromarray((context*.48).astype('uint8')).save(out/'context.jpg',quality=75)
+        cw,cs,ce,cn=transform_bounds(3857,4326,*context_bounds)
+        write(out/'satellite.json',dict(coordinates=coords,context=[[cw,cn],[ce,cn],[ce,cs],[cw,cs]],call_id=ids['s2_scene']))
         hazards=json.loads((out/'hazards.json').read_text())
         index={}
         (out/'overlays').mkdir(exist_ok=True)

@@ -14,7 +14,7 @@ type OverlayIndex=Parameters<typeof controls>[2]
 const loading=document.querySelector<HTMLElement>('#loading')!
 async function start(){
   const [terrain,sat,n,hazards,index,views,licenses]=await Promise.all([
-    get<Terrain>('terrain/meta.json'),get<{coordinates:[[number,number],[number,number],[number,number],[number,number]]}>('satellite.json'),
+    get<Terrain>('terrain/meta.json'),get<{coordinates:[[number,number],[number,number],[number,number],[number,number]];context:[[number,number],[number,number],[number,number],[number,number]]}>('satellite.json'),
     get<Numbers>('numbers.json'),get<Hazard[]>('hazards.json'),get<OverlayIndex>('overlays/index.json'),get<View[]>('views.json'),get<string[]>('licences.json')
   ])
   const residents=document.createElement('strong');residents.append(value(n,'city.residents_2025',0));document.querySelector('#population')!.append(residents,' residents')
@@ -23,12 +23,14 @@ async function start(){
   }
   const style:StyleSpecification={version:8,sources:{
     dem:{type:'raster-dem',tiles:[base+'terrain/{z}/{x}/{y}.png'],tileSize:256,minzoom:terrain.minzoom,maxzoom:terrain.maxzoom,bounds:terrain.bounds,encoding:'mapbox'},
+    context:{type:'image',url:base+'context.jpg',coordinates:sat.context},
     scene:{type:'image',url:base+'satellite.jpg',coordinates:sat.coordinates},
     extent:{type:'geojson',data:base+'extent.geojson'},
     roads:{type:'geojson',data:base+'roads.geojson'},
     waterways:{type:'geojson',data:base+'waterways.geojson'}
   },layers:[
     {id:'basemap',type:'background',paint:{'background-color':'#28404b'}},
+    {id:'context',type:'raster',source:'context',paint:{'raster-fade-duration':0}},
     {id:'satellite',type:'raster',source:'scene',paint:{'raster-fade-duration':0}},
     {id:'relief',type:'hillshade',source:'dem',paint:{'hillshade-exaggeration':.15}},
     {id:'roads',type:'line',source:'roads',minzoom:13,paint:{'line-color':'#eadab1','line-width':1,'line-opacity':.55}},
@@ -38,7 +40,8 @@ async function start(){
   const bounds=terrain.extent as LngLatBoundsLike
   const map=new maplibregl.Map({container:'map',style,bounds,fitBoundsOptions:{padding:45},maxPitch:80,maxZoom:18,minZoom:9,canvasContextAttributes:{antialias:true},attributionControl:false})
   map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-left')
-  map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:['Data via PangeAI',...licenses]}))
+  const credit=document.querySelector<HTMLElement>('#credits div')!
+  for(const line of licenses){const p=document.createElement('p');p.textContent=line;credit.append(p)}
   map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right')
   const loaded=new Promise<void>(resolve=>map.once('load',()=>resolve()))
   const r=await fetch(base+'buildings.geojson.gz')

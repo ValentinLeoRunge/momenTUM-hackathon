@@ -34,7 +34,7 @@ export function controls(map:CityMap,layers:Hazard[],index:Record<string,Overlay
       }
       const classes=Object.keys(n).filter(k=>k.startsWith(prefix+'class.'))
       if(classes.length){const d=document.createElement('details');d.innerHTML='<summary>Class shares</summary>';for(const k of classes)d.append(row(k.slice((prefix+'class.').length),value(n,k,4)));section.append(d)}
-      const grain=document.createElement('p');grain.className='note';grain.textContent=(h.grain_m>=5000?'Coarse grid · city-wide · ':'Source grid · ')+fmt.format(h.grain_m)+' m';grain.title=h.call_id
+      const grain=document.createElement('p');grain.className='note';grain.append(h.grain_m>=5000?'Coarse grid · city-wide · ':'Source grid · ',value(n,prefix+'grain_m',0),' m');grain.title=h.call_id
       if(n[prefix+'counts']?.value)grain.append(' · Counts toward the lock ✓');section.append(grain)
     }
     return section

@@ -65,6 +65,12 @@
     "unit": "",
     "value": false
   },
+  "hazard.flood_coast.grain_m": {
+    "call_id": "e4ed8844b6adfe00",
+    "source": "list_layers: payload.layers.3.grain_m",
+    "unit": "m",
+    "value": 30
+  },
   "hazard.flood_coast.residents_in_zone": {
     "call_id": "636d7db8eb25ea4e",
     "source": "check_city: payload.hazards.1.residents_in_zone",
@@ -101,6 +107,12 @@
     "unit": "",
     "value": false
   },
+  "hazard.flood_river.grain_m": {
+    "call_id": "e4ed8844b6adfe00",
+    "source": "list_layers: payload.layers.0.grain_m",
+    "unit": "m",
+    "value": 90
+  },
   "hazard.flood_river.max": {
     "call_id": "d9a4227f4a44c36c",
     "source": "read_sites: payload.sites.0.values.flood_river.max",
@@ -136,6 +148,12 @@
     "source": "check_city: payload.hazards.6.meets_threshold",
     "unit": "",
     "value": false
+  },
+  "hazard.hot_days.grain_m": {
+    "call_id": "e4ed8844b6adfe00",
+    "source": "list_layers: payload.layers.10.grain_m",
+    "unit": "m",
+    "value": 27800
   },
   "hazard.hot_days.max": {
     "call_id": "d9a4227f4a44c36c",
@@ -203,6 +221,12 @@
     "unit": "",
     "value": true
   },
+  "hazard.landslide.grain_m": {
+    "call_id": "e4ed8844b6adfe00",
+    "source": "list_layers: payload.layers.8.grain_m",
+    "unit": "m",
+    "value": 1000
+  },
   "hazard.landslide.residents_in_zone": {
     "call_id": "636d7db8eb25ea4e",
     "source": "check_city: payload.hazards.4.residents_in_zone",
@@ -257,6 +281,12 @@
     "unit": "",
     "value": false
   },
+  "hazard.liquefaction.grain_m": {
+    "call_id": "e4ed8844b6adfe00",
+    "source": "list_layers: payload.layers.7.grain_m",
+    "unit": "m",
+    "value": 1000
+  },
   "hazard.liquefaction.residents_in_zone": {
     "call_id": "636d7db8eb25ea4e",
     "source": "check_city: payload.hazards.3.residents_in_zone",
@@ -286,6 +316,12 @@
     "source": "check_city: payload.hazards.2.meets_threshold",
     "unit": "",
     "value": true
+  },
+  "hazard.quake_pga.grain_m": {
+    "call_id": "e4ed8844b6adfe00",
+    "source": "list_layers: payload.layers.6.grain_m",
+    "unit": "m",
+    "value": 5000
   },
   "hazard.quake_pga.max": {
     "call_id": "d9a4227f4a44c36c",
@@ -376,6 +412,12 @@
     "source": "check_city: payload.hazards.5.meets_threshold",
     "unit": "",
     "value": true
+  },
+  "hazard.wildfire.grain_m": {
+    "call_id": "e4ed8844b6adfe00",
+    "source": "list_layers: payload.layers.9.grain_m",
+    "unit": "m",
+    "value": 10
   },
   "hazard.wildfire.residents_in_zone": {
     "call_id": "636d7db8eb25ea4e",

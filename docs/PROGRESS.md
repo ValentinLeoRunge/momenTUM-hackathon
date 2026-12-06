@@ -1,17 +1,22 @@
 # Baseline twin progress
 
-- [x] 1. Repository, receipts and clock
-- [x] 2. Boundary and eligibility
-- [x] 3. Source data
-- [x] 4. Web assets
-- [ ] 5. Deployed terrain and buildings
-- [ ] 6. Hazard switches
-- [ ] 7. Reproducibility and live verification
+| Step | Status | Evidence |
+|---|---|---|
+| 1. Repository, log and clock | DONE | Main pushes, receipt checker and rejection checks pass |
+| 2. Boundary and lock | DONE with preview exception | [Decision](decisions.md). Official receipt `636d7db8eb25ea4e` passes both locks |
+| 3. Raw data | DONE | [Manifest](../data/raw/manifest.json). The population and seven exposure totals reconcile against mainland check_city |
+| 4. Web assets | DONE with size exception | Deterministic regeneration, heights, terrain decoding, colours and overlay coverage pass |
+| 5. Terrain, buildings and deployment | Local implementation verified, Pages blocked | [Overview](qa/overview.png). GitHub builds and uploads the artifact |
+| 6. Hazard switches | DONE | Six controls, building selection, receipts, all-on/off and two viewport stress tests pass |
+| 7. Re-runs and live verification | Re-runs verified, public URL pending | [Five exact repeats and the official lock repeat](qa/rerun.md) |
 
 ## Known issues
-Step 1 — DONE — initial push, clock and positive and negative receipt checks verified.
-Step 2 — DONE with preview-area exception. Official preview geometry is smaller than the scoring polygon. Use official counts for scoring and mainland counts for raster QA.
-Step 3 — DONE — mainland grid and all seven zone checks match the mainland check_city. Full-resolution source scene can be re-fetched from its receipt.
-Step 4 — DONE — deterministic web assets, terrain decoding and palette verified. The uncompressed footprints exceed 30 MB; the browser uses the smaller gzip copy and retains every in-extent footprint.
 
-Pages setup is blocked. The GitHub API confirms a private repo and push access without admin rights. Enabling workflow-based Pages returned HTTP 404. An admin has been asked to enable it. The workflow can also be dispatched manually after setup.
+- The private repository's current collaborator can push code but cannot change Pages settings. Enabling workflow-based Pages through the API returned HTTP 404. An administrator must select GitHub Actions under Settings → Pages, then run the publish workflow. The expected destination is https://valentinleorunge.github.io/momenTUM-hackathon/. The live URL test remains pending.
+- The display preview covers only part of the official city. The official preview area differs from the official area by more than the 5% QA threshold. The mainland geometry matches its own saved shape area. All official exposure counters use the complete official ref.
+- Uncompressed building geometry exceeds the 30 MB target. The identical compressed transfer is 4.96 MB. All roads, waterways, four camera bookmarks, building selection, city indicators, flood fade and 20 m wildfire/coastal overlays are included. Bookmarks use data-derived labels. Coastal opacity uses zone share because the export provides no depth.
+- Time to completed local verification was approximately 11 minutes. No slow-call warning was emitted. Steps 5 and 7 await public deployment.
+
+## Next round
+
+Keep the official population housed. Add the utopia variant, compare like-for-like hazard exposure, and record the before-and-after tour.

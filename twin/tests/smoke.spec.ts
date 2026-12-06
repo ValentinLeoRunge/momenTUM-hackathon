@@ -13,6 +13,10 @@ test('atlas, source receipts, camera and building selection',async({page})=>{
  })
  expect(distance).toBeGreaterThan(1000)
  await idle(page)
+ await page.getByRole('switch',{name:'Wildfire',exact:true}).click()
+ await expect(page.locator('#cards section')).toHaveCount(1)
+ await idle(page)
+ await page.screenshot({path:qa('wildfire_buildings')})
  const pixel=await page.evaluate(()=>{
     const t=(window as any).__twin
     const {width,height}=t.map.getCanvas().getBoundingClientRect()
