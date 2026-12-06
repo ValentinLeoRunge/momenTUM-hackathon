@@ -26,8 +26,6 @@ async function start(){
   }
   const style=baseStyle({crop,base,terrain,sat})
   const bounds=terrain.extent as LngLatBoundsLike
-  // The pentagon plane is far wider than the city: the overview frames the city on it.
-  const tile=bounds
   let atOverview=true
   const map=new maplibregl.Map({container:'map',style,bounds,fitBoundsOptions:{padding:45},maxPitch:80,maxZoom:18,minZoom:9,canvasContextAttributes:{antialias:true},attributionControl:false})
   map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right')
@@ -36,6 +34,11 @@ async function start(){
   map.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-right')
   const loaded=new Promise<void>(resolve=>map.once('load',()=>resolve()))
   const buildings=await readBuildings(base+'buildings.geojson.gz')
+  // The overview frames the dense city: the middle 90% of buildings, not the rural extent or the wide plane.
+  const firsts=buildings.features.flatMap(f=>{const g=f.geometry;return g.type==='Polygon'?[g.coordinates[0][0]]:g.type==='MultiPolygon'?[g.coordinates[0][0][0]]:[]})
+  const xs=firsts.map(c=>c[0]).sort((a,b)=>a-b),ys=firsts.map(c=>c[1]).sort((a,b)=>a-b)
+  const q=(v:number[],p:number)=>v[Math.min(v.length-1,Math.floor(v.length*p))]
+  const tile=(firsts.length?[[q(xs,.05),q(ys,.05)],[q(xs,.95),q(ys,.95)]]:bounds) as LngLatBoundsLike
   await loaded
   map.setTerrain({source:'dem',exaggeration:1.3})
   map.addSource('footprints',{type:'geojson',data:buildings,maxzoom:16,buffer:16,tolerance:.2})
