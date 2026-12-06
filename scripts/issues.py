@@ -4,15 +4,15 @@ from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from backend.geoio import BASE, CACHE, DATA, ROOT, read, save
 
-# Name each hazard by the worst case the judges re-run it under (brief: "Worst case only").
+# Short names for the hazards the judges re-run, one worst case each.
 WORST_CASE={
-    "flood_river":"River flood · 1-in-500-year",
-    "flood_coast":"Coastal flood · 1-in-1000-year storm tide + 2100 sea level",
-    "liquefaction":"Earthquake + liquefaction · 1-in-475-year shaking",
-    "quake_pga":"Earthquake + liquefaction · 1-in-475-year shaking",
-    "landslide":"Landslide · susceptibility map",
-    "wildfire":"Wildfire · wildland-urban edge and burns 2017–2024",
-    "hot_days":"Extreme heat · days above 35 °C, 2041–2060 high emissions",
+    "flood_river":"River floods",
+    "flood_coast":"Coastal floods",
+    "liquefaction":"Earthquakes",
+    "quake_pga":"Earthquakes",
+    "landslide":"Landslides",
+    "wildfire":"Wildfires",
+    "hot_days":"Extreme heat",
 }
 
 def catalog():
