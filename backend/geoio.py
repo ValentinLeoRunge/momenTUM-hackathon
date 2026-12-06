@@ -32,12 +32,18 @@ def extent():
     data=read(BASE/'extent.geojson')
     return shape(data['features'][0]['geometry'] if 'features' in data else data.get('geometry',data))
 
+# PangeAI grades against its own copy of the official boundary, whose coastline differs from the
+# OSM outline by up to ~30 m: shapes drawn to the local shore come back outside_boundary and the
+# round is rejected. Probes showed a 30 m inset clears it; 50 m leaves a margin.
+BOUNDARY_MARGIN_M=50
+
 @lru_cache(maxsize=1)
 def design_area():
-    """Changes must stay where the twin can show them: the municipality within the rendered extent.
-    A centimetre inset keeps clipped vertices strictly inside the official boundary."""
+    """Changes must stay where the twin can show them: the municipality within the rendered extent,
+    inset by BOUNDARY_MARGIN_M so PangeAI's boundary check agrees with the local one."""
     from shapely import make_valid
-    return make_valid(make_valid(boundary().intersection(extent())).buffer(-1e-7))
+    area=make_valid(boundary().intersection(extent()))
+    return make_valid(lonlat(metric(area).buffer(-BOUNDARY_MARGIN_M)))
 
 def inside_design_area(geom,area=None,share=.5):
     """True when at least *share* of a lon/lat polygon lies inside the design area."""
