@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PromptCity · Walkthrough</title>
+<title>MetroMind · Walkthrough</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&display=swap" rel="stylesheet">
 <style>
@@ -37,14 +37,14 @@
 </style>
 </head>
 <body>
-<iframe id="twin" src="./" title="PromptCity twin"></iframe>
+<iframe id="twin" src="./" title="MetroMind twin"></iframe>
 <div id="title"><p class="eyebrow"></p><h1></h1><p class="sub"></p></div>
 <div id="cap"><small></small><p></p><span class="note"></span></div>
 <div id="nav"><button id="prev" aria-label="Back">←</button><span id="count"></span><button id="next" aria-label="Next">→</button></div>
 <p id="wait">Loading the twin…</p>
 <script>
 /*
-  Click-through walkthrough of the PromptCity twin, made to be screen-recorded.
+  Click-through walkthrough of the MetroMind twin, made to be screen-recorded.
   → / Space / PageDown / click the caption = next step · ← / PageUp = back · H = hide these controls · F = full screen.
   Every step sets the whole state (city version, hazards, chat, camera), so stepping back works too.
   Numbers: 264,393 / 193,467 / 140,655 / 264,362 from data/baseline/numbers.json (check_city 636d7db8eb25ea4e);
@@ -62,7 +62,7 @@ const steps=[
     run(){base('original',['wildfire']);tw.goTo('overview')}},
   {k:'The Earth’s turn · Landslide',c:'<em>140,655</em> live on ground that can slide.',
     run(){base('original',['wildfire','landslide']);fly(EDGE,3200)}},
-  {title:{eyebrow:'Meet',h:'<em>PromptCity</em>',sub:'Redesign a city in plain words. Claude plans it, PangeAI’s Earth data checks it.'}},
+  {title:{eyebrow:'Meet',h:'<em>MetroMind</em>',sub:'Redesign a city in plain words. Claude plans it, PangeAI’s Earth data checks it.'}},
   {k:'01 · Ask',c:'Say what to change, in <em>plain words.</em>',n:'Round 1 of our current best, replayed from the saved run.',
     run(){base('original',[],true);tw.goTo('overview');chatTo(1,'blockquote')}},
   {k:'01 · Plan and check',c:'Claude plans it. <em>PangeAI checks it</em> against every worst case.',n:'Every number opens to its receipt.',
@@ -87,7 +87,7 @@ const steps=[
     run(){base('utopia');fly({center:[-71.6012,-33.0885],zoom:15.4,pitch:55,bearing:-20},3200,()=>tw.openMarker('r4-terrace-13',4,false))}},
   {k:'The Earth’s turn, again',c:'Every worst case on. <em>The new city still stands.</em>',n:'Honest limit: quake shaking still reaches 264,362 people. Relocation can’t change that, so we build seismic-safe.',
     run(){base('utopia');tw.setAll(true);tw.goTo('overview')}},
-  {title:{eyebrow:'PromptCity · Powered by PangeAI',h:'Everyone deserves a <em>Utopia.</em>',sub:'Valparaíso is the first city.'}},
+  {title:{eyebrow:'MetroMind · Powered by PangeAI',h:'Everyone deserves a <em>Utopia.</em>',sub:'Valparaíso is the first city.'}},
 ]
 
 function q(s){return doc.querySelector(s)}
