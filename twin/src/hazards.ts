@@ -1,5 +1,6 @@
 import {evidenceValue,ledgerValue,type Ledger} from './utopia-data'
 import type {Map as CityMap, ExpressionSpecification} from 'maplibre-gl'
+import {basemap,neutralBuildings,HAZARD_BUILDING} from './basemap'
 export type Entry={value:number|string|boolean;unit:string;source:string;call_id:string}
 export type Numbers=Record<string,Entry>
 export type Hazard={name:string;title:string;worst_case:string;grain_m:number;call_id:string;in_zone_rule:string}
@@ -24,7 +25,11 @@ export function controls(map:CityMap,layers:Hazard[],index:Record<string,Overlay
   let currentLedger:Ledger|null=null
   function card(id:string,items:Hazard[]){
     const section=document.createElement('section');section.dataset.hazard=id
-    const title=document.createElement('h3');title.textContent=short[id]||id;section.append(title)
+    const head=document.createElement('div');head.className='card-head'
+    const icon=document.createElement('span');icon.className='swatch tile';icon.style.setProperty('--color',index[items[0].name].color)
+    const kicker=document.createElement('small');kicker.textContent='Worst case'
+    const title=document.createElement('h3');title.textContent=short[id]||id
+    const text=document.createElement('div');text.append(kicker,title);head.append(icon,text);section.append(head)
     for(const h of items){
       const prefix='hazard.'+h.name+'.',note=document.createElement('p');note.className='scenario';note.textContent=h.title+' · '+h.worst_case;section.append(note)
       for(const [suffix,label,round] of [['residents_in_zone','Residents in zone',0],['built_m2_in_zone','Built-up area (m²)',0],['max','Maximum ('+(n[prefix+'max']?.unit||'')+')',3],['water_level','Coastal water level (m)',3]] as const){
@@ -72,24 +77,24 @@ export function controls(map:CityMap,layers:Hazard[],index:Record<string,Overlay
         if(on){
           if(!map.getSource(layer))map.addSource(layer,{type:'image',url:base+meta.file,coordinates:meta.coordinates})
           if(!map.getLayer(layer))map.addLayer({id:layer,type:'raster',source:layer,paint:{'raster-fade-duration':0,'raster-opacity-transition':{duration:h.name.startsWith('flood')?2000:0},'raster-opacity':h.name.startsWith('flood')?0:1}},'buildings')
-          map.setPaintProperty(layer,'raster-opacity',active.size>1?.45:1)
+          map.setPaintProperty(layer,'raster-opacity',basemap()==='map'?(active.size>1?.38:.6):(active.size>1?.45:1))
           tests.push(['==',['get','z_'+h.name],1])
         }else if(map.getLayer(layer)){map.removeLayer(layer);map.removeSource(layer)}
       }
       if(on){fr.append(card(id,items));const s=document.createElement('span'),dot=document.createElement('i');dot.className='swatch';dot.style.setProperty('--color',index[items[0].name].color);s.append(dot,short[id]||id);swatches.append(s)}
     }
-    const neutral:ExpressionSpecification=['case',['==',['get','h_src'],'design_input'],'#F7F7F7','#D9D9D9']
-    map.setPaintProperty('buildings','fill-extrusion-color',tests.length?['case',['any',...tests],'#D7191C',neutral]:neutral)
+    const neutral=neutralBuildings()
+    map.setPaintProperty('buildings','fill-extrusion-color',tests.length?['case',['any',...tests],HAZARD_BUILDING,neutral]:neutral)
     cards.replaceChildren(fr);legend.replaceChildren(swatches);all.textContent=active.size===groups.size?'Clear all hazards':'All worst cases'
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(render)}
   function setHazard(id:string,on:boolean){if(!groups.has(id))return;if(on)active.add(id);else active.delete(id);schedule()}
   function setAll(on:boolean){active.clear();if(on)for(const id of groups.keys())active.add(id);schedule()}
   for(const [id,items] of groups){
-    const b=document.createElement('button');b.className='toggle';b.dataset.hazard=id;b.setAttribute('role','switch');b.setAttribute('aria-checked','false');b.title=items.map(h=>h.title+' · '+h.worst_case).join('\n')
-    const dot=document.createElement('span');dot.className='swatch';dot.style.setProperty('--color',index[items[0].name].color)
-    const track=document.createElement('i');track.className='track';b.append(dot,short[id]||id,track);b.onclick=()=>setHazard(id,!active.has(id));buttons.set(id,b);document.querySelector('#switches')!.append(b)
+    const b=document.createElement('button');b.className='toggle';b.dataset.hazard=id;b.style.setProperty('--color',index[items[0].name].color);b.setAttribute('role','switch');b.setAttribute('aria-checked','false');b.title=items.map(h=>h.title+' · '+h.worst_case).join('\n')
+    const dot=document.createElement('span');dot.className='swatch tile';dot.style.setProperty('--color',index[items[0].name].color)
+    const track=document.createElement('i');track.className='track';const name=document.createElement('span');name.className='name';name.textContent=short[id]||id;b.append(dot,name,track);b.onclick=()=>setHazard(id,!active.has(id));buttons.set(id,b);document.querySelector('#switches')!.append(b)
   }
   all.disabled=false;all.onclick=()=>setAll(active.size!==groups.size)
-  return {state:{active},setAll,setHazard,setLedger(ledger:Ledger|null){currentLedger=ledger;schedule()}}
+  return {state:{active},setAll,setHazard,repaint:schedule,setLedger(ledger:Ledger|null){currentLedger=ledger;schedule()}}
 }

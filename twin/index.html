@@ -1,10 +1,43 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101f26"><link rel="icon" href="data:,"><title>Valparaíso · Hazard atlas</title></head><body>
-<header><div class="brand"><span class="mark" aria-hidden="true">≋</span> Quebradas Verdes</div><span class="atlas">Hazard atlas</span><div class="city-tools"><span id="chat-mode" class="mode">Connecting</span><div class="worlds" aria-label="City version"><button id="original" aria-pressed="true">Original</button><button id="utopia" aria-pressed="false" disabled>Utopia</button></div><label class="sr-only" for="city-picker">Saved utopia</label><select id="city-picker" hidden></select><button id="chat-open" aria-expanded="false" aria-controls="chat-panel">City chat</button></div></header>
-<main><aside><div class="intro"><small>Pacific coast · Chile</small><h1>Valparaíso</h1><p id="city-summary">Explore today’s city under each worst-case hazard.</p><div id="population"></div></div>
-<section class="controls"><h2>Hazard layers</h2><div id="switches"></div><button id="all" class="all" disabled>All worst cases</button></section>
-<details class="city"><summary>City indicators</summary><div id="indicators"></div></details>
-<p class="scope">Counters cover the official comuna. The white outline marks the mainland area rendered here.</p></aside>
-<article><div id="map" aria-label="Interactive three-dimensional hazard map"></div><div id="loading" role="status">Loading terrain and buildings…</div>
-<div id="views"><button id="overview" disabled>Overview</button></div><div id="cards" aria-live="polite"></div><div id="building" hidden></div><div id="legend"></div><details id="credits"><summary>Data via PangeAI · Sources</summary><div></div></details>
-</article><section id="chat-panel" aria-label="City redesign chat" hidden><div class="chat-head"><div><small>Quebradas Verdes</small><h2>City redesign</h2></div><button id="chat-close" aria-label="Close city chat">×</button></div><div id="chat-history"></div><div id="job-progress" role="status" aria-live="polite"></div>
-<div id="chat-footer"><form id="composer" hidden><fieldset><legend>Goal</legend><button type="button" data-goal="safety" aria-pressed="false">Safety</button><button type="button" data-goal="quality" aria-pressed="false">Quality of living</button></fieldset><div id="issue-chips"></div><label class="sr-only" for="message">What would you change?</label><textarea id="message" maxlength="1000" rows="2" placeholder="What would you change in Valparaíso?"></textarea><button id="send" type="submit" disabled>Send request</button></form><div id="replay-help" hidden>Saved replay · <a href="https://github.com/ValentinLeoRunge/momenTUM-hackathon#redesigning-valparaíso-by-chat" target="_blank" rel="noopener">Run new rounds locally</a></div><div id="draft-actions" hidden><button id="undo">Undo last round</button><button id="save-utopia">Save utopia…</button><button id="reset-draft">New utopia</button></div></div></section></main><script type="module" src="./src/main.ts"></script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f4f8f7"><link rel="icon" href="data:,"><title>Valparaíso · Hazard atlas</title></head><body>
+<header>
+  <div class="brand"><span class="mark" aria-hidden="true">≋</span><div class="brand-text"><b>Quebradas Verdes</b><span class="atlas">Hazard atlas</span></div></div>
+  <div class="city-tools"><span id="chat-mode" class="mode">Connecting</span>
+    <div class="worlds segmented" aria-label="City version"><button id="original" aria-pressed="true">Original</button><button id="utopia" aria-pressed="false" disabled>Utopia</button></div>
+    <label class="sr-only" for="city-picker">Saved utopia</label><select id="city-picker" hidden></select>
+    <button id="chat-open" class="primary" aria-expanded="false" aria-controls="chat-panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>City chat</button>
+  </div>
+</header>
+<main>
+<aside>
+  <div class="intro"><small>Pacific coast · Chile</small><h1>Valparaíso</h1><p id="city-summary">Explore today’s city under each worst-case hazard.</p><div id="population" class="stat"></div></div>
+  <section class="controls"><h2>Hazard layers</h2><div id="switches"></div><button id="all" class="all" disabled>All worst cases</button></section>
+  <details class="city"><summary>City indicators</summary><div id="indicators"></div></details>
+  <p class="scope">Counters cover the official comuna. The dashed outline marks the mainland area rendered here.</p>
+</aside>
+<article>
+  <div id="map" aria-label="Interactive three-dimensional hazard map"></div>
+  <div id="loading" role="status"><span class="spinner" aria-hidden="true"></span>Loading terrain and buildings…</div>
+  <div id="map-bar">
+    <div class="map-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg><span>Valparaíso hazard atlas</span></div>
+    <div id="basemap" class="segmented" role="group" aria-label="Basemap"><button data-basemap="map" aria-pressed="true" disabled>Map</button><button data-basemap="satellite" aria-pressed="false" disabled>Satellite</button></div>
+  </div>
+  <div id="views"><button id="overview" disabled>Overview</button></div>
+  <div id="cards" aria-live="polite"></div>
+  <div id="building" hidden></div>
+  <div id="legend"></div>
+  <details id="credits"><summary>Data via PangeAI · Sources</summary><div></div></details>
+</article>
+<section id="chat-panel" aria-label="City redesign chat" hidden>
+  <div class="chat-head"><div><small>Quebradas Verdes</small><h2>City redesign</h2></div><button id="chat-close" class="icon-button" aria-label="Close city chat">×</button></div>
+  <div id="chat-history"></div><div id="job-progress" role="status" aria-live="polite"></div>
+  <div id="chat-footer">
+    <form id="composer" hidden>
+      <fieldset><legend>Goal</legend><button type="button" data-goal="safety" aria-pressed="false">Safety</button><button type="button" data-goal="quality" aria-pressed="false">Quality of living</button></fieldset>
+      <div id="issue-chips"></div>
+      <div class="composer-box"><label class="sr-only" for="message">What would you change?</label><textarea id="message" maxlength="1000" rows="2" placeholder="What would you change in Valparaíso?"></textarea><button id="send" type="submit" disabled>Send request</button></div>
+    </form>
+    <div id="replay-help" hidden>Saved replay · <a href="https://github.com/ValentinLeoRunge/momenTUM-hackathon#redesigning-valparaíso-by-chat" target="_blank" rel="noopener">Run new rounds locally</a></div>
+    <div id="draft-actions" hidden><button id="undo">Undo last round</button><button id="save-utopia">Save utopia…</button><button id="reset-draft">New utopia</button></div>
+  </div>
+</section>
+</main><script type="module" src="./src/main.ts"></script></body></html>

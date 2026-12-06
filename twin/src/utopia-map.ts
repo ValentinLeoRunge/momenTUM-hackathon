@@ -19,10 +19,10 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
     'fill-opacity':['match',['get','effect_class'],'green',.43,'none',.06,.12]
   }},'buildings')
   map.addLayer({id:'intervention-line',type:'line',source:'interventions',filter:typeFilter('green','house','energy_site'),paint:{
-    'line-color':['match',['get','effect_class'],'energy_site','#F0E442','#009E73'],'line-width':2}})
+    'line-color':['match',['get','effect_class'],'energy_site','#d9c400','#009E73'],'line-width':2.5}})
   map.addLayer({id:'intervention-dash',type:'line',source:'interventions',filter:typeFilter('relocate_out','none'),paint:{
     'line-color':['coalesce',['get','hazard_color'],'#b6c4c6'],'line-width':3,'line-dasharray':[2,1.5]}})
-  map.addLayer({id:'intervention-focus',type:'line',source:'interventions',filter:['==',['get','intervention_id'],''],paint:{'line-color':'#ffffff','line-width':4}})
+  map.addLayer({id:'intervention-focus',type:'line',source:'interventions',filter:['==',['get','intervention_id'],''],layout:{'line-join':'round'},paint:{'line-color':'#ffb020','line-width':4,'line-blur':.5}})
   const key=(id:string,round:number)=>round+'/'+id
   function focus(id='',round=-1){
     map.setFilter('intervention-focus',['all',['==',['get','intervention_id'],id],['==',['get','round'],round]])
@@ -71,6 +71,7 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
       for(const marker of members)marker.getElement().hidden=true
       const button=el('button',String(members.length),'change-cluster')
       button.type='button'
+      button.style.setProperty('--size',Math.round(38+Math.min(34,Math.sqrt(members.length)*9))+'px')
       button.ariaLabel=members.length+' changes · zoom in'
       const center=members[0].getLngLat()
       button.onclick=event=>{
