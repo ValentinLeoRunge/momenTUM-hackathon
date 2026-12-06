@@ -13,6 +13,10 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
   let city:City|null=null,visible=false,popup:maplibregl.Popup|null=null
   let frame=0,shown:City|null=null
   map.addSource('interventions',{type:'geojson',data:empty})
+  // Homes taken down in the utopia stay visible as low red ghosts.
+  map.addSource('removed',{type:'geojson',data:empty})
+  map.addLayer({id:'removed-ghost',type:'fill-extrusion',source:'removed',minzoom:11,paint:{
+    'fill-extrusion-height':3,'fill-extrusion-color':'#E2584D','fill-extrusion-opacity':.55}},'buildings')
   const typeFilter=(...kinds:string[]):ExpressionSpecification=>['in',['get','effect_class'],['literal',kinds]]
   map.addLayer({id:'intervention-fill',type:'fill',source:'interventions',filter:['==',['geometry-type'],'Polygon'],paint:{
     'fill-color':['match',['get','effect_class'],'green','#009E73','house','#F7F7F7','energy_site','#F0E442','#8d999a'],
@@ -114,10 +118,23 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
     })}:empty
     ;(map.getSource('footprints') as GeoJSONSource).setData(data?.buildings??original)
     ;(map.getSource('interventions') as GeoJSONSource).setData(interventions)
+    ;(map.getSource('removed') as GeoJSONSource).setData(data?.removed??empty)
+  }
+  function showRound(round:number){
+    // Frame every change of one round so moved homes are visible on arrival.
+    const features=city?.interventions.features.filter(f=>Number(f.properties?.round)===round)??[]
+    let w=Infinity,s=Infinity,e=-Infinity,n=-Infinity
+    const walk=(c:unknown):void=>{
+      if(Array.isArray(c)&&typeof c[0]==='number'){const [x,y]=c as number[];w=Math.min(w,x);e=Math.max(e,x);s=Math.min(s,y);n=Math.max(n,y)}
+      else if(Array.isArray(c))c.forEach(walk)
+    }
+    for(const f of features)if(f.geometry&&'coordinates' in f.geometry)walk(f.geometry.coordinates)
+    if(!Number.isFinite(w))return
+    map.fitBounds([[w,s],[e,n]],{padding:{top:80,bottom:80,left:60,right:60},pitch:55,maxZoom:16,duration:1200})
   }
   map.on('click',['intervention-fill','intervention-line','intervention-dash'],e=>{
     const p=e.features?.[0]?.properties;if(p)select(p.intervention_id,p.round)
   })
   map.on('moveend',clusterPins)
-  return {refresh,select,focus}
+  return {refresh,select,focus,showRound}
 }

@@ -56,7 +56,7 @@ async def supplement(client,cache,layers):
     result["layers"]=sorted(present|set(missing))
     return result
 
-def build_feedback(req,state,features,cache,candidates,numbers,analyst=()):
+def build_feedback(req,state,features,cache,candidates,numbers,analyst=(),allowed=None):
     key=topic(req)
     metric,unit=resource(req)
     active=[f for f in features if f["properties"].get("round",0)<=state["head"]]
@@ -67,6 +67,8 @@ def build_feedback(req,state,features,cache,candidates,numbers,analyst=()):
         values=b["metrics"]
         v=values.get(metric)
         if not v or ident in used:continue
+        # Only blocks the twin renders can be redesigned.
+        if allowed is not None and ident not in allowed:continue
         if req["goal"]=="safety" and v["value"]<=0:continue
         if key in ("green","heat_comfort","nature_access") and values.get("population.mean",{}).get("value",0)<=0:continue
         if key in ("solar","wind") and ident not in energy_sites:continue
@@ -116,7 +118,7 @@ def stamp_measurements(features, measures):
             if entry.get("share"):metrics[h+".zone_share"]=entry["share"]
         p["site_metrics"]=metrics
 
-async def prepare_feedback(client,req,state,existing,cache,candidates,numbers,blocks,*,issue=None):
+async def prepare_feedback(client,req,state,existing,cache,candidates,numbers,blocks,*,issue=None,allowed=None):
     """Re-measure a partially cleared block only when its remaining geometry changes."""
     from shapely.geometry import shape, mapping
     from shapely import union_all
@@ -125,7 +127,7 @@ async def prepare_feedback(client,req,state,existing,cache,candidates,numbers,bl
     metric,_=resource(req)
     layers=list((issue or {}).get("layers") or ([metric.split(".")[0]] if metric else []))
     cache=await supplement(client,cache,layers)
-    if not active:return cache,build_feedback(req,state,[],cache,candidates,numbers)
+    if not active:return cache,build_feedback(req,state,[],cache,candidates,numbers,allowed=allowed)
     cuts=union_all([shape(f["geometry"]) for f in active if f["properties"]["effect_class"]=="relocate_out"])
     cache=copy.deepcopy(cache)
     outstanding=[]
@@ -147,4 +149,4 @@ async def prepare_feedback(client,req,state,existing,cache,candidates,numbers,bl
         if result["id"]!=site["id"]:raise ValueError("Unexpected residual block ID")
         cache["blocks"][site["id"]]["metrics"]=metric_entries(result,doc["call_id"],0)
         cache["blocks"][site["id"]]["remaining_geometry"]=site["geometry"]
-    return cache,build_feedback(req,state,active,cache,candidates,numbers)
+    return cache,build_feedback(req,state,active,cache,candidates,numbers,allowed=allowed)

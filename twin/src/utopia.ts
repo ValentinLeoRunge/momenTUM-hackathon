@@ -1,6 +1,6 @@
 import type {Map as CityMap} from 'maplibre-gl'
 import {row,value,type Numbers} from './hazards'
-import {api,apiBase,post,liveMode,json,staticBase,readCity,readFeedback,el,ledgerValue,richText,sourceValue,
+import {api,apiBase,post,liveMode,json,isLocalHost,staticBase,readCity,readFeedback,el,ledgerValue,richText,sourceValue,
   type Goal,type City,type Change,type Finding,type GoalRequest,type Issue,type Job,type Ledger,type Saved,type Shapes,type State,type World} from './utopia-data'
 import {changeIcon,mapChanges} from './utopia-map'
 import './utopia.css'
@@ -10,17 +10,21 @@ const wait=(ms:number)=>new Promise<void>(resolve=>setTimeout(resolve,ms))
 const labels:Record<string,string>={suggested_site:'Suggested site',analyst:'From PangeAI analyst',planner:'Planner’s own idea',house:'Housing',relocate_out:'Relocation',green:'Green space',energy_site:'Energy site',none:'Design measure'}
 const stages:Record<string,string>={request:'Request',feedback:'Toolkit feedback',planner:'Planner',local_checks:'Local checks',repair:'Planner repair',grading:'Toolkit grading',ledger:'Exposure ledger',locks:'Safety locks',save_state:'PangeAI state',build:'Map update'}
 const plain=(v:string)=>v.replace(/_/g,' ')
+const whole=new Intl.NumberFormat('en',{maximumFractionDigits:0})
+const hectares=new Intl.NumberFormat('en',{maximumFractionDigits:1})
+const hazardNames:Record<string,string>={wildfire:'Wildfire',landslide:'Landslide',flood_river:'River flood',flood_coast:'Coastal flood',quake_pga:'Earthquake shaking',liquefaction:'Liquefaction',hot_days:'Extreme heat'}
 const metricLabel=(key:string)=>plain(key.replace(/^delta\./,'')).split('.').join(' · ')
 const reason=(e:unknown):string=>e instanceof Error?e.message:typeof e==='string'?e:Array.isArray(e)?e.map(reason).join(' · '):e&&typeof e==='object'?Object.values(e).map(reason).join(' · '):String(e??'')
 function hidden(id:string,yes:boolean){$(id).hidden=yes}
 function selected(id:string,yes:boolean){$(id).setAttribute('aria-pressed',String(yes))}
 
 export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,setLedger:(l:Ledger|null)=>void){
-  let city:City|null=null,world:World='original',goal:Goal|null=null,issue:string|null=null,issues:Issue[]=[]
+  let city:City|null=null,world:World='original',goal:Goal|null='safety',issue:string|null=null,issues:Issue[]=[]
   let busy=false,browsing=false,pending:AbortController|null=null,activeSlug='',live=false
   let saved:Saved[]=[]
   const history=$('chat-history'),panel=$('chat-panel'),picker=$<HTMLSelectElement>('city-picker'),message=$<HTMLTextAreaElement>('message')
   const replayCache=new Map<string,City>()
+  const hint=el('p',undefined,'send-hint');$('composer').append(hint)
   const qualityView=el('div');$('indicators').append(qualityView)
   const maps=mapChanges(map,buildings,changeCard,scrollCard)
   const related=(r:number)=>city?.history.find(h=>h.round.round===r)
@@ -60,6 +64,12 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     }
     card.append(el('div',changeIcon(meta.effect_class)+' '+(labels[meta.effect_class]||meta.effect_class)+' · '+(labels[meta.idea_source]||plain(meta.idea_source??'planner')),'change-kind'))
     const why=el('p');why.append(richText(meta.rationale,num,h.round.ledger,h.findings));card.append(why)
+    const people=(v:unknown)=>typeof v==='number'?whole.format(v):null
+    const moved=people((meta as Record<string,unknown>).grid_residents)
+    if(meta.effect_class==='house'&&people(meta.residents))card.append(el('p','Homes for '+people(meta.residents)+' people'+(meta.height_m?' · '+meta.height_m+' m tall':''),'change-fact'))
+    if(meta.effect_class==='relocate_out'&&moved)card.append(el('p','About '+moved+' residents move to safer homes','change-fact'))
+    // Evidence stays one click away so the thread reads as a short story.
+    const more=el('details',undefined,'change-more');more.append(el('summary','Evidence'))
     const answer=el('div',undefined,'answers')
     for(const key of meta.answers_findings??[]){
       const finding=h.findings.find(f=>f.id===key)
@@ -71,11 +81,11 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
       }else d.append(citation(finding))
       answer.append(d)
     }
-    card.append(answer)
+    more.append(answer)
     if(meta.effect_class==='none'){
-      card.append(el('p','Design measure: not modelled by PangeAI, no effect on counts','unscored-badge'))
+      more.append(el('p','Design measure: not modelled by PangeAI, no effect on counts','unscored-badge'))
     }else{
-      card.append(el('span',meta.effect_class==='energy_site'?'Measured siting':'Toolkit-graded','graded'))
+      more.append(el('span',meta.effect_class==='energy_site'?'Measured siting':'Toolkit-graded','graded'))
       const receipts=meta.effects?.ledger_keys
       const keys=Array.isArray(receipts)?receipts.filter((k):k is string=>typeof k==='string'):
         Object.values(meta.effects??{}).filter((v):v is string=>typeof v==='string')
@@ -84,21 +94,22 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
         const d=el('details',undefined,'change-effects')
         d.append(el('summary','Related round changes'))
         for(const k of effects)d.append(row(metricLabel(k),ledgerValue(k,h.round.ledger[k],h.round.ledger,true)))
-        card.append(d)
+        more.append(d)
       }
     }
     if(meta.effect_class==='house'){
       for(const [k,unit] of [['residents','people'],['height_m','m']] as const){
-        const v=meta[k];if(typeof v==='number')card.append(row(k==='residents'?'Residents placed · design input':'Height · design input',sourceValue(id+'.'+k,v,unit,'design_input','Design input · '+id+' · '+k)))
+        const v=meta[k];if(typeof v==='number')more.append(row(k==='residents'?'Residents placed · design input':'Height · design input',sourceValue(id+'.'+k,v,unit,'design_input','Design input · '+id+' · '+k)))
       }
       for(const risk of h.reason.accepted_risks??[]){
         if(id===risk.intervention_id||id===`r${round}-${risk.intervention_id}`){
           const note=el('p','Accepted '+plain(risk.hazard)+' risk · ','note')
           note.append(richText(risk.reason,num,h.round.ledger,h.findings))
-          card.append(note)
+          more.append(note)
         }
       }
     }
+    if(more.childElementCount>1)card.append(more)
     return card
   }
   function scrollCard(id:string,round:number){
@@ -107,49 +118,67 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     node?.scrollIntoView({block:'nearest',behavior:'smooth'})
     node?.querySelector('button')?.focus({preventScroll:true})
   }
+  function impact(ledger:Ledger){
+    // Plain-language summary of what a round measurably changed.
+    const lines:string[]=[]
+    for(const [k,m] of Object.entries(ledger)){
+      const hazard=/^delta\.hazard\.([a-z_]+)\.residents_in_zone$/.exec(k)?.[1]
+      if(hazard&&Math.abs(m.value)>=.5)lines.push((hazardNames[hazard]??plain(hazard))+' zone: '+whole.format(Math.abs(m.value))+(m.value<0?' fewer':' more')+' people exposed')
+    }
+    const relocated=ledger['delta.population.relocated']?.value??0
+    if(relocated>=.5)lines.unshift(whole.format(relocated)+' people moved to new homes')
+    const green=ledger['delta.green_area']?.value??0
+    if(green>0)lines.push('New green space: '+hectares.format(green/10000)+' ha')
+    for(const [k,m] of Object.entries(ledger))if(/^delta\.energy\..+\.area$/.test(k)&&m.value>0)lines.push('New energy site: '+hectares.format(m.value/10000)+' ha')
+    return lines
+  }
   function showHistory(preserveScroll=false){
     const scroll=history.scrollTop
     history.replaceChildren()
     if(panel.hidden)return
-    const pre=el('p','Planner text is AI-written. Open ⓘ to inspect toolkit receipts, ledger terms or design inputs.','chat-intro')
-    history.append(pre)
-    if(!city?.history.length){history.append(el('p',live?'Choose a goal and describe a change to start a round.':'No saved redesign is available yet.','thread-empty'));return}
+    history.append(el('p','Plans are AI-written and checked against PangeAI data. Tap ⓘ for sources.','chat-intro'))
+    if(!city?.history.length){history.append(el('p',live?'Pick Safety or Quality of living, say what to fix, and press Enter.':'No saved redesign is available yet.','thread-empty'));return}
     const numbers={...baseline,...city.numbers}
     for(const h of city.history){
       const rec=h.round,req=rec.request
       const round=el('section',undefined,'chat-round');round.dataset.round=String(rec.round)
       round.append(el('small','You · Round '+rec.round+' · '+(req.goal==='safety'?'Safety':'Quality of living')),el('h3',req.text||plain(req.issue||'City request')))
-      if(req.text&&req.issue)round.append(el('p',plain(req.issue),'byline'))
+      round.append(el('small','Planner · AI-written'))
+      const headline=el('h4');headline.append(richText(h.reason.reply.headline,numbers,rec.ledger,h.findings));round.append(headline)
+      const effects=impact(rec.ledger)
+      const list=el('ul',undefined,'impact')
+      for(const line of effects.length?effects:['Measured numbers unchanged: design measures only'])list.append(el('li',line))
+      round.append(list)
+      const p=el('p');p.append(richText(h.reason.reply.explanation,numbers,rec.ledger,h.findings));round.append(p)
+      const fly=el('button','Show this round on the map','change-link');fly.type='button'
+      fly.onclick=()=>{setWorld('utopia');maps.showRound(rec.round)}
+      round.append(fly)
+      for(const c of h.reason.interventions)round.append(changeCard(c.intervention_id,rec.round,false))
+      if(h.analystStatus==='needs_user_approval')round.append(el('p','Needs your approval in PangeAI','note'))
+      else if(h.analystStatus==='running')round.append(el('p','PangeAI analyst is still working.','note'))
+      // Everything technical lives behind one disclosure.
+      const result=el('details',undefined,'round-result');result.append(el('summary','How we checked this'))
+      const limits=el('p');limits.append('Not covered: ',richText(h.reason.reply.limits,numbers,rec.ledger,h.findings));result.append(limits)
       for(const kind of ['toolkit','analyst']){
         const findings=h.findings.filter(f=>f.source===kind)
         if(!findings.length)continue
         const details=el('details',undefined,'finding-group')
-        details.append(el('summary',kind==='toolkit'?'PangeAI toolkit feedback':'PangeAI analyst screening'))
+        details.append(el('summary',kind==='toolkit'?'PangeAI toolkit feedback':'PangeAI analyst ideas'))
         if(kind==='analyst')details.append(el('p','PangeAI analyst screening; not a toolkit receipt','note'))
         for(const finding of findings)details.append(citation(finding))
-        round.append(details)
+        result.append(details)
       }
-      if(h.analystStatus==='needs_user_approval')round.append(el('p','Needs your approval in PangeAI','note'))
-      else if(h.analystStatus==='running')round.append(el('p','PangeAI analyst is still working.','note'))
-      round.append(el('small','Planner · AI-written'))
-      const headline=el('h4');headline.append(richText(h.reason.reply.headline,numbers,rec.ledger,h.findings));round.append(headline)
-      for(const t of [h.reason.reply.explanation,h.reason.reply.limits]){
-        const p=el('p');p.append(richText(t,numbers,rec.ledger,h.findings));round.append(p)
-      }
-      for(const c of h.reason.interventions)round.append(changeCard(c.intervention_id,rec.round,false))
-      const result=el('details',undefined,'round-result');result.append(el('summary','Round result · '+rec.status))
-      result.append(el('p','Saved to PangeAI as '+rec.state_ref),el('p',rec.save_call_ids.join(' · '),'note'))
-      for(const [k,v] of Object.entries(rec.ledger).filter(([k])=>k.startsWith('delta.')))result.append(row(metricLabel(k),ledgerValue(k,v,rec.ledger,true)))
+      for(const [k,v] of Object.entries(rec.ledger).filter(([k,v])=>k.startsWith('delta.')&&v.value!==0))result.append(row(metricLabel(k),ledgerValue(k,v,rec.ledger,true)))
       const locks=h.reason.locks??rec.locks??[]
       for(const l of locks){
         const item=el('p',(l.pass===true||l.status==='pass'?'✓ ':'✕ ')+plain(l.lock)+' · ')
         item.append(richText(l.detail||l.status,numbers,rec.ledger,h.findings))
         result.append(item)
-        if(l.call_ids?.length)result.append(el('p',l.call_ids.join(' · '),'note'))
       }
       for(const [index,attempt] of (h.reason.attempts??[]).entries()){
-        result.append(el('p','Attempt '+(index+1)+' · '+(attempt.violations?.join(' · ')||'Passed')))
+        result.append(el('p','Attempt '+(index+1)+' · '+(attempt.violations?.join(' · ')||'Passed'),'note'))
       }
+      result.append(el('p','Saved to PangeAI as '+rec.state_ref+' · '+rec.save_call_ids.join(' · '),'note'))
       round.append(result);history.append(round)
     }
     if(preserveScroll)history.scrollTop=scroll
@@ -162,7 +191,13 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     const lock=busy||browsing
     $('utopia').toggleAttribute('disabled',!city?.state.head)
     const send=$<HTMLButtonElement>('send')
-    send.disabled=!live||lock||!goal||!(message.value.trim()||issue)
+    const missing=!live?'The local backend is not reachable. Start it with “make backend”; this page reconnects on its own.':
+      busy?'A round is running…':browsing?'Loading city…':!goal?'Choose Safety or Quality of living.':
+      !(message.value.trim()||issue)?'Type what to change, or pick a topic above.':''
+    send.disabled=!!missing
+    message.disabled=!live
+    hint.textContent=missing&&(live||!message.value)?missing:'Enter to send · Shift+Enter for a new line'
+    hint.classList.toggle('error',!live)
     for(const id of ['undo','save-utopia','reset-draft'])$(id).toggleAttribute('disabled',!live||lock||!city?.state.head)
     picker.disabled=lock
     for(const b of document.querySelectorAll<HTMLButtonElement>('[data-goal]'))b.setAttribute('aria-pressed',String(b.dataset.goal===goal))
@@ -294,6 +329,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
         await wait(900)
       }
       await refresh();message.value='';issue=null;chips();history.lastElementChild?.scrollIntoView({block:'nearest'})
+      if(city?.state.head){setWorld('utopia');maps.showRound(city.state.head)}
     })
   }
   async function undo(){return action(async()=>{await post('undo');await refresh();status('Previous round restored.')})}
@@ -304,12 +340,31 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
   picker.onchange=()=>handle(()=>loadUtopia(picker.value))
   for(const b of document.querySelectorAll<HTMLButtonElement>('[data-goal]'))b.onclick=()=>{goal=b.dataset.goal as Goal;issue=null;chips();buttons()}
   message.oninput=buttons
+  message.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$<HTMLFormElement>('composer').requestSubmit()}}
   $('composer').onsubmit=e=>{e.preventDefault();if(goal&&!$<HTMLButtonElement>('send').disabled)handle(()=>send({goal:goal!,issue,text:message.value.trim()||null,constraints:{max_relocated_share:null,keep_historic_core:false}}))}
   $('undo').onclick=()=>handle(undo)
   $('save-utopia').onclick=()=>{const name=prompt('Name this utopia');if(name?.trim())handle(()=>saveUtopia(name))}
   $('reset-draft').onclick=()=>{if(confirm('Start a new draft from the original city?'))handle(()=>action(async()=>{await post('reset');await refresh();status('Started a new draft.')}))}
   live=await liveMode()
-  $('chat-mode').textContent=live?'Live':'Replay';hidden('composer',!live);hidden('draft-actions',!live);hidden('replay-help',live)
+  // Hosted replays can never reach a backend; a local page can, once it starts.
+  const canConnect=!!apiBase||isLocalHost()
+  function showMode(){
+    $('chat-mode').textContent=live?'Live':'Replay';hidden('composer',!live&&!canConnect);hidden('draft-actions',!live);hidden('replay-help',live)
+  }
+  showMode()
+  async function checkPlanner(){
+    try{const h=await api<{planner_problem?:string|null}>('health');if(h.planner_problem)status('Planner not ready: '+h.planner_problem,true)}catch{/* Replay mode has no backend. */}
+  }
+  if(live)void checkPlanner()
+  // A backend started after the page loads switches the chat to live without a reload.
+  if(!live&&canConnect){
+    const retry=window.setInterval(async()=>{
+      if(!await liveMode())return
+      window.clearInterval(retry);live=true;showMode();void checkPlanner()
+      try{await catalogue();await refresh();status('Connected to the local backend.')}catch(e){status(reason(e),true)}
+      buttons()
+    },5000)
+  }
   try{
     await catalogue()
     if(live)await refresh()

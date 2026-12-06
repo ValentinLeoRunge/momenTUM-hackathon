@@ -8,7 +8,7 @@ from shapely.geometry import LineString, shape
 
 from backend import candidates
 from backend.cache import load_cache
-from backend.geoio import ROOT, boundary, feature, metric
+from backend.geoio import ROOT, boundary, design_area, feature, metric
 
 
 @lru_cache(maxsize=1)
@@ -25,20 +25,22 @@ def test_suggestions_repeat_and_housing_cells_meet_every_screen():
     assert digest(sites) == digest(candidates.suggest())
     assert len({f["id"] for f in sites}) == len(sites)
     assert {f["properties"]["kind"] for f in sites} == {"housing", "energy", "green", "clear", "anchor"}
-    city = boundary()
+    city = design_area()
+    official = boundary()
     bands, tx = candidates.source_data()
-    density = candidates.housing_density(bands, tx, city)
+    density = candidates.housing_density(bands, tx, official)
     allocated = set()
     for site in sites:
         geom = shape(site["geometry"])
-        assert geom.is_valid and city.covers(geom)
+        assert geom.is_valid and city.covers(geom) and official.covers(geom)
         p = site["properties"]
         if p["kind"] != "housing":
             continue
         cells = set(map(tuple, p["cells"]))
         assert not cells & allocated
         allocated.update(cells)
-        assert geom.geom_type == "Polygon" and 10000 <= metric(geom).area <= 60000
+        assert geom.geom_type == "Polygon" and 10000 <= metric(geom).area <= candidates.HOUSING_MAX_M2
+        assert p["urban_distance_m"] <= candidates.URBAN_REACH_CELLS * 100
         connected = {min(cells)}
         while True:
             reached = connected | {(r + dr, c + dc) for r, c in connected for dr, dc in candidates.NEIGHBORS} & cells

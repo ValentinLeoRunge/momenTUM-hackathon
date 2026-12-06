@@ -11,14 +11,18 @@ from shapely import prepare, union_all
 from shapely.geometry import LineString, box, shape
 
 from .cache import load_cache
-from .geoio import BASE, DATA, LL_TO_M, boundary, feature, lonlat, metric, read
+from .geoio import BASE, DATA, LL_TO_M, boundary, design_area, inside_design_area, feature, lonlat, metric, read
 
 
 NEIGHBORS = ((-1, 0), (0, -1), (0, 1), (1, 0))
 ZONE_LIMIT = 0.2
 SLOPE_LIMIT = 18
+# New homes extend the existing city: empty land within this many 100 m cells of built-up cells.
+URBAN_BUILT_M2 = 1000
+URBAN_REACH_CELLS = 10
+HOUSING_MAX_M2 = 120000
 ANCHOR_HAZARDS = ("wildfire", "landslide", "flood_coast", "flood_river")
-LIMITS = {"housing": 15, "green": 15, "energy": 15, "clear": 20, "anchor": 3}
+LIMITS = {"housing": 25, "green": 15, "energy": 15, "clear": 20, "anchor": 3}
 
 
 @lru_cache(maxsize=1)
@@ -100,6 +104,21 @@ def _rank(mask, scores):
     return zip(rows[order].tolist(), cols[order].tolist())
 
 
+def urban_distance(built, reach=URBAN_REACH_CELLS):
+    """Cell steps to the nearest built-up cell, or infinity beyond *reach*."""
+    urban = np.nan_to_num(built) >= URBAN_BUILT_M2
+    distance = np.where(urban, 0., np.inf)
+    front = urban.copy()
+    for step in range(1, reach + 1):
+        grown = front.copy()
+        grown[1:] |= front[:-1]; grown[:-1] |= front[1:]
+        grown[:, 1:] |= front[:, :-1]; grown[:, :-1] |= front[:, 1:]
+        new = grown & ~np.isfinite(distance)
+        distance[new] = step
+        front = grown
+    return distance
+
+
 def _housing(bands, tx, city, available, inside, hazards, ratio):
     population = bands["population"]
     areas = _cell_areas(tx, population.shape)
@@ -118,8 +137,11 @@ def _housing(bands, tx, city, available, inside, hazards, ratio):
     fringe = geometry_mask([city.boundary], population.shape, tx, invert=True, all_touched=True)
     for r, c in zip(*np.where(fringe & safe)):
         safe[r, c] = city.covers(_cell(tx, r, c))
+    distance = urban_distance(bands["built_surface"])
+    safe &= np.isfinite(distance)
     sites = []
-    for seed in _rank(safe, -bands["slope"]):
+    # Closest to the existing city first, then flattest.
+    for seed in _rank(safe, -(distance * 100 + bands["slope"])):
         if not safe[seed]:
             continue
         pending = deque([seed])
@@ -128,7 +150,7 @@ def _housing(bands, tx, city, available, inside, hazards, ratio):
         area = 0.
         while pending:
             r, c = pending.popleft()
-            if area + areas[r, c] > 60000:
+            if area + areas[r, c] > HOUSING_MAX_M2:
                 continue
             safe[r, c] = False
             cells.append((r, c))
@@ -144,7 +166,7 @@ def _housing(bands, tx, city, available, inside, hazards, ratio):
         actual_area = metric(geom).area
         residents = math.fsum(population[cell] for cell in cells)
         capacity = actual_area * density - residents
-        if capacity <= 0 or not 10000 <= actual_area <= 60000 or not city.covers(geom):
+        if capacity <= 0 or not 10000 <= actual_area <= HOUSING_MAX_M2 or not city.covers(geom):
             continue
         shares = {h: math.fsum(z[cell] * areas[cell] for cell in cells) / area
                   for h, z in zones.items()}
@@ -153,6 +175,7 @@ def _housing(bands, tx, city, available, inside, hazards, ratio):
         sites.append(_site("housing", ident, geom, capacity, capacity=capacity, area_m2=actual_area,
                            existing_residents=residents, density_residents_ha=density * 10000,
                            cells=sorted(cells), zone_shares=shares, built_m2_per_resident=ratio,
+                           urban_distance_m=float(distance[seed]) * 100,
                            accepted_risks_required=risks))
         if len(sites) == LIMITS["housing"]:
             break
@@ -291,15 +314,17 @@ def suggest(used_features=(), issue=None):
     bands, tx = source_data()
     cache = load_cache()
     blocks = {f["id"]: shape(f["geometry"]) for f in read(DATA / "blocks.geojson")["features"]}
-    city = boundary()
+    # Density is a citywide reference; placement is limited to the rendered design area.
+    inside = geometry_mask([boundary()], bands["population"].shape, tx, invert=True)
+    city = design_area()
     prepare(city)
     population = bands["population"]
-    inside = geometry_mask([city], population.shape, tx, invert=True)
+    design = geometry_mask([city], population.shape, tx, invert=True)
     used = list(used_features)
     cleared = [f for f in used if f["properties"].get("effect_class") == "relocate_out"]
     occupied = union_all([shape(f["geometry"]) for f in used])
     other_used = union_all([shape(f["geometry"]) for f in used if f["properties"].get("effect_class") != "relocate_out"])
-    available = inside & np.isfinite(population) & (bands["land_cover:water"] == 0)
+    available = design & np.isfinite(population) & (bands["land_cover:water"] == 0)
     if not occupied.is_empty:
         available &= geometry_mask([occupied], population.shape, tx, all_touched=True)
     numbers = read(BASE / "numbers.json")
@@ -308,8 +333,8 @@ def suggest(used_features=(), issue=None):
     west, north = tx @ (0, 0)
     east, south = tx @ (population.shape[1], population.shape[0])
     extent = box(west, south, east, north)
-    mainland_blocks = {ident: g for ident, g in blocks.items() if extent.covers(g)}
+    mainland_blocks = {ident: g for ident, g in blocks.items() if extent.covers(g) and inside_design_area(g, city)}
     sites += _block_sites(mainland_blocks, cache, occupied, city, issue, hazards)
     sites += _green(bands, tx, city, available, blocks, cache, cleared, other_used)
-    sites += _anchors(bands, tx, inside, city, occupied, issue)
+    sites += _anchors(bands, tx, design, city, occupied, issue)
     return sorted(sites, key=lambda f: (f["properties"]["kind"], -f["properties"]["score"], f["id"]))

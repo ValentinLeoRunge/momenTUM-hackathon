@@ -10,20 +10,38 @@ from .tokens import validate_text
 
 REQUEST = load(ROOT/"schemas/request.schema.json")
 AUTHOR = "Planner (AI-written)"
+# Screened density reflects today's typical low-rise fabric. Taller housing on the same
+# land holds proportionally more residents (design assumption, see docs/decisions.md).
+REFERENCE_HEIGHT_M = 12
+MAX_FLOOR_FACTOR = 5
 
-def planner_context(req, issue, feedback, candidates, cache, previous, numbers, headlines):
+# Replies are read by residents. Longer text goes back to the planner for a shorter repair.
+WORD_LIMITS = {"headline": 12, "explanation": 75, "limits": 40, "type": 8, "rationale": 40}
+
+def check_length(field, text):
+    words = len(text.split())
+    if words > WORD_LIMITS[field]:
+        raise ValueError(f"{field} has {words} words; keep it to {WORD_LIMITS[field]} plain words")
+
+def floor_factor(height_m):
+    return min(MAX_FLOOR_FACTOR, max(1., height_m / REFERENCE_HEIGHT_M))
+
+def planner_context(req, issue, feedback, candidates, cache, previous, numbers, headlines, allowed=None):
     from .round_analyst import planner_ideas
     cards=planner_ideas(feedback["findings"])
-    sites=[{"id":f["id"],**{k:v for k,v in f["properties"].items() if k in ("kind","capacity","zone_shares","centroid","built_m2_per_resident","accepted_risks_required","hazard","resource","basis")}} for f in candidates]
+    sites=[{"id":f["id"],**{k:v for k,v in f["properties"].items() if k in ("kind","capacity","zone_shares","centroid","built_m2_per_resident","accepted_risks_required","hazard","resource","basis","urban_distance_m","score")}} for f in candidates]
     columns=["population.mean","greenness.mean","slope.mean"]+sorted({
         k for block in cache["blocks"].values() for k in block["metrics"] if k.endswith(".zone_share")
     })
     blocks={"columns":["id","centroid",*columns],"rows":[
         [bid,b.get("centroid"),*[b["metrics"].get(k,{}).get("value") for k in columns]]
-        for bid,b in sorted(cache["blocks"].items())]}
+        for bid,b in sorted(cache["blocks"].items()) if allowed is None or bid in allowed]}
     return {"request":req,"issue":issue,"findings":cards,"candidates":sites,"block_index":blocks,
             "ledger":{k:v["value"] for k,v in previous.items()},"evidence_keys":sorted(numbers),
-            "earlier_headlines":headlines,"suggested_capacity_design_input":sum(s.get("capacity",0) for s in sites if s["kind"]=="housing")}
+            "earlier_headlines":headlines,"suggested_capacity_design_input":sum(s.get("capacity",0) for s in sites if s["kind"]=="housing"),
+            "housing_rules":{"capacity_quoted_at_height_m":REFERENCE_HEIGHT_M,"capacity_multiplier":"height_m / "+str(REFERENCE_HEIGHT_M),
+                             "max_multiplier":MAX_FLOOR_FACTOR,"height_m_range":[6,60]},
+            "text_limits_words":WORD_LIMITS}
 
 def raster_screen(g):
     """Area-weighted exposure to occupied land on the same grid as the C3 candidates."""
@@ -54,7 +72,8 @@ def local_proposal(plan,number,previous,existing,candidates,blocks,city,feedback
     numbers=load(BASE/"numbers.json") if numbers is None else numbers
     findings={f["id"]:f for f in feedback["findings"]}
     keys={"n":numbers,"l":previous,"f":{f"{i}.{k}" for i,f in findings.items() if f["source"]=="toolkit" for k in f["metrics"]}}
-    for field in ("headline","explanation","limits"):validate_text(plan["reply"][field],keys)
+    for field in ("headline","explanation","limits"):
+        validate_text(plan["reply"][field],keys);check_length(field,plan["reply"][field])
     if not plan["interventions"]:raise ValueError("The proposal has no interventions")
     index={f["id"]:f["properties"] for f in candidates}
     features=[];ids=set();moved=capacity=0.
@@ -64,6 +83,7 @@ def local_proposal(plan,number,previous,existing,candidates,blocks,city,feedback
         ids.add(ident)
         validate_text(change["type"],keys)
         validate_text(change["rationale"],keys)
+        check_length("type",change["type"]);check_length("rationale",change["rationale"])
         if not change["answers_findings"] or set(change["answers_findings"])-findings.keys():
             raise ValueError(f"{ident} must answer an existing finding")
         source=change["geometry"];refs=source["ids"] or []
@@ -89,9 +109,14 @@ def local_proposal(plan,number,previous,existing,candidates,blocks,city,feedback
             p["height_m"]=min(60,max(6,change["height_m"]))
             share=change["residents_share"]
             if share is not None and not 0<share<=1:raise ValueError("Invalid residents_share")
+            factor=p["floor_factor"]=floor_factor(p["height_m"])
             if source["source"]=="candidate":
-                p["capacity"]=sum(index[i]["capacity"] for i in refs)
-            else:p["capacity"]=screen(g)["capacity"]
+                # Capacity at reference height plus existing residents is the gross design capacity.
+                p["capacity"]=sum((index[i]["capacity"]+index[i].get("existing_residents",0))*factor
+                                  -index[i].get("existing_residents",0) for i in refs)
+            else:
+                screened=screen(g)
+                p["capacity"]=(screened["capacity"]+screened["population"])*factor-screened["population"]
             if p["capacity"]<=0:raise ValueError("No housing capacity")
             capacity+=p["capacity"]
         elif category=="relocate_out":
@@ -144,15 +169,18 @@ async def plan_city_round(client, req, state, existing, previous, numbers, city_
     from .round_analyst import with_analyst
     validate(req,REQUEST)
     cache,blocks,candidates,city,issues=city_data
+    from .geoio import inside_design_area
+    # The planner and the feedback only see blocks inside the rendered design area.
+    allowed={f["id"] for f in blocks if inside_design_area(shape(f["geometry"]),shape(city) if isinstance(city,dict) else city)}
     issue=next((x for x in issues if x["id"]==req["issue"]),None)
     async def feedback_step():
         nonlocal cache
         stage("feedback")
-        cache,feedback=await prepare_feedback(client,req,state,existing,cache,candidates,numbers,blocks,issue=issue)
+        cache,feedback=await prepare_feedback(client,req,state,existing,cache,candidates,numbers,blocks,issue=issue,allowed=allowed)
         return feedback
     feedback,analyses=await with_analyst(feedback_step,client=client,request=req,state=state,headlines=headlines,stage=stage,enabled=analyst,store=store)
     usable=[dict(f,geometry=cache["blocks"][f["id"]].get("remaining_geometry",f["geometry"])) for f in blocks if f["id"] in cache["blocks"]]
-    ctx=planner_context(req,issue,feedback,candidates,cache,previous,numbers,list(headlines))
+    ctx=planner_context(req,issue,feedback,candidates,cache,previous,numbers,list(headlines),allowed)
     no=state["head"]+1
     def check(plan):
         return local_proposal(plan,no,previous,existing,candidates,usable,city,feedback,numbers=numbers,screen=screen)
