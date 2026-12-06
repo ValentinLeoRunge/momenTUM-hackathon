@@ -15,12 +15,12 @@ for(const [width,height] of [[1280,720],[1920,1080]])test('keeps map and switche
     for(let i=0;i<200;i++){
       const op=random()
       if(op<.25)t.setWorld(random()<.5?'original':'utopia')
-      else if(op<.5)await t.loadUtopia(choice(['demo','archive']))
+      else if(op<.5)await t.loadUtopia(choice(['current-best','archive']))
       else if(op<.75)t.setHazard(choice(ids),random()<.5)
       else t.setAll(random()<.5)
       if(i%13===0)await new Promise(requestAnimationFrame)
     }
-    await t.loadUtopia('demo')
+    await t.loadUtopia('current-best')
     t.setWorld('utopia')
     t.setAll(true)
     const bounds=t.map.getSource('dem').bounds
@@ -36,7 +36,7 @@ for(const [width,height] of [[1280,720],[1920,1080]])test('keeps map and switche
   await idle(page)
   const switches=page.getByRole('switch')
   await expect(page.getByRole('switch',{checked:true})).toHaveCount(await switches.count())
-  await expect(page.locator('#city-picker')).toHaveValue('demo')
+  await expect(page.locator('#city-picker')).toHaveValue('current-best')
   await expect(page.locator('#utopia')).toHaveAttribute('aria-pressed','true')
   expect(await buildingData(page)).toEqual(expectedBuildings(2))
   const start=Date.now()

@@ -1,9 +1,0 @@
-{
-  "constraints": {
-    "keep_historic_core": false,
-    "max_relocated_share": null
-  },
-  "goal": "safety",
-  "issue": null,
-  "text": "The cerros with a single road out are death traps in a fire. Fix that."
-}
