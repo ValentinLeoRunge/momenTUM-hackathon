@@ -102,5 +102,3 @@
 /* Markers stay round: they are map symbols, not UI. */
 .change-pin,.change-cluster{border-radius:50%}
 .change-pin sup{border-radius:8px}
-#views .refuge-toggle{color:var(--accent-ink);background:var(--accent-soft)}
-#views .refuge-toggle[aria-pressed="true"]{color:#23586c;background:#dbf0f5}

@@ -39,10 +39,6 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
   const clusters:maplibregl.Marker[]=[]
   let city:City|null=null,visible=false,popup:maplibregl.Popup|null=null
   let frame=0,shown:City|null=null
-  let shelterMode=false
-  const mode=el('button','Show clean-air mode','refuge-toggle')
-  mode.type='button';mode.hidden=true;mode.setAttribute('aria-pressed','false')
-  document.querySelector('#views')?.append(mode)
   map.addSource('interventions',{type:'geojson',data:empty})
   map.addSource('civic-architecture',{type:'geojson',data:empty})
   // Homes taken down in the utopia stay visible as low red ghosts.
@@ -69,17 +65,11 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
       'fill-extrusion-vertical-gradient':true,
     }})
   }
-  function setShelterMode(on:boolean){
-    shelterMode=on
-    mode.textContent=on?'Show everyday mode':'Show clean-air mode'
-    mode.setAttribute('aria-pressed',String(on))
-    for(const id of architectureLayers)map.setFilter(id,['all',
-      ['==',['get','glazed'],id==='civic-glazing'],
-      ['in',['get','mode'],['literal',['always',on?'shelter':'daily']]],
-    ])
-  }
-  setShelterMode(false)
-  mode.onclick=()=>setShelterMode(!shelterMode)
+  // The map shows the interchanges in their everyday, open state.
+  for(const id of architectureLayers)map.setFilter(id,['all',
+    ['==',['get','glazed'],id==='civic-glazing'],
+    ['in',['get','mode'],['literal',['always','daily']]],
+  ])
   const key=(id:string,round:number)=>round+'/'+id
   function focus(id='',round=-1){
     map.setFilter('intervention-focus',['all',['==',['get','intervention_id'],id],['==',['get','round'],round]])
@@ -141,8 +131,6 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
   function refresh(next:City|null,on:boolean){
     if(city===next&&visible===(on&&!!next))return
     city=next;visible=on&&!!city;clear()
-    mode.hidden=!visible||!city?.interventions.features.some(f=>f.properties?.design_kind==='convertible_interchange')
-    if(mode.hidden)setShelterMode(false)
     if(!frame)frame=requestAnimationFrame(updateSources)
     document.querySelector<HTMLElement>('#building')!.hidden=true
     for(const point of (visible?city?.markers.features:[])??[]){

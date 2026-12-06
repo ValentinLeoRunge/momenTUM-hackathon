@@ -54,7 +54,7 @@ For the next design, PangeAI recommended guaranteeing school, care and job acces
 
 ## Round four · Garden terraces and convertible stations
 
-The 3D map adds 19 pairs of feeder platforms, four inland interchanges with convertible clean-air bays, four waterfront stations with elevated public refuges, and terminals and cabins along the four cableway corridors. Each of the 54 modeled platforms shows benches and separate waste and recycling bins. The feeder-stop cards link to their assigned shared refuge. At the inland interchanges, choose **Show clean-air mode** in the map toolbar to see the transparent panels in their closed position. The boarding platform remains visible and open.
+The 3D map adds 19 pairs of feeder platforms, four inland interchanges with convertible clean-air bays, four waterfront stations with elevated public refuges, and terminals and cabins along the four cableway corridors. Each of the 54 modeled platforms shows benches and separate waste and recycling bins. The feeder-stop cards link to their assigned shared refuge.
 
 The new housing is drawn as bold stepped blocks with planted roofs, solar panels and bridges. The 3D additions express the intended architecture. The recorded housing footprint, residents and 24 m scoring input for Round 3 remain the basis of the housing ledger. The waterfront gets normally stowed flood controls at Las Torpederas and Caleta Portales, with independent access to the raised refuges. A breakwater energy concept shows wave chambers and the option to place tidal turbines where local measurements support them.
 

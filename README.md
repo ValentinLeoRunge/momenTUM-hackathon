@@ -49,7 +49,7 @@ A failed lock goes back to the planner for repair. A rejected round is never ren
 
 **An honest result.** The saved demo is four accepted rounds: two for safety, two for quality of living. It moves 5,357 residents out of the wildfire and landslide zones into screened housing, which cuts both exposures by exactly that number. It then turns the cleared slopes into about 28 ha of parks and sites a 6.7 ha solar field on above-average sun. River-flood exposure rises by about 878 residents and stays below the counting threshold. Shaking is regional, so moving people within the city cannot change it, and the demo says so. → [Demo run](docs/qa/demo_run.md) · [Independent receipt re-runs](docs/qa/rerun_utopia.md) · [Site rules](docs/qa/site_rules.md) · [Decisions](docs/decisions.md)
 
-**Valparaíso 2100 — Current best.** The latest saved design rehouses about 44,037 residents and combines terraced housing with landscaped refuges, cableway stations, and convertible clean-air bays. Use **Show clean-air mode** in the atlas to see the inland bays enclosed. The exposure ledger measures the relocation. Refuge access and performance are shown as design targets. [Current design and evidence](docs/current-best.md)
+**Valparaíso 2100 — Current best.** The latest saved design rehouses about 44,037 residents and combines terraced housing with landscaped refuges, cableway stations, and convertible clean-air bays. The exposure ledger measures the relocation. Refuge access and performance are shown as design targets. [Current design and evidence](docs/current-best.md)
 
 ### Where things live
 
