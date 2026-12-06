@@ -1,0 +1,38 @@
+[
+  {
+    "center": [
+      -71.66534757884513,
+      -33.101570746878195
+    ],
+    "id": "flood_coast",
+    "label": "Coastal exposure",
+    "zoom": 15.1
+  },
+  {
+    "center": [
+      -71.58988909497909,
+      -33.06473982022929
+    ],
+    "id": "landslide",
+    "label": "Landslide zone",
+    "zoom": 15.1
+  },
+  {
+    "center": [
+      -71.60695708537736,
+      -33.04946846039926
+    ],
+    "id": "wildfire",
+    "label": "Wildland edge",
+    "zoom": 15.1
+  },
+  {
+    "center": [
+      -71.66444926356101,
+      -33.124926944265304
+    ],
+    "id": "western",
+    "label": "Western hills",
+    "zoom": 15.1
+  }
+]

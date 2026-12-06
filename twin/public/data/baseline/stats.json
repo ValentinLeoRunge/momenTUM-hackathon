@@ -1,0 +1,18 @@
+{
+  "building_count": 82699,
+  "display_only": true,
+  "height_sources": {
+    "default_6m": 1084,
+    "footprint": 419,
+    "ghsl_100m": 81196
+  },
+  "tagged": {
+    "flood_coast": 24,
+    "flood_river": 34,
+    "hot_days": 0,
+    "landslide": 37984,
+    "liquefaction": 2,
+    "quake_pga": 82699,
+    "wildfire": 72116
+  }
+}
