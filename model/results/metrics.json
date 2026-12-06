@@ -1,0 +1,112 @@
+{
+  "scene": "S2C_19HBD_20260502_0_L2A",
+  "sklearn": "1.7.2",
+  "seed": 42,
+  "training_core_pixels": 1302442,
+  "held_out_core_pixels": 428315,
+  "per_class": {
+    "building": {
+      "training_positive": 62395,
+      "training_negative": 1221191,
+      "average_precision": 0.6313067521693289,
+      "pretrained_average_precision": 0.49455943534750146,
+      "report": {
+        "negative": {
+          "precision": 0.9963294187539119,
+          "recall": 0.9287126950536954,
+          "f1-score": 0.9613335448771425,
+          "support": 404504.0
+        },
+        "positive": {
+          "precision": 0.36575387660838005,
+          "recall": 0.9231666018986288,
+          "f1-score": 0.5239295503954126,
+          "support": 18013.0
+        },
+        "accuracy": 0.9284762506597367,
+        "macro avg": {
+          "precision": 0.681041647681146,
+          "recall": 0.9259396484761621,
+          "f1-score": 0.7426315476362775,
+          "support": 422517.0
+        },
+        "weighted avg": {
+          "precision": 0.9694463412903602,
+          "recall": 0.9284762506597367,
+          "f1-score": 0.9426858735346891,
+          "support": 422517.0
+        }
+      }
+    },
+    "populated_built_area": {
+      "training_positive": 101731,
+      "training_negative": 1109190,
+      "average_precision": 0.9184807698366158,
+      "pretrained_average_precision": 0.8933688395068564,
+      "report": {
+        "negative": {
+          "precision": 0.9948562518326487,
+          "recall": 0.9789846962853098,
+          "f1-score": 0.9868566628700046,
+          "support": 370825.0
+        },
+        "positive": {
+          "precision": 0.7556133968891119,
+          "recall": 0.9277298629293085,
+          "f1-score": 0.8328724507431732,
+          "support": 25972.0
+        },
+        "accuracy": 0.9756298560725005,
+        "macro avg": {
+          "precision": 0.8752348243608803,
+          "recall": 0.9533572796073091,
+          "f1-score": 0.9098645568065888,
+          "support": 396797.0
+        },
+        "weighted avg": {
+          "precision": 0.9791968203636772,
+          "recall": 0.9756298560725005,
+          "f1-score": 0.9767777611712568,
+          "support": 396797.0
+        }
+      }
+    },
+    "vegetated_land": {
+      "training_positive": 1090975,
+      "training_negative": 64977,
+      "average_precision": 0.999819769774674,
+      "pretrained_average_precision": 0.8817612617604431,
+      "report": {
+        "negative": {
+          "precision": 0.6208583073603452,
+          "recall": 0.9773550724637681,
+          "f1-score": 0.7593466850423717,
+          "support": 13248.0
+        },
+        "positive": {
+          "precision": 0.9991751307417774,
+          "recall": 0.9787046089291438,
+          "f1-score": 0.9888339376458343,
+          "support": 371301.0
+        },
+        "accuracy": 0.9786581163908891,
+        "macro avg": {
+          "precision": 0.8100167190510613,
+          "recall": 0.9780298406964559,
+          "f1-score": 0.874090311344103,
+          "support": 384549.0
+        },
+        "weighted avg": {
+          "precision": 0.9861418338767297,
+          "recall": 0.9786581163908891,
+          "f1-score": 0.9809279305505338,
+          "support": 384549.0
+        }
+      }
+    }
+  },
+  "sources": {
+    "raw_manifest": "data/raw/manifest.json",
+    "receipts": "receipts.json"
+  }
+}

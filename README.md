@@ -135,6 +135,10 @@ python scripts/pick_rerun.py --utopia demo --n 5
 
 To regenerate the baseline atlas from PangeAI (the first run downloads a full Sentinel-2 scene), run `python scripts/build_data.py`, then `python scripts/test_boundary.py` and `python scripts/test_raw.py`.
 
+## Satellite model bonus
+
+Open the [offline Valparaíso Hazard Atlas](model/advanced/results/judge.html) to inspect model polygons over 2019 and 2026 satellite imagery with toggleable PangeAI hazards. See the [multispectral model, validation and receipts](model/advanced/README.md), or use the [original RGB detector](model/README.md) and its [ten building examples](model/results/JUDGES.md) as a lightweight fallback.
+
 ## Known limits
 
 The hazard maps are fixed worst-case layers, so seawalls, firebreaks and evacuation routes are drawn and explained but never change a count. Landslide and liquefaction come as 1 km classes, quake shaking on a 5 km grid and heat on a ~28 km grid, so relocation barely moves them. Wildfire, at 10 m, is where relocation really pays off. Building exposure uses each footprint's centroid. The saved demo predates the built-area ledger term, so its ledger counts residents only. GitHub Pages publishing waits on an admin switching the Pages source to GitHub Actions; until then, run the twin locally. Licences and per-layer caveats are in [`docs/layers.md`](docs/layers.md).
