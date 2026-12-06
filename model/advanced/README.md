@@ -8,11 +8,18 @@ Building AP was **0.642** on spatially held-out pixels, with **0.554 precision**
 
 ## Headline finding
 
-Where did 2019–2026 new built-surface evidence appear in hazard zones **outside the checked-in Overture footprint export**? The map shows the held-out candidate area in each zone. The [judge gallery](JUDGES.md#headline-finding) gives the area and home-footprint equivalents side by side; [headline.json](results/headline.json) traces each number to its source and calculation.
+**New and unmapped, April 2019–May 2026.** We excluded every cell touched by a checked-in Overture footprint, including already-mapped new construction. In the paired, held-out coverage below, the team's AI agent saw new buildings or settlement in **8 of 15** candidate clusters (**53.3%; Wilson 95% interval 30.1%–75.2%**). The seeded draw covered all 15 eligible clusters; unclear cases counted as not confirmed. This was a two-date visual audit, not field truth.
+
+| Hazard | Held-out zone screened | Raw candidate area | Audit-adjusted area (95% range) | Audit-adjusted home equivalents (95% range) |
+| --- | ---: | ---: | ---: | ---: |
+| Wildfire | 52.6% (945,760 / 1,797,028 cells) | 19.33 ha | 10.31 ha (5.82–14.53) | 441 (249–622) |
+| Landslide | 49.8% (672,958 / 1,350,700 cells) | 6.27 ha | 3.34 ha (1.89–4.71) | 132 (75–186) |
 
 ![Map of candidate cells in wildfire and landslide zones](results/headline.png)
 
-The home-equivalent estimate applies the median GHSL building coverage of existing settled areas in each zone, then divides by the median footprint area in the Overture export. It assumes one such footprint per home and is **not a count of actual homes**, permits, or missing official records. The evidence can include roads, other built surfaces, and model errors. Zones overlap, and the analysis does not extrapolate beyond clear held-out pixels. It is separate from the canonical judge finds.
+The adjustment applies the same cluster-level confirmation share to both zones, not a measured pixel-level precision. The Wilson range is a binomial reference, not uncertainty about the labels of this fully reviewed pool or all sources of error. The home-equivalent scenario applies median GHSL building coverage for settled areas in each zone and divides by the median Overture footprint. It is **not a count of actual homes**, permits, or missing official records. Zones overlap; do not add the figures or extrapolate them to the whole zones.
+
+See the [judge gallery](JUDGES.md#headline-finding), [audit labels and chips](results/audit.csv), [montage](results/audit_montage.png), and [results and receipts](results/headline.json). The headline analysis is separate from the canonical judge finds.
 
 ## Architecture
 
@@ -45,7 +52,7 @@ On the **same clear pixels of the original RGB holdout**, building AP improved *
 
 ## From imagery to hazard finds
 
-1. **Score only held-out pixels.** Each pixel is scored by the single fold model that used neither that block's imagery nor its labels for fitting or calibration. The rasters store the mean and spread of eight dropout passes. Calibrated scores can saturate, so a small spread does not tell us how likely the prediction is to be right. We retain it as an internal screen, not as a per-find uncertainty estimate. The metrics table reports deterministic fold predictions before this screen.
+1. **Score only held-out pixels.** Each pixel is scored by the single fold model that used neither that block's imagery nor its labels for fitting or calibration. We assemble all four folds into one mosaic before polygonizing. The 110 m validation margins on both sides of a block boundary remain unscored, so an outline can stop at a straight edge even when development continues. The rasters store the mean and spread of eight dropout passes. Calibrated scores can saturate, so a small spread does not tell us how likely the prediction is to be right. We retain it as an internal screen, not as a per-find uncertainty estimate. The metrics table reports deterministic fold predictions before this screen.
 2. **Detect change.** On paired clear imagery, combine a predicted transition from vegetation or bare ground to built-up, or from vegetation to bare ground near development, with NDVI/NDBI corroboration and water exclusion. Pair the dropout settings between dates. These evidence scores are **not probabilities** or proof of active construction. Seasons, shadows or earthworks can mimic development, and the exact date of any change is unknown.
 3. **Screen and group eligible land pixels.** Exclude water flagged by either scene's classification or spectral indices, or by the checked-in land-cover export. Each 10 m pixel still needs a score **≥0.9** and dropout spread **<0.1**, and a find needs **≥30** eligible pixels. Group nearby building or change support by dilating by two pixels and then removing all added cells. For populated areas, clip to low-vegetation image support and reject connected components that touch a validation tile margin. For vegetated open space, require nearby developed support on all four sides. These outlines are not parcel or neighbourhood boundaries; open space is not verified park use, and built-up is not proof of habitability.
 4. **Intersect hazards and inspect evidence.** Require local hazard overlap, prefer qualifying flood and landslide zones as primary, and rank by mean score × zoned fraction × a documented editorial priority, not comparable hazard severity. Wildfire covers **61.7%** of the mainland grid, landslide **46.4%**, and quake shaking almost all of it; overlap alone is not strong evidence. The shortlist reserves space for buildings and limits vegetated open-space entries without easing the gates. See [receipts](results/receipts.json) for coverage counts and the selection rules.

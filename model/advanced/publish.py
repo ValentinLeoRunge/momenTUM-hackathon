@@ -470,7 +470,7 @@ def run(cache, output, threads):
     points, projected = export_polygons(output, selected, tx, crs, earlier_rgb, latest_rgb, archive_valid, clear, zones)
     receipts(output, now, old, valid, clear, archive_valid, temporal, points, zones, tx, crs)
     from model.advanced.headline import run as run_headline
-    headline = run_headline(output, latest_rgb, valid, water, zones, tx, crs)
+    headline = run_headline(output, (earlier_rgb, latest_rgb), (archive_valid, clear), valid, water, zones, tx, crs)
     from model.advanced.judge import render
     render(output, points, projected, earlier_rgb, latest_rgb, zones, tx, valid, headline)
     counts = Counter(f['properties']['class_name'] for f in points)

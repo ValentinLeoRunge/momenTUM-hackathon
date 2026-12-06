@@ -70,7 +70,9 @@ def judge_markdown(output, features, headline):
              'shows the same finds. Download the HTML and open it in a browser for the interactive layers.', '',
              'Each chip shows April 2019, May 2026, then May 2026 with the primary hazard in orange and the '
              'model support outlined. Building and change clusters may be disconnected where intervening cells '
-             'fail the quality gates. Populated outlines follow low-vegetation image support and do not touch the '
+             'fail the quality gates. The four held-out folds are mosaicked before polygonizing, but unscored '
+             'validation margins can still cut off real development. '
+             'Populated outlines follow low-vegetation image support and do not touch the '
              'validation tile margins; they are not administrative neighbourhood boundaries.', '',
              'Every outlined pixel is held out from its scoring model and scores at least 0.9. Each find '
              'contains at least 30 eligible pixels. Scores are against weak labels or are uncalibrated change '
