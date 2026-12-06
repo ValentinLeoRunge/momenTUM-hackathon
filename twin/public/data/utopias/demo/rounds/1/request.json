@@ -1,9 +1,0 @@
-{
-  "constraints": {
-    "keep_historic_core": false,
-    "max_relocated_share": null
-  },
-  "goal": "safety",
-  "issue": "wildfire",
-  "text": "Protect exposed families and give them safer routes to shelter."
-}

@@ -1,9 +1,0 @@
-{
-  "constraints": {
-    "keep_historic_core": false,
-    "max_relocated_share": null
-  },
-  "goal": "quality",
-  "issue": "green",
-  "text": "Turn the cleared slopes into parks that also slow fire and runoff."
-}

@@ -1,9 +1,0 @@
-{
-  "constraints": {
-    "keep_historic_core": false,
-    "max_relocated_share": null
-  },
-  "goal": "quality",
-  "issue": "solar",
-  "text": "Site solar on a screened energy candidate with a clear setback from the municipal boundary. Keep the array on land with above-average solar yield and outside the residential sites."
-}

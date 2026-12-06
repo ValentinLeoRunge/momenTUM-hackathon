@@ -59,7 +59,6 @@ A failed lock goes back to the planner for repair. A rejected round is never ren
 | Backend: round engine, planner, locks, ledger | [`backend/`](backend/) |
 | City boundary | [official](twin/public/data/baseline/boundary.geojson) · [rendered mainland extent](twin/public/data/baseline/extent.geojson) |
 | Tool-call log and receipts | [`log/calls.jsonl`](log/calls.jsonl) · [raw PangeAI responses](data/README.md) · [baseline numbers](twin/public/data/baseline/numbers.json) |
-| Saved demo utopia | [`twin/public/data/utopias/demo/`](twin/public/data/utopias/demo/) · [the requests that built it](demo/requests.yaml) |
 | Latest saved city | [`twin/public/data/utopias/current-best/`](twin/public/data/utopias/current-best/) · [Round 4 design and evidence](docs/current-best.md) |
 | Data layers, terms and caveats | [`docs/layers.md`](docs/layers.md) |
 | Build plans and progress | [`BUILD.md`](BUILD.md) · [`UTOPIA_CHAT_BUILD.md`](UTOPIA_CHAT_BUILD.md) · [`docs/PROGRESS.md`](docs/PROGRESS.md) |

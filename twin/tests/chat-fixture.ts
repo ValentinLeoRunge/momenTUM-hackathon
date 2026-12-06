@@ -91,7 +91,7 @@ export async function routeCity(page:Page,mode:Mode){
   const jobs=new Map<string,{poll:number;fail:boolean}>()
   const saved=new Map([
     ['archive',{head:1 as RoundNumber,requests:[] as Request[],meta:{...originalMeta,slug:'archive',name:'First fixture round',rounds:1}}],
-    ['demo',{head:2 as RoundNumber,requests:[] as Request[],meta:{...originalMeta,slug:'demo',name:'Fixture demo'}}]
+    ['current-best',{head:2 as RoundNumber,requests:[] as Request[],meta:{...originalMeta,slug:'current-best',name:'Fixture current best'}}]
   ])
   const posted:Request[]=[]
   function cityFile(slug:string,path:string){

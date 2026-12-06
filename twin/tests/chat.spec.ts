@@ -99,7 +99,7 @@ test('replays the demo and other saved utopias with the same map and thread',asy
   await routeCity(page,'replay')
   const errors=await load(page,'default')
   await expect(page.locator('#chat-mode')).toHaveText('Replay')
-  await expect(page.locator('#city-picker')).toHaveValue('demo')
+  await expect(page.locator('#city-picker')).toHaveValue('current-best')
   expect(await world(page)).toBe('utopia')
   await openChat(page)
   await expect(page.locator('.chat-round')).toHaveCount(2)

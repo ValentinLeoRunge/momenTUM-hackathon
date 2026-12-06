@@ -392,7 +392,7 @@ export async function cityChat(map:CityMap,buildings:Shapes,baseline:Numbers,set
     await catalogue()
     if(live)await refresh()
     else if(saved.length){
-      const preferred=saved.find(v=>v.slug==='current-best')??saved.find(v=>v.slug==='demo')??saved[0]
+      const preferred=saved.find(v=>v.slug==='current-best')??saved[0]
       await loadUtopia(preferred.slug)
     }
   }catch(e){status('City data unavailable · '+reason(e),true)}

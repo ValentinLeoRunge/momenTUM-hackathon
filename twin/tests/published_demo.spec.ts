@@ -2,9 +2,7 @@ import {expect,test} from '@playwright/test'
 import {existsSync,readFileSync} from 'node:fs'
 import {load} from './common'
 
-const preferred=new URL('../public/data/utopias/current-best/',import.meta.url)
-const published=existsSync(new URL('meta.json',preferred))?preferred:
-  new URL('../public/data/utopias/demo/',import.meta.url)
+const published=new URL('../public/data/utopias/current-best/',import.meta.url)
 
 test('the preferred published utopia opens with its saved state and audited counts',async({page})=>{
   test.skip(!existsSync(new URL('meta.json',published)),'No real utopia has been published')
