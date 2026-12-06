@@ -1,0 +1,9 @@
+requests
+rasterio
+numpy
+shapely
+pyproj
+Pillow
+mercantile
+pytest
+matplotlib

@@ -3,3 +3,9 @@ __pycache__/
 .DS_Store
 # 104 MB of Overture buildings; re-fetch with the export_features calls in data/call_log.jsonl
 data/raw/buildings/
+node_modules/
+twin/dist/
+test-results/
+playwright-report/
+.pytest_cache/
+*.part
