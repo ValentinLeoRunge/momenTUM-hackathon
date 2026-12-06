@@ -6,6 +6,14 @@
 
 Building AP was **0.642** on spatially held-out pixels, with **0.554 precision** and **0.754 recall** at the calibration-selected operating points. The RGB baseline's building precision at 0.5 was **0.364** on the common clear holdout (different operating point). These metrics measure agreement with weak labels from Overture, GHSL and land cover, not ground truth or the accuracy of the shortlisted polygons.
 
+## Headline finding
+
+Where did 2019–2026 new built-surface evidence appear in hazard zones **outside the checked-in Overture footprint export**? The map shows the held-out candidate area in each zone. The [judge gallery](JUDGES.md#headline-finding) gives the area and home-footprint equivalents side by side; [headline.json](results/headline.json) traces each number to its source and calculation.
+
+![Map of candidate cells in wildfire and landslide zones](results/headline.png)
+
+The home-equivalent estimate applies the median GHSL building coverage of existing settled areas in each zone, then divides by the median footprint area in the Overture export. It assumes one such footprint per home and is **not a count of actual homes**, permits, or missing official records. The evidence can include roads, other built surfaces, and model errors. Zones overlap, and the analysis does not extrapolate beyond clear held-out pixels. It is separate from the canonical judge finds.
+
 ## Architecture
 
 Four compact U-Nets each segment the same mainland scene on its native 10 m grid. Only the first convolution and its batch normalization were initialized from [TorchGeo's SSL4EO-S12 ResNet-18 MoCo weights](https://huggingface.co/torchgeo/resnet18_sentinel2_all_moco); the rest was trained locally from scratch. The first layer was updated during training after its input kernel was projected onto the ten available Sentinel-2 bands. Each model has 163,669 trainable parameters and uses NDVI/NDBI inputs in a full-resolution detail branch. Masked weighted binary cross-entropy plus soft Dice learns five independent targets that can overlap.

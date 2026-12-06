@@ -6,6 +6,22 @@ Each chip shows April 2019, May 2026, then May 2026 with the primary hazard in o
 
 Every outlined pixel is held out from its scoring model and scores at least 0.9. Each find contains at least 30 eligible pixels. Scores are against weak labels or are uncalibrated change evidence; they do not certify park use, active construction or habitability.
 
+## Headline finding
+
+High-scoring 2019–2026 new built-surface candidates outside the checked-in Overture footprints:
+
+| Hazard | Candidate area | Estimated home-footprint equivalents |
+| --- | ---: | ---: |
+| Wildfire | 19.33 ha | 828 |
+| Landslide | 6.27 ha | 248 |
+
+**5.51 ha** falls in both zones; do not add the totals.
+The home-equivalent estimate assumes the same building coverage as existing settled cells in each zone and one median mapped footprint per home. It is not a count of new homes. The polygons may represent roads, other surfaces, or false positives; missing Overture footprints do not show that a site was unpermitted or that it is missing from an official inventory. The screen does not extrapolate to clouds or validation margins.
+
+![Map of candidate cells in wildfire and landslide zones](results/headline.png)
+
+[Numbers, assumptions, and source receipts](results/headline.json). This analysis is separate from the judge sampling pool.
+
 ## region-01 · Populated built-up area
 
 - **Location:** -33.05976, -71.59865

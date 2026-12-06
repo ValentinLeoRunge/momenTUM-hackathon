@@ -644,6 +644,14 @@
         "data/raw/terrain_20m.tif"
       ],
       "step": "Render both Sentinel-2 dates on the same grid with a common display stretch. Tint zoned pixels and outline the clipped prediction polygons; downsample map imagery to browser dimensions."
+    },
+    "headline analysis": {
+      "files": [
+        "headline.json",
+        "headline.png",
+        "model/advanced/headline.py"
+      ],
+      "step": "Screen held-out change evidence outside the mapped building footprints; tabulate and map the area per hazard and report a home-footprint equivalent scenario separately from the finds."
     }
   }
 }

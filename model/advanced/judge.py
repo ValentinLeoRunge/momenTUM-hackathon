@@ -63,7 +63,8 @@ def diagnostics(path, m):
     fig.savefig(path, dpi=150, facecolor=fig.get_facecolor())
 
 
-def judge_markdown(output, features):
+def judge_markdown(output, features, headline):
+    from model.advanced.headline import judge_section
     lines = ['# Satellite bonus: judge finds', '',
              'Sample only the [submitted GeoJSON](results/finds.geojson). The [offline atlas](results/judge.html) '
              'shows the same finds. Download the HTML and open it in a browser for the interactive layers.', '',
@@ -74,6 +75,7 @@ def judge_markdown(output, features):
              'Every outlined pixel is held out from its scoring model and scores at least 0.9. Each find '
              'contains at least 30 eligible pixels. Scores are against weak labels or are uncalibrated change '
              'evidence; they do not certify park use, active construction or habitability.', '']
+    lines.extend(judge_section(headline))
     if not features:
         lines.extend(['No finds met the submission gates.', ''])
     for f in features:
@@ -90,7 +92,7 @@ def judge_markdown(output, features):
     (output.parent / 'JUDGES.md').write_text('\n'.join(lines))
 
 
-def render(output, points, projected, before, after, zones, affine, valid):
+def render(output, points, projected, before, after, zones, affine, valid, headline):
     from model.advanced.publish import STYLES
     h, w = valid.shape
     ratio = WIDTH / w
@@ -121,5 +123,5 @@ def render(output, points, projected, before, after, zones, affine, valid):
     template = Path(__file__).with_name('judge_template.html').read_text()
     serialized = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).replace('<', '\\u003c')
     (output / 'judge.html').write_text(template.replace('/* JUDGE_PAYLOAD */', serialized))
-    judge_markdown(output, points)
+    judge_markdown(output, points, headline)
     diagnostics(output / 'diagnostics.png', base.read_json(output / 'metrics.json'))

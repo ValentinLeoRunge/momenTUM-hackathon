@@ -10,7 +10,7 @@ from shapely.geometry import shape
 import torch
 
 from model import satellite as base
-from model.advanced import imagery, publish, train
+from model.advanced import headline, imagery, publish, train
 from model.advanced.network import CLASSES, SentinelUNet
 
 
@@ -100,6 +100,32 @@ def test_open_space_requires_developed_support_on_each_side():
     assert not publish.surrounded_by_development(built)[50, 50]
 
 
+def test_headline_counts_only_eligible_unmapped_support_before_zone_overlay():
+    score = np.zeros((22, 28))
+    score[1:8, 1:8] = .95
+    score[16:20, 18:22] = .95
+    sd = np.zeros_like(score)
+    held = np.ones_like(score, dtype=bool)
+    water = np.zeros_like(held)
+    mapped = np.zeros_like(held)
+    score[1, 1], sd[1, 2] = .90, .10
+    held[1, 3] = False
+    water[1, 4] = mapped[1, 5] = True
+    support = headline.unmapped_support(score, sd, held, water, mapped)
+    assert not support[1, 1:6].any()
+    assert not support[16:20, 18:22].any()
+    assert support.sum() == 44
+    wildfire = np.zeros_like(held)
+    wildfire[:, :5] = True
+    built = np.full_like(score, 2_500)
+    population = np.full_like(score, 20)
+    stats = headline.zone_statistics(support, held & ~water, {'wildfire': wildfire, 'landslide': held},
+                                     np.ones_like(held), built, population, 100, 50)
+    assert stats['wildfire']['candidate_area_ha'] == .24
+    assert stats['wildfire']['home_footprint_equivalents'] == 12
+    assert stats['landslide']['candidate_area_ha'] == .44
+
+
 def test_advanced_artifacts_are_aligned_and_receipted():
     output = train.OUTPUT
     doc = base.read_json(output / 'receipts.json')
@@ -108,6 +134,18 @@ def test_advanced_artifacts_are_aligned_and_receipted():
     assert all(len(f['calibration_thresholds']) == len(CLASSES) for f in metrics['fold_metrics'])
     assert set(metrics['same_holdout_comparison']) == set(base.CLASSES)
     finds = base.read_json(output / 'finds.geojson')['features']
+    report = base.read_json(output / 'headline.json')
+    assert report['pixel_area_m2'] == 100
+    assert report['receipts']['home footprint equivalents']['files']
+    for values in report['by_hazard'].values():
+        assert 0 < report['intersection']['candidate_cells'] <= values['candidate_cells']
+        assert values['candidate_cells'] <= values['screened_zone_cells'] <= values['mainland_zone_cells']
+        assert values['candidate_area_ha'] == pytest.approx(values['candidate_cells'] * .01)
+        assert values['home_footprint_equivalents'] == round(
+            values['candidate_area_ha'] * 10_000 * values['reference_built_share'] /
+            report['median_exported_footprint_m2'])
+    with Image.open(output / 'headline.png') as image:
+        image.verify()
     assert 0 < len(finds) == doc['counts']['polygons'] <= publish.FIND_LIMIT
     assert set(doc['counts']['by_class']) <= set(publish.STYLES)
     assert all(doc['counts']['by_class'].get(name, 0) <= cap for name, cap in publish.CLASS_LIMITS.items())
@@ -134,6 +172,7 @@ def test_advanced_artifacts_are_aligned_and_receipted():
         scores = dict(zip(seg.descriptions, seg.read()))
         scores.update(zip(change.descriptions, change.read()))
         gallery = (output.parent / 'JUDGES.md').read_text()
+        assert '(results/headline.png)' in gallery
         for f in finds:
             p = f['properties']
             geographic = transform_geom('EPSG:4326', seg.crs, f['geometry'])
