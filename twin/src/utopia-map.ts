@@ -49,9 +49,6 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
   const market=el('button','Market plaza','market-view')
   market.type='button';market.hidden=true
   document.querySelector('#views')?.append(market)
-  const commons=el('select');commons.className='commons-picker';commons.ariaLabel='Visit a civic commons';commons.hidden=true
-  document.querySelector('#views')?.append(commons)
-  commons.onchange=()=>{if(commons.value)select(commons.value,undefined,true)}
   const marketPin=()=>city?.markers.features.find(f=>f.properties?.icon==='terrace_market')
   market.onclick=()=>{
     const p=marketPin()?.properties
@@ -169,13 +166,6 @@ export function mapChanges(map:CityMap,original:Shapes,showCard:(id:string,round
     city=next;visible=on&&!!city;clear()
 
     market.hidden=!visible||!marketPin()
-    commons.replaceChildren()
-    const prompt=el('option','Visit a civic commons…');prompt.value='';commons.append(prompt)
-    for(const f of city?.markers.features??[]){
-      if(f.properties?.icon!=='civic_commons')continue
-      const option=el('option',f.properties.title);option.value=f.properties.intervention_id;commons.append(option)
-    }
-    commons.hidden=!visible||commons.options.length===1
 
     if(!frame)frame=requestAnimationFrame(updateSources)
     document.querySelector<HTMLElement>('#building')!.hidden=true

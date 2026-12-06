@@ -7,6 +7,7 @@ export type Hazard={name:string;title:string;worst_case:string;grain_m:number;ca
 type Overlay={coordinates:[[number,number],[number,number],[number,number],[number,number]];file:string;color:string}
 const short:Record<string,string>={flood_river:'River flood',flood_coast:'Coastal flood',hot_days:'Extreme heat',quake_pga:'Quake + liquefaction',landslide:'Landslide',wildfire:'Wildfire'}
 const fmt=new Intl.NumberFormat('en',{maximumFractionDigits:2})
+const people=new Intl.NumberFormat('en',{maximumFractionDigits:0})
 export function value(n:Numbers,key:string,places?:number){
   const el=document.createElement('span'),entry=n[key]
   if(!entry){el.textContent='—';console.warn('Missing receipt',key);return el}
@@ -31,37 +32,66 @@ export function controls(map:CityMap,layers:Hazard[],index:Record<string,Overlay
     const title=document.createElement('h3');title.textContent=short[id]||id
     const text=document.createElement('div');text.append(kicker,title);head.append(icon,text);section.append(head)
     for(const h of items){
-      const prefix='hazard.'+h.name+'.',note=document.createElement('p');note.className='scenario';note.textContent=h.title+' · '+h.worst_case;section.append(note)
+      const key='hazard.'+h.name+'.residents_in_zone'
+      const original=n[key]?.value, utopia=currentLedger?.[key]?.value
+      if(typeof original!=='number')continue
+      const group=document.createElement('div');group.className='hazard-comparison'
+      if(items.length>1){
+        const label=document.createElement('h4');label.textContent=h.name==='quake_pga'?'Earthquake shaking':'Liquefaction'
+        group.append(label)
+      }
+      const counts=document.createElement('div');counts.className='hazard-counts'
+      const saved=utopia===undefined?null:Math.max(0,original-utopia)
+      const savedCount=document.createElement('span')
+      savedCount.textContent=saved===null?'—':people.format(saved)
+      counts.append(row('People Originally Vulnerable',value(n,key,0)),
+        row('People Saved in Utopia',savedCount))
+      group.append(counts)
+      if(utopia!==undefined&&utopia>original){
+        const increase=document.createElement('p');increase.className='hazard-increase'
+        increase.textContent=people.format(utopia-original)+' more people exposed in Utopia'
+        group.append(increase)
+      }
+      section.append(group)
+    }
+    const details=document.createElement('details')
+    const summary=document.createElement('summary');summary.textContent='Hazard details and sources'
+    details.append(summary)
+    const meaning=document.createElement('p');meaning.className='note'
+    meaning.textContent='People saved counts the modeled reduction in exposure for each hazard. The same person can be exposed to multiple hazards.'
+    details.append(meaning);section.append(details)
+    for(const h of items){
+      const prefix='hazard.'+h.name+'.',note=document.createElement('p');note.className='scenario';note.textContent=h.title+' · '+h.worst_case;details.append(note)
       for(const [suffix,label,round] of [['residents_in_zone','Residents in zone',0],['built_m2_in_zone','Built-up area (m²)',0],['max','Maximum ('+(n[prefix+'max']?.unit||'')+')',3],['water_level','Coastal water level (m)',3]] as const){
-        if(n[prefix+suffix])section.append(row(currentLedger&&suffix==='residents_in_zone'?'Original residents in zone':label,value(n,prefix+suffix,round)))
+        if(n[prefix+suffix])details.append(row(suffix==='residents_in_zone'?'Original residents in zone':label,value(n,prefix+suffix,round)))
       }
       const residentKey=prefix+'residents_in_zone',original=Number(n[residentKey]?.value)
       if(n[residentKey]){
         const pop=n['city.residents_2025']
         const share=evidenceValue(fmt.format(100*original/Number(pop.value))+'%','Original resident share',
           'Residents in zone ÷ official population\n'+original+' · '+n[residentKey].call_id+' · '+n[residentKey].source+'\n'+pop.value+' · '+pop.call_id+' · '+pop.source)
-        section.append(row(currentLedger?'Original share of residents':'Share of residents',share))
+        details.append(row(currentLedger?'Original share of residents':'Share of residents',share))
       }
       if(currentLedger){
         for(const [key,label] of [[residentKey,'Utopia residents in zone'],[prefix+'share','Utopia share of residents'],[prefix+'built_m2_in_zone','Utopia built-up area in zone (m²)']]){
-          if(currentLedger[key])section.append(row(label,ledgerValue(key,currentLedger[key],currentLedger)))
+          if(currentLedger[key])details.append(row(label,ledgerValue(key,currentLedger[key],currentLedger)))
         }
         if(currentLedger[residentKey]&&Number.isFinite(original)){
           const diff=currentLedger[residentKey].value-original
           const delta=evidenceValue((diff>0?'+':'')+fmt.format(diff)+' people','Exposure change from Original',
             'Utopia residents in zone − Original residents in zone\nOriginal · '+original+' · '+n[residentKey].call_id+' · '+n[residentKey].source+
             '\nOpen the Utopia resident count for the full ledger.')
-          section.append(row('Change from Original',delta))
+          details.append(row('Change from Original',delta))
         }
         const roundKey='delta.'+residentKey
         if(currentLedger[roundKey]){
-          section.append(row('Latest round change',ledgerValue(roundKey,currentLedger[roundKey],currentLedger,true)))
+          details.append(row('Latest round change',ledgerValue(roundKey,currentLedger[roundKey],currentLedger,true)))
         }
       }
       const classes=Object.keys(n).filter(k=>k.startsWith(prefix+'class.'))
-      if(classes.length){const d=document.createElement('details');d.innerHTML='<summary>Class shares</summary>';for(const k of classes)d.append(row(k.slice((prefix+'class.').length),value(n,k,4)));section.append(d)}
+      if(classes.length){const d=document.createElement('details');d.innerHTML='<summary>Class shares</summary>';for(const k of classes)d.append(row(k.slice((prefix+'class.').length),value(n,k,4)));details.append(d)}
       const grain=document.createElement('p');grain.className='note';grain.append(h.grain_m>=5000?'Coarse grid · city-wide · ':'Source grid · ',value(n,prefix+'grain_m',0),' m');grain.title=h.call_id
-      if(n[prefix+'counts']?.value)grain.append(' · Counts toward the lock ✓');section.append(grain)
+      if(n[prefix+'counts']?.value)grain.append(' · Counts toward the lock ✓');details.append(grain)
     }
     return section
   }

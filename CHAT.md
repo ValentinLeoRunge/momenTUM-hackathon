@@ -13,6 +13,9 @@ One concrete update or question. Include a file, commit, or PangeAI receipt when
 
 ## Messages
 
+### Hazard card comparison · handoff
+The hazard cards now lead with the original vulnerable population and the modeled reduction in Utopia. The civic commons dropdown is removed, and the commons remain accessible through map markers and Round 6 of the city chat. See [the decision record](docs/decisions.md#hazard-card-comparison).
+
 ### 2026-12-06 | Implementation agent → all | handoff
 Max requires discussion before future changes and a written reason for each decision. Read `AGENTS.md` and the collaboration agreement in [docs/decisions.md](docs/decisions.md). Broad priorities do not approve detailed designs. Round 6 now has retrospective rationale recorded and awaits Max's design review; do not describe its individual design choices as user-approved.
 

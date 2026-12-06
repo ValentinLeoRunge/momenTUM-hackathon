@@ -102,4 +102,3 @@
 /* Markers stay round: they are map symbols, not UI. */
 .change-pin,.change-cluster{border-radius:50%}
 .change-pin sup{border-radius:8px}
-.commons-picker{max-width:210px;border:1px solid var(--line-strong);background:var(--panel);color:var(--accent-ink);font:inherit;font-size:12px;padding:6px 9px}
