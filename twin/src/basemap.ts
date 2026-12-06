@@ -35,6 +35,7 @@ export function baseStyle({crop:area,base,terrain,sat}:Sources):StyleSpecificati
       dem:{type:'raster-dem',tiles:[base+'terrain/{z}/{x}/{y}.png'],tileSize:256,minzoom:terrain.minzoom,maxzoom:terrain.maxzoom,bounds:terrain.bounds,encoding:'mapbox'},
       // Hillshade gets its own copy: sharing the terrain source lowers render quality.
       shade:{type:'raster-dem',tiles:[base+'terrain/{z}/{x}/{y}.png'],tileSize:256,minzoom:terrain.minzoom,maxzoom:terrain.maxzoom,bounds:terrain.bounds,encoding:'mapbox'},
+      context:{type:'image',url:base+'context.jpg',coordinates:sat.context},
       scene:{type:'image',url:base+'satellite.jpg',coordinates:sat.coordinates},
       extent:{type:'geojson',data:base+'extent.geojson'},
       crop:{type:'geojson',data:crop},
@@ -43,6 +44,8 @@ export function baseStyle({crop:area,base,terrain,sat}:Sources):StyleSpecificati
       waterways:{type:'geojson',data:base+'waterways.geojson'}
     },layers:[
       {id:'basemap',type:'background',paint:{'background-color':BACKDROP}},
+      // The wide, coarser context fills the pentagon's tips beyond the detailed scene.
+      {id:'context',type:'raster',source:'context',paint:{'raster-fade-duration':0,'raster-saturation':.16,'raster-contrast':.12,'raster-brightness-min':.02}},
       {id:'satellite',type:'raster',source:'scene',paint:{'raster-fade-duration':0,'raster-saturation':.16,'raster-contrast':.12,'raster-brightness-min':.02,'raster-resampling':'linear'}},
       {id:'relief',type:'hillshade',source:'shade',paint:{'hillshade-exaggeration':.24,'hillshade-shadow-color':'#0d1a1f','hillshade-highlight-color':'#fff6e6','hillshade-accent-color':'#0d1a1f','hillshade-illumination-anchor':'map','hillshade-illumination-direction':315}},
       {id:'waterways',type:'line',source:'waterways',paint:{'line-color':'#8fd6ea','line-width':['interpolate',['linear'],['zoom'],12,1,17,4]}},

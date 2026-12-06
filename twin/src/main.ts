@@ -26,7 +26,9 @@ async function start(){
   }
   const style=baseStyle({crop,base,terrain,sat})
   const bounds=terrain.extent as LngLatBoundsLike
-  const tile=[sat.coordinates[3],sat.coordinates[1]] as LngLatBoundsLike
+  // Frame the pentagon tile the map is cut to.
+  const corners=crop.features.flatMap(f=>f.geometry.type==='Polygon'?f.geometry.coordinates[0]:[])
+  const tile=[[Math.min(...corners.map(c=>c[0])),Math.min(...corners.map(c=>c[1]))],[Math.max(...corners.map(c=>c[0])),Math.max(...corners.map(c=>c[1]))]] as LngLatBoundsLike
   let atOverview=true
   const map=new maplibregl.Map({container:'map',style,bounds,fitBoundsOptions:{padding:45},maxPitch:80,maxZoom:18,minZoom:9,canvasContextAttributes:{antialias:true},attributionControl:false})
   map.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'bottom-right')
