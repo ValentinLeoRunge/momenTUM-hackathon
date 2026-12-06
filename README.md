@@ -1,10 +1,28 @@
 # PromptCity · Valparaíso 2100
 
-**Prompt a change, and an AI planner redesigns the city and checks it against the worst the Earth can throw at it.**
+## Submission evidence
 
-PromptCity is an iterative, agentic city optimizer. You tell it what Valparaíso should change. It drafts a plan, PangeAI measures it, seven locks decide whether it stands, and the result appears in a 3D twin of the city where every worst-case hazard can be switched on. Every number on screen links back to the tool call that produced it.
+- **Project** PromptCity · Valparaíso 2100 · GitHub owner `ValentinLeoRunge`
+- **PangeAI references** official scoring boundary `3f0ba727d07dd132`, current intervention head `e8b9ec8bfea88217`.
+- **Intervention chain** `d4905886c26d6189` → `3378b14ee062570e` → `f0785f9a61c71ffb` → `651b1e7edeae495b` → `41454ffaf4d7efb7` → `e8b9ec8bfea88217`.
+- **Files** [twin GeoJSON](twin/public/data/utopias/current-best/interventions.geojson), [state and save-call IDs](twin/public/data/utopias/current-best/state.json), [tool-call log with submitted payloads](log/calls.jsonl), [hazard and sustainability evidence](docs/qa/current-best-judging-evidence.md), [live PangeAI rerun](docs/qa/current-best-judging-rerun.json).
+- **Open the twin** run `cd twin && npm ci && npm run dev`. Open the printed URL and choose **Utopia**.
 
-![The redesigned city with the wildfire worst case switched on: the hazard card shows 5,357 fewer residents exposed, and the chat explains the round that did it](docs/readme/twin-utopia.png)
+The head contains **222 interventions** and assigns housing for **44,037 relocated residents**. The official baseline is **264,393 residents**. The head represents the redesign interventions, with unchanged households accounted for through the baseline. The whole-city saved submission and final film remain outstanding.
+
+| Worst case | Residents today → plan | Building footprint today → plan (m²) |
+|---|---:|---:|
+| Wildfire | 193,467 → 149,696 | 9,981,157 → 8,498,503 |
+| Landslide | 140,655 → 97,137 | 5,647,029 → 4,179,039 |
+| River flood | 102 → 26 | 10,049 → 3,109 |
+| Coastal flood | 294 → 246 | 30,877 → 25,861 |
+| Earthquake shaking | 264,362 → 264,362 | 12,468,514 → 12,006,945 |
+| Liquefaction | 0 → 0 | 0 → 0 |
+| Extreme heat | 0 → 0 | 0 → 0 |
+
+The table gives modeled exposure using the official city baseline, measured clearance reductions and the accepted housing design. Building area means footprint. Refuge access, backup power and other design targets are described separately in the [current design](docs/current-best.md).
+
+![Western Terraces civic commons in the current design](docs/qa/microcommunity-western.png)
 
 ## The challenge
 
@@ -39,17 +57,13 @@ Three rules are absolute: **everyone stays housed**, hazards are judged at their
 
 A failed lock goes back to the planner for repair. A rejected round is never rendered or saved.
 
-**A ledger you can audit.** Every term in `ledger.json` (residents and built-up m² per hazard zone, green area, energy yield) names its source: a PangeAI `call_id` or a labelled design input. `scripts/check_ledger.py` recomputes every value from the saved responses and fails on any mismatch.
+**A ledger you can audit.** Every term in `ledger.json` and the separate judging evidence (including building footprint per hazard) names its source: a PangeAI `call_id` or a labelled design input. `scripts/check_ledger.py` recomputes every value from the saved responses and fails on any mismatch.
 
 **PangeAI holds the city's state.** Each accepted round is appended to a chained `save_shapes` ref, so the next round starts from the city as it now stands. Undo moves the head back one round, and every older ref stays valid.
 
 **A twin built to be judged.** MapLibre with 3D terrain, a satellite base and 82,699 building footprints. Six worst-case switches (river flood, coastal flood, quake + liquefaction, landslide, wildfire, extreme heat) can be shown one at a time or all together. Buildings in harm's way turn red. **Original / Utopia** compares both cities under the same hazards, and every change marker opens its reasoning, evidence and lock results.
 
 ![Street level in the wildland edge: every building in the worst-case wildfire zone turns red](docs/readme/twin-wildfire-street.png)
-
-**An honest result.** The saved demo is four accepted rounds: two for safety, two for quality of living. It moves 5,357 residents out of the wildfire and landslide zones into screened housing, which cuts both exposures by exactly that number. It then turns the cleared slopes into about 28 ha of parks and sites a 6.7 ha solar field on above-average sun. River-flood exposure rises by about 878 residents and stays below the counting threshold. Shaking is regional, so moving people within the city cannot change it, and the demo says so. → [Demo run](docs/qa/demo_run.md) · [Independent receipt re-runs](docs/qa/rerun_utopia.md) · [Site rules](docs/qa/site_rules.md) · [Decisions](docs/decisions.md)
-
-**Valparaíso 2100 — Current best.** The latest saved design rehouses about 44,037 residents and combines terraced housing with landscaped refuges, cableway stations, and convertible clean-air bays. The exposure ledger measures the relocation. Refuge access and performance are shown as design targets. [Current design and evidence](docs/current-best.md)
 
 **Round 6 adds four civic commons**, protected station approaches, water/energy service yards and maintained ravine edges. Use **Visit a civic commons…** in the twin. Every active footprint, rendered structure and marker is constrained to the fixed shown boundary as well as the official municipality. The current boundary repair removes excluded coastal proposals; the active design has 222 features. [Design and evidence](docs/current-best.md#round-six--connected-civic-commons-safe-approaches-and-maintained-ravines)
 
@@ -61,7 +75,7 @@ A failed lock goes back to the planner for repair. A rejected round is never ren
 | Backend: round engine, planner, locks, ledger | [`backend/`](backend/) |
 | City boundary | [official](twin/public/data/baseline/boundary.geojson) · [rendered mainland extent](twin/public/data/baseline/extent.geojson) |
 | Tool-call log and receipts | [`log/calls.jsonl`](log/calls.jsonl) · [raw PangeAI responses](data/README.md) · [baseline numbers](twin/public/data/baseline/numbers.json) |
-| Latest saved city | [`twin/public/data/utopias/current-best/`](twin/public/data/utopias/current-best/) · [Round 4 design and evidence](docs/current-best.md) |
+| Latest saved city | [`twin/public/data/utopias/current-best/`](twin/public/data/utopias/current-best/) · [Current design and evidence](docs/current-best.md) |
 | Data layers, terms and caveats | [`docs/layers.md`](docs/layers.md) |
 | Build plans and progress | [`BUILD.md`](BUILD.md) · [`UTOPIA_CHAT_BUILD.md`](UTOPIA_CHAT_BUILD.md) · [`docs/PROGRESS.md`](docs/PROGRESS.md) |
 | Film storyboard | [`presentation/STORYBOARD.md`](presentation/STORYBOARD.md) |
@@ -78,7 +92,7 @@ All web data are committed, so the twin runs on its own:
 cd twin && npm ci && npm run dev     # open the printed URL, usually http://localhost:5173
 ```
 
-Without a backend, the twin opens **Valparaíso 2100 — Current best**. The original demo is available in the city picker. Drag to pan, right-drag to tilt, scroll to zoom, and press 1–4 (or use the bar above the map) to fly to the bookmarked hotspots. Hazard switches are in the left panel. Flip **Original / Utopia** in the header, click a change marker for its reasoning and evidence, or a building for its height and hazard zones. The ⓘ next to sourced numbers shows their evidence.
+Without a backend, the twin opens **Valparaíso 2100 — Current best**. Drag to pan, right-drag to tilt, scroll to zoom, and press 1–4 (or use the bar above the map) to fly to the bookmarked hotspots. Hazard switches are in the left panel. Flip **Original / Utopia** in the header, click a change marker for its reasoning and evidence, or a building for its height and hazard zones. The ⓘ next to sourced numbers shows their evidence.
 
 ### Redesign the city by chat
 

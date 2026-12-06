@@ -1,5 +1,9 @@
 # Boundary decision
 
+## Judging evidence scope · 2026-12-06
+
+Max approved steps 2, 3 and 5 of the submission recommendation. The repo now has a separate, reproducible comparison of resident and building footprint exposure because the active ledger lacks the building footprint series. The report uses the official baseline and the accepted clearance and housing receipts, including the saved housing footprint assumptions. A live PangeAI readback verifies the current intervention head. The README identifies that head and explains the remaining submission gaps. The sustainability record reports the land tradeoffs and current evidence gaps so further design choices can be discussed before changing the city. [Judging evidence and methodology](qa/current-best-judging-evidence.md).
+
 ## Displayed-boundary discrepancy · resolved using the fixed shown outline
 
 **Max chose: “Keep the shown boundary fixed; redesign affected features inside it.”** The implemented correction removes 23 excluded features and revises 11, leaving 222 active features in state `e8b9ec8bfea88217`. The official and shown outlines are unchanged. The old 245-feature snapshot is preserved under `log/utopia-work/displayed-boundary/prior-a1c500ffe3a83fb4` and remains available by its immutable PangeAI ref.

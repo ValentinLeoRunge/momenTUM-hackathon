@@ -1,0 +1,406 @@
+{
+  "state_ref": "e8b9ec8bfea88217",
+  "samples": [
+    {
+      "receipt": "636d7db8eb25ea4e",
+      "path": "payload.hazards.5.residents_in_zone",
+      "expected": 193466.7019095356,
+      "tool": "check_city",
+      "args": {
+        "boundary_ref": "3f0ba727d07dd132"
+      },
+      "observed": 193466.7019095356,
+      "returned_call_id": "636d7db8eb25ea4e",
+      "data_version": "2026-12-02b",
+      "match": true
+    },
+    {
+      "receipt": "7f64ff233b29dceb",
+      "path": "payload.sites.0.exposure.landslide.zone_share",
+      "expected": 0,
+      "tool": "read_sites",
+      "args": {
+        "sites_ref": "8fba9214674e0338",
+        "boundary_ref": "3f0ba727d07dd132",
+        "layers": [
+          "flood_coast",
+          "flood_river",
+          "hot_days",
+          "landslide",
+          "liquefaction",
+          "quake_pga",
+          "wildfire",
+          "population",
+          "built_surface",
+          "land_cover"
+        ],
+        "offset": 30
+      },
+      "observed": 0,
+      "returned_call_id": "7f64ff233b29dceb",
+      "data_version": "2026-12-02b",
+      "match": true
+    },
+    {
+      "receipt": "478eb6a4fb73e544",
+      "path": "payload.sites.0.exposure.quake_pga.residents_in_zone",
+      "expected": 1143.422946417616,
+      "tool": "read_sites",
+      "args": {
+        "sites_ref": "53c8135be7b7c00e",
+        "boundary_ref": "3f0ba727d07dd132",
+        "layers": [
+          "flood_coast",
+          "flood_river",
+          "hot_days",
+          "landslide",
+          "liquefaction",
+          "quake_pga",
+          "wildfire",
+          "population",
+          "built_surface",
+          "land_cover"
+        ],
+        "offset": 8
+      },
+      "observed": 1143.422946417616,
+      "returned_call_id": "478eb6a4fb73e544",
+      "data_version": "2026-12-02b",
+      "match": true
+    },
+    {
+      "receipt": "bc3650109d75a2c3",
+      "path": "payload.sites.0.exposure.quake_pga.residents_in_zone",
+      "expected": 176.83189596448153,
+      "tool": "read_sites",
+      "args": {
+        "sites_ref": "8fba9214674e0338",
+        "boundary_ref": "3f0ba727d07dd132",
+        "layers": [
+          "flood_coast",
+          "flood_river",
+          "hot_days",
+          "landslide",
+          "liquefaction",
+          "quake_pga",
+          "wildfire",
+          "population",
+          "built_surface",
+          "land_cover"
+        ],
+        "offset": 4
+      },
+      "observed": 176.83189596448153,
+      "returned_call_id": "bc3650109d75a2c3",
+      "data_version": "2026-12-02b",
+      "match": true
+    },
+    {
+      "receipt": "636d7db8eb25ea4e",
+      "path": "payload.hazards.5.built_m2_in_zone",
+      "expected": 9981156.875591809,
+      "tool": "check_city",
+      "args": {
+        "boundary_ref": "3f0ba727d07dd132"
+      },
+      "observed": 9981156.875591809,
+      "returned_call_id": "636d7db8eb25ea4e",
+      "data_version": "2026-12-02b",
+      "match": true
+    }
+  ],
+  "readback": {
+    "pages": [
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 0
+        },
+        "call_id": "d195cdd7b3400ff0",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 10
+        },
+        "call_id": "65d2b0f2f4f14cd4",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 20
+        },
+        "call_id": "88085c112e5387f5",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 30
+        },
+        "call_id": "bf7a398613bf2754",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 40
+        },
+        "call_id": "c878eec8ec2d05f2",
+        "data_version": "2026-12-02b",
+        "count": 11
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 51
+        },
+        "call_id": "0b32b4468f45d1f1",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 61
+        },
+        "call_id": "850e2dc90e01431d",
+        "data_version": "2026-12-02b",
+        "count": 11
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 72
+        },
+        "call_id": "2bd2c7ae4c865032",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 82
+        },
+        "call_id": "a3ebc80243548f0f",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 92
+        },
+        "call_id": "787a8b870329aed6",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 102
+        },
+        "call_id": "0a0244155210b025",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 112
+        },
+        "call_id": "0e08055f77aa5b83",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 122
+        },
+        "call_id": "9111cca35ccf3caf",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 132
+        },
+        "call_id": "001e81aeb0f3578e",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 142
+        },
+        "call_id": "c48566afaa129b76",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 152
+        },
+        "call_id": "71aa8dfb936e8aa1",
+        "data_version": "2026-12-02b",
+        "count": 11
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 163
+        },
+        "call_id": "535f2f50f2fa0d0c",
+        "data_version": "2026-12-02b",
+        "count": 11
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 174
+        },
+        "call_id": "53f15141e363c3c4",
+        "data_version": "2026-12-02b",
+        "count": 11
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 185
+        },
+        "call_id": "a784059508aa5905",
+        "data_version": "2026-12-02b",
+        "count": 11
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 196
+        },
+        "call_id": "12fcde0d7ffa18d7",
+        "data_version": "2026-12-02b",
+        "count": 11
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 207
+        },
+        "call_id": "2190f360acd98d77",
+        "data_version": "2026-12-02b",
+        "count": 10
+      },
+      {
+        "args": {
+          "sites_ref": "e8b9ec8bfea88217",
+          "boundary_ref": "3f0ba727d07dd132",
+          "layers": [
+            "population"
+          ],
+          "offset": 217
+        },
+        "call_id": "6a89748b43437a2d",
+        "data_version": "2026-12-02b",
+        "count": 5
+      }
+    ],
+    "count": 222,
+    "match": true,
+    "duplicate": [],
+    "outside": []
+  }
+}
